@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.1",
+  "channel": "test",
+  "notes": "Coreloom 1.1.0-rc.1 (Test): Code Mode 2 (off by default, switch in settings), Edit before approve (ABAP/CDS/BDEF/class/UI5), Report a problem now masked (admin only). For the Code Mode DDIC-to-UI5 regression.\n",
+  "files": [
+    {
+      "path": "dist/chat.js",
+      "sha256": "0bf1c03211c3e6cfdc996a21d6694f5a5e8a1eda7f89118068cc0ff64b9c9873",
+      "size": 254852
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "69719e6fc73db19af7fb89f00cdd9db35210340e1350660113b2e3dc46481e69",
+      "size": 25721058
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "832ac0e86e2d05568118db3a3522e413a7529dbbbd6fe55a21468836ff475cbf",
+      "size": 2974033
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "966af0b4a7f4baee60edd2f2766b849893f639ff22c9d24158837738ceabec85",
+      "size": 5720685
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "7c8d73dac832e6b30b8426b1c73bb11e52604ca55e53966a9404b046afd2637c",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "0f3d7e2d25ad573dbe247b45b802905fe0b2df87eaf72871fe8bd3cdf7deb66b",
+      "size": 1548198
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "8d624150ea34c12322c766957147db0a526f81ff9c391acb34e5a7ad0a9b6527",
+      "size": 6757312
+    }
+  ],
+  "createdAt": "2026-12-03T02:23:29.974Z",
+  "signature": "7ymgPbPLGHweqRu02/0ji0dOmS/5lwjo3FrMVJdTm7zfJ5Ktw7KKZH6l7myEFEL3eEhOLjlhqQ03fk8vRp0kAQ=="
+}
