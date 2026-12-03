@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.2",
+  "channel": "test",
+  "notes": "Coreloom 1.1.0-rc.2 (build 544933fc), what is new since rc1: \"Restart to finish\" now always installs a waiting update, because it restarts the background engine process and runs the update step every time, also when the AI assistant's connection started that engine. Home > Model mode has a Code Mode on/off switch, also in the Coreloom menu (admins only; it applies to new chats). The follow-up step after a RAP object with the same name as a sibling object no longer mixes the two up. The plan generator now uses the object names you ask for, creates named data elements, and uses the customizing request you pass. Routing is fixed for requests that say \"regression\" or \"baseline\" or start with a run label.\n",
+  "files": [
+    {
+      "path": "dist/chat.js",
+      "sha256": "fea15e19f8fbee912be4500f81dc49564a9d87af708e1ac235b8e3532409a2e8",
+      "size": 254887
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "2314beb36d87e40102d97efeaeb3fba83d34ff2a3093201ca1aae5339f3de949",
+      "size": 25750630
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "eb1edb5d440a8f24264619840cd739f844913df8e930f8317b59623547a3052a",
+      "size": 2990975
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "07e564e1e09464548edd2c8a07bc3a71c240e0edee4a5efd0b84d2ea32627133",
+      "size": 5757166
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "c111a80a0f413ac624cd3dd7c13085e507db15ae38f34dee58ddff95d8f7c77e",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.css",
+      "sha256": "82bda31a072af3f025a69927bdb8ee9befd7737cc288824043f7e3fed36f4d3b",
+      "size": 139671
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "87f23d0615cc4f42bacb93ff273375a4d253f558e408479cc86aa3bec519edfc",
+      "size": 1552300
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "28c7c747c74ae966663f6bbf15e0cbb848db29230833e76203c77886624bfce6",
+      "size": 6763266
+    }
+  ],
+  "createdAt": "2026-12-03T07:49:47.789Z",
+  "signature": "q6iQzRi6zVxWublvxlUDShnNQZuXfr80F4/sUtKUAW0pTnNvKclf58GOinGOqDMnLRWiFzXRpoIEpKin4dB+Aw=="
+}
