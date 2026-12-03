@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.3",
+  "channel": "test",
+  "notes": "Coreloom 1.1.0-rc.3 (test channel)\n\n- Code Mode: the AI now sees its script output (fewer tokens)\n- No false 'changed in SAP' refusals; edit-before-approve fixes\n- Masking: two leaks fixed, less over-masking, skill files no longer falsely blocked\n- Trusted SAP documentation sites (fewer web pop-ups)\n- One-line errors with 'Fixed automatically'; stuck turns and reconnect messages fixed\n- Changes page: no tab jumps, search all tabs; plans show only their own steps\n- Routing fixes; updater old-window fix; setup role-check gap closed\n",
+  "files": [
+    {
+      "path": "dist/chat.css",
+      "sha256": "500700f01788752341b9db80eb3634920657bda20d4ded3b915506571a2a2615",
+      "size": 87635
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "06ab2da98096f5f032a8dfba5680ba2efc3c3ee49a6a9ce3b0d6fcf49502b31f",
+      "size": 263435
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "9eeb04bd5c33c15f39a45677495cc19d169fda8552585191b3654f06290fcbf9",
+      "size": 25795983
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "49492e0502616174c7fdc32794eaa1b6e35f598c8cd3c822a6e336765a9c8b46",
+      "size": 3029696
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "ac9d98039eb26df1812f0ccf4624a98b4bfc6effca22d382892b6a398ce3ac47",
+      "size": 5851982
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "e0e99e6091f730c20792ccaff60e0df2debcbc01ddf3bfbd931c11d48325a46f",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.css",
+      "sha256": "13cef8ff2eab652b298c8796a66087823a4071d7af45a6ba2d4f2c884eb4af56",
+      "size": 140100
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "5fd6e76bd03c91ede6dfe6699e1ae10d0b0142d134b902f258b8e5fef2d1b3a5",
+      "size": 1557606
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "98c3f5e35eb51ff1b7f6a82f79a251bb764609755c427a9c78b99eed441c0990",
+      "size": 6769124
+    }
+  ],
+  "createdAt": "2026-12-03T18:28:18.288Z",
+  "signature": "jEUgQOoWoXhIQ80EsNdCriJV0v7EOsUpqOuHfPn2F4/SbyCqbR2Y1WiPcb2hiTRu98HuQ/VZvhJts/2XODsUBw=="
+}
