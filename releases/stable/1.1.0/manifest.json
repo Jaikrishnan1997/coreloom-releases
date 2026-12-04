@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "1.1.0",
+  "channel": "stable",
+  "notes": "Coreloom 1.1.0 (Stable)\n\n- Code Mode 2: many reads in one script; on a full app build it is as fast as normal mode\n- Edit before approve: change a plan before it runs\n- Masking: leaks fixed, less over-masking, repeated-digit cells masked\n- Clearer chat: one-line errors, no raw tool lists, one status row, at most one question for a clear request\n- Trusted SAP documentation sites; no false 'changed in SAP' refusals\n- Updater fixes; setup role check\n",
+  "files": [
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "bbe237a4e586a412f2dedf34f627e89d60992ebb8b10a1f06e9a22c44e8f3db8",
+      "size": 25836396
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "6b616daa563a7edcaa94abc8a8a236516fb22e1141ba6c032cbe5f73b87e6ad3",
+      "size": 3046657
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "fef7287f2d8eba43ce0e9ba8be1e305e816d530b37486c581a590f5cdf8b5b8e",
+      "size": 5893687
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "a61b994e2fb71bc9cc526b12b0f28c1f2f7b21237f45b658a8b1b3737c95030c",
+      "size": 113
+    }
+  ],
+  "createdAt": "2026-12-04T08:50:37.882Z",
+  "signature": "2fAl46LJ2X6egfLEN6hMb9OqUomu2Hf2kBafECUWWZwYh26clMhySQNmPZ4i4IrjnjbTkvgO38LvIJknUodoAw=="
+}
