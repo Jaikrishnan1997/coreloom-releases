@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.1",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.1 (test)\n\n- Code Mode: one plan and one approval for app builds up to 30 objects (plans generated from a spec; the card shows the object count). No \"phase 1 of 2\" / Continue.\n- Delete safety: a delete plan is never shown in the Approve spot; approving a delete needs the object name typed, tied to that plan version.\n- About 25 UI fixes (plan cards, Changes tab, Code Mode messages), engine tidy-ups, \"Your rule -> code\" checklist, BREAK-POINT warning.\n- Masking: web gate fixes for mixed-case and shared provider domains; S/4HANA Cloud and hana.ondemand.com tenant host names are now masked.\n- Token meter in the status bar from chat start, per task.\n",
+  "files": [
+    {
+      "path": "dist/chat.css",
+      "sha256": "ade6aba21ab11d7a134ee4cab09fda7a43a0f2201b4c985d7e1003866eb6973f",
+      "size": 89517
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "2370a6b96bf8097a431f72073fef25a9238ccd7c50f9fb6ad074e92fad721674",
+      "size": 283616
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "f680ca001dbf38c0a5d2624efa576a210ca52c407fa1e930bbf93293188ea8da",
+      "size": 25907215
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "7a67288ed970cc0424e0174ed4add0a28acecde29a8b9e8b00d455d5855c1fa0",
+      "size": 3079755
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "4f484cc1bf58688b84744933219dfd09041e563aa42e5d1ef9456fa540aa460f",
+      "size": 5972633
+    },
+    {
+      "path": "dist/flow.worker.mjs",
+      "sha256": "396ddf78006d5308fe8d35e302960569c42b1163acefefdc2300abbe706655bb",
+      "size": 6774207
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "c330be47c3ed76907f575430c14646bf297af7181f1704a063e3f25f97c1fb2a",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.css",
+      "sha256": "af7c1255b160487926119b95cf6390ec4686cd42d76877429ddefb0741e97ea9",
+      "size": 140412
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "41889c6b7ae379678fd833f48b3201b0bb704b8fc1ce30b4d1cd6e48cea69dcc",
+      "size": 1569765
+    }
+  ],
+  "createdAt": "2026-12-04T14:18:20.865Z",
+  "signature": "gSUTku/k+k4RbCUcbyVdqL+RjOjWum2LMp5L78WIiOlljRo/pR0OAXQIndRdOuuUaINYqArXPVBvnfFNozOpAQ=="
+}
