@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.4",
+  "channel": "test",
+  "notes": "Coreloom 1.1.0-rc.4 (rc3.1, test channel)\n\n- Clearer chat: no raw tool lists or internal errors; one status row; short route line\n- At most one question for a clearly scoped change; your latest message wins over card defaults\n- One automatic retry after a refusal the AI caused itself; edit markers ignore leading spaces\n- Fewer duplicate masking warnings; masking gaps in saved history closed\n- Trusted SAP documentation sites follow-ups; web cards close when answered\n- Warnings for commented-out secrets in a changed program\n",
+  "files": [
+    {
+      "path": "dist/chat.css",
+      "sha256": "711610ec488614505c1fa9752e2b19b766b987295a731621031aecaa49e48101",
+      "size": 88733
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "6754a96f2148fe57844b9c7a659b99a3f6a28b889958af9a4beecfe5e5d76cfa",
+      "size": 267246
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "809660f36a9527ad51a316628ec276a1dc8cb5c43245626c47064a62afb17a5d",
+      "size": 25833310
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "1721d38ea95aca17246f1fc9cedb91f506bdc99fe88346081c21fdca42fe968b",
+      "size": 3046415
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "79c3810c4280b5883d1b2e30d5116f712fb9cb87fb8c98dacbad42a3147330b2",
+      "size": 5892548
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "43b67795bfaaf89eac44bd8c1d8399b63973d2a859a0ad2d3c11a10e31250478",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "5902664d0fd8a617d8bf418ea911d125e30651f380092f18065d299c7bb763ca",
+      "size": 1557890
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "f26ec2aea4287261147687c81dffcbc3e31c40e0e190c132855be16bf685d21d",
+      "size": 6770204
+    }
+  ],
+  "createdAt": "2026-12-04T02:53:49.209Z",
+  "signature": "bW5hOsl0Lfkjw91ENNwa6sK/9uVZiPhGQdig6qHtmyyZBjexwGWczRUing305zf6IAmNEseXLKmE0xQ3HkUIBg=="
+}
