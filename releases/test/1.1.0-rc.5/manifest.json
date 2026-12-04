@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.5",
+  "channel": "test",
+  "notes": "Coreloom 1.1.0-rc.5 (v1.1 freeze candidate, test channel)\n\n- Code Mode faster: no schema refusal loop that stopped turns; one plan for a whole app instead of phases\n- Masking: a data cell of one repeated digit is now masked\n- Everything in rc.4\n",
+  "files": [
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "0b8d09395a3c33a98f93bc2363d575444de8455c90f88872e163815cdb00c778",
+      "size": 25836401
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "fb695f26032650d4f49004ebe8d867e9efa2004f4e97ba3bf1a8412c5cfcdf3c",
+      "size": 3046662
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "1ec435217c11880e4790559ea528403a6671a0c8aded6e16b4f4e5f4b3918d0a",
+      "size": 5893687
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "867b0cd13e6d0a995baa882e2fa3252be2eeb203d02d3b816e3ff2dbf30a622b",
+      "size": 118
+    }
+  ],
+  "createdAt": "2026-12-04T07:37:47.414Z",
+  "signature": "XD3CMMDl9evIQYjXdO+R3e5v3m7ZAI0quc43LkCoWH/hWaBJZSyAQhGvm2SKYXstw5IomI4x4YVIAEA3jxFlDw=="
+}
