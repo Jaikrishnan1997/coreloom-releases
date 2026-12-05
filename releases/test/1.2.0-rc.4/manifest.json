@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.4",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.4 (test)\n\nCode Mode and plans\n- A class whose test include and handler include both change is now checked as one class, the way Eclipse does it. Before, the new test include was checked against the old handler include, and the run stopped with \"method is unknown\" (F51).\n- After a code check stops a run, the assistant can fix the objects whose check failed and run the plan again. It cannot use this to change other objects, and a logic change still waits for your approval (F52).\n- One change gets one assessment card. A second card in the same chat replaces the open one, and the new card needs its own Proceed. While a plan is approved or running, no second card is made. A change to a service definition now lists the service binding publish in the first card (F50).\n- A stopped plan that the assistant revised now says \"Revised after the stop - approve the revised plan to run it again\" instead of looking like a fresh proposal (F56).\n- \"Continue fixing\" continues in the plan's own chat, and the token meter keeps counting there. If the plan has no chat of its own, a new chat opens; it never writes into another chat that happens to be on screen (UI-51).\n- Plan cards, assessment cards and the assistant now count objects the same way: \"26 objects + publish\". The 20 / 30 object limits are unchanged (F48).\n- The plan size limits (20 objects in a written plan, 30 in a generated spec plan) are told to the assistant before it plans, so it splits big builds into phases up front (F49).\n- The \"Not published\" warning is no longer shown when SAP reports that the service binding is already published by an earlier plan (F53).\n- An assessment that reuses a domain or data element of another app, without you naming it, gets a high-risk first row so you can decide; the assistant is told to plan the app's own object (F54).\n- UI5 apps: the GitHub branch and pull request are made only after you approve the plan, not when it is proposed. If GitHub refuses, nothing is sent to SAP and Retry publishes (F55).\n\nMasking\n- RAP and CDS names at their code position (action, determination and validation names, dataAction values, %action-..., EXECUTE ...) are no longer masked when the vault had learned the same word as a secret. Random-looking values, credential lines, keys and secrets you entered yourself stay masked (F47).\n\nSkills\n- The built-in skills are synced with the coreloom-skills main branch: the code templates fixed after the 5 December live compile check on 7.58 (report on released CDS views, RAP pool, CDS stack with table function, message class order).\n\nReview fixes in this release\n- A code check that SAP answers without a report no longer counts as passed; Coreloom checks part by part instead.\n- Revise after a stop is limited to the objects the stop named, not every object the check looked at.\n- A running phased plan blocks a second card even when an earlier phase is done.\n- The reuse warning also finds names written in lower case and \"data-element\" / \"data  element\".\n- A \"published\" answer from SAP is trusted for one minute only; after that the \"Not published\" line shows again until SAP is asked.\n- The plan size advice counts only new objects, the same set the 20 / 30 limit counts, so builds that fit one plan are not told to split.\n- The phases row of an assessment card counts objects the same way as the rest of the card.\n- UI5 texts now say exactly what happens before Approve: no plan branch and no pull request; the plan's commit is at most on Coreloom's own work branch for the app, never the base branch.\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/amdp-dcl-rules.md",
+      "sha256": "040eb04fe37a413dd5674791bd23a97f90c98234313c414c01d7f2b97956a27d",
+      "size": 10844
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-dcl-amdp.md",
+      "sha256": "8f3c5720ce37de84f3820c0c14964b5aae4226371cb2e366dc58f9ce11086d7a",
+      "size": 8891
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+      "sha256": "526b32413289b96458ef7d62027a94a00d750106950a809450edb4a11eb3941c",
+      "size": 12673
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/selfcheck-bdef-dcl.md",
+      "sha256": "476f986136e15eaed7a768d539578f942249af9ea962ba5709df272ac6556189",
+      "size": 7168
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-cds-stack.md",
+      "sha256": "d1942990bd3d7dfc7c47784ec19084e6d44e9755e7e6a5435a1feafed5598232",
+      "size": 12457
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-bo.md",
+      "sha256": "656bb13db18ed3cbf1c51cdb5d17c33016d4c94f30456dc74d966f7c840d230d",
+      "size": 11765
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-messages.md",
+      "sha256": "52a01f2ca8bdd0033a67a05c4eb42d1d4322f5478c528274eeeb32e7969fba25",
+      "size": 6278
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-pool.md",
+      "sha256": "383e51bcdead2657cd674b8bca8c63efee2a1dbe28d8bab063da31d2fe9e2414",
+      "size": 15594
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report-740.md",
+      "sha256": "d8b841f3da85977ea98c5d58bfa4fa01acea70f47c5f06589ace054dc6fccbb6",
+      "size": 10864
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "0509d851fd84b093ff371b45611ff18bf52208abee4ab64d637a396f67bbd35f",
+      "size": 11744
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "fa778030aaa246b3424be902eabb8c6e0c2d8f0488b156489ac7f3817471e7a1",
+      "size": 284646
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "674c7c913e6993c2abc48328707a56ce6ba7d454b1c023d68a7749f3faa6fb0f",
+      "size": 26073509
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "915286bb8b50643e6e2627db00a2d315726ac710ca256c71bb2a581ec83508d7",
+      "size": 3125910
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "10feccbcdd47b17a33638361ae127dd76c7403d48f1aa6a24d45c49160006cd4",
+      "size": 6076298
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "89a2f7a834b2c3f5678ff74fcd405203d75b4c02c07eccfe11b34503b6372edd",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "01ef1a8420b5d0ead56c17ea860783076d74c4092db2bd064b512ac2c7d8f001",
+      "size": 1581918
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "2c0d57dc05248d62fc9a3d438b7812d1717a3c28e1d8fa15ec30f0e788a6a84c",
+      "size": 6783691
+    }
+  ],
+  "createdAt": "2026-12-05T17:18:05.097Z",
+  "signature": "EZhx6P1lhA4iEGV3kVpCXj2zpYVw7RLW9OB1a0TBN/M7LI94cJZpU4QHNwJRoGRdcp9GnLharBgIR6wiI3C1Dw=="
+}
