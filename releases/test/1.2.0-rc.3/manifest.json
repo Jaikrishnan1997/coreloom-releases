@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.3",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.3 (test)\n\nError-free code\n- The AI now receives the skill text (templates, references, rules) and the full text of every Coreloom tool answer; before, it saw only short summaries.\n- Skills from GitHub are picked up within 5 minutes (health shows the loaded commit).\n- A check or test that did not run shows as NOT PASSED, never green.\n- Coreloom refuses a system whose SID / client / user differs from its settings (check System settings if a system is refused after this update).\n\nCode Mode and plans\n- Edit locks are released when a run stops or fails; leftover own locks are released before the next run.\n- An object identical in SAP is listed as unchanged instead of blocking the plan; label/comment-only edits are no gate lever.\n- Retry on \"activation failed\" cards; clearer refusal messages; sign-in waits for the engine to start.\n- \"Transport to QA / PRD\" check on the plan card names a missing ICF node (SICF) or system alias.\n- Token meter counts each turn once.\n- A \"create ...\" request is no longer routed as an incident; typing \"New development:\" leaves a wrong route.\n\nMasking\n- SAP field words such as Priority are no longer masked as client data; client names stay masked.\n",
+  "files": [
+    {
+      "path": "defaults/skills/knowledge/probes/ds4_probes.md",
+      "sha256": "d455babdffe2d93b624749661e993d6aadaac2f4937cb6b778938a362df945bc",
+      "size": 3805
+    },
+    {
+      "path": "defaults/skills/knowledge/recipes/error_fix_recipes.json",
+      "sha256": "71ffdaecb9085dcb588ecc30af8cd17dc75d5354349f59afb5a1787c0ed19b62",
+      "size": 27019
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/amdp-dcl-rules.md",
+      "sha256": "c80ebeb9161bca6a9abecaccfcda063910eaea44e1cfa18b317622794d479020",
+      "size": 10847
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/api-luw.md",
+      "sha256": "3c4831f916ce719bc8a72028cae32a0a5900bb74bc3312fa891e96fb7bda8828",
+      "size": 10935
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/atc-slin-abaplint.md",
+      "sha256": "f934837bac43d358f38fa01a9195c8671a7a676de62e831feae4f1e93559d99f",
+      "size": 11185
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-dcl-amdp.md",
+      "sha256": "b0538dd97b57b720c6375260922c4b3b518cb9bd01c454f670c98eb73cee1dd0",
+      "size": 9352
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+      "sha256": "d4767c65552906426048722401b8069856b57aadc4500c57094cba9605681ae8",
+      "size": 12558
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/classic-patterns.md",
+      "sha256": "93f640721134891de0e39f98bb5037dcd806ce436a808f070fd0f1814d1d0933",
+      "size": 7800
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-behaviour-rules.md",
+      "sha256": "bc404c5ee958313571476cb41a01abdffef14a8997c0a925baa1ef66bffe6690",
+      "size": 13608
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-eml.md",
+      "sha256": "45ed70f2edd3f188b26f7d5b872f72e8726fd71b0e66b718c6d37f74a7f7812e",
+      "size": 13718
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-services-errors.md",
+      "sha256": "2469f9151ce2d61a29fb94c05331a2ef048e6b3f63d138f169593a73d316d54a",
+      "size": 11760
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rule-check-map.md",
+      "sha256": "c2f6702f5ff5f018f5e1b5206435fbd93585b71b217b1ca9fc13e5ea8989f610",
+      "size": 3415
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/selfcheck-bdef-dcl.md",
+      "sha256": "570e8d6a8a1612572529928d5c1740857686f68fbfe36a4fe52736f601ddae1f",
+      "size": 7055
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/sql-exact-rules.md",
+      "sha256": "2e3b5856a72322590f48e92b2a610cf14c616d619ae76121372576424e512e8b",
+      "size": 12827
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/sql-for-all-entries.md",
+      "sha256": "bc959d8acdadf8b80b9c5864d41665f1fb48331447945de414ef32475e0540ca",
+      "size": 6591
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-cds-stack.md",
+      "sha256": "38cfad51e00d442cf885fd120bb7b6092f193f454ab119b569fd99a30789a511",
+      "size": 11824
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-class-test.md",
+      "sha256": "93f56e0f05e2c0f3e62d018937576f749a3b093dcc8632573422ba7a61913a9b",
+      "size": 10067
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-bdef.md",
+      "sha256": "3fd2daed026cfe5b5909f4195138660f2cf746c471445694f445f981468a188b",
+      "size": 6227
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-bo.md",
+      "sha256": "0b58c63bd2379ef4c8b5d4a1c8e30bd0e1b2cfeeb021f6f57833f11d38729c68",
+      "size": 11640
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-messages.md",
+      "sha256": "9bb2e383ad796e34703dee9f4338760b77697786791a7b620e777056a5447d87",
+      "size": 5611
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-pool.md",
+      "sha256": "5a4d65900cf9b2c067ca17d18ec54cd72f344dfb1a89a11faf892be1e8a4b3ba",
+      "size": 14721
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-test.md",
+      "sha256": "6ebabe4c14efada85b259723e304a08f6d7af6a11fcf7c52b2acb6ce9a1836fd",
+      "size": 9496
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report-740.md",
+      "sha256": "06f8c17643d1761f4835587c710da0ceb3867e76eef3edfdb02b903ea2f873c8",
+      "size": 10143
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "06363a6fb31fcb01a08e5a3c33be2dd5e06df86670a9afb5b46e4f36e1ebbadb",
+      "size": 10456
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/unit-tests.md",
+      "sha256": "d5b8c55123194077e5ce58bc04c9e8e20321597d48e4e16e1ad7bca1f6689df1",
+      "size": 11183
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/SKILL.md",
+      "sha256": "6ce56def8feffa369310336e3aebfccd6a3b50d6fe2e244b81741a5f5e6c8e24",
+      "size": 7085
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/cds-rap-758.md",
+      "sha256": "715b926fa994f4ea914d7937536941a7e852aebc944c86e86507de962f558c7f",
+      "size": 2252
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/enhancements-classic.md",
+      "sha256": "6e1ee01027d531d8c2c0444d7ad802b79158419a581a0a232775fe1f3a7d9650",
+      "size": 10754
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/language-lessons.md",
+      "sha256": "c151af9ceefdc942148a7f1ed56493d75bf7e81557d4a609f739e92e352d1a11",
+      "size": 11107
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/workflow-abap-oo.md",
+      "sha256": "d97f879a527f3cffa38d609f6ab6fb9bdace1328a29441fcf5170caa94a8ad3b",
+      "size": 11028
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-activation/references/activation-quirks.md",
+      "sha256": "e05561d3ab91fa37743ad091f191d126c0a0b4b296beec92171491db9c612116",
+      "size": 2504
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-atc-repair-loop/SKILL.md",
+      "sha256": "724217e4cefea4c60ff072daa80284fb80c9297730ee719f499e30396a22ef17",
+      "size": 5119
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/btp-platform-guide.md",
+      "sha256": "ef11f995c1778506bf9bc6687ff88c97615f173057e658ea07b1a6a30f4ecc38",
+      "size": 11992
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/s4-integration-events.md",
+      "sha256": "54df9e63b9085b183f9fbbe18a5ed66cf89359a7dd506a8bdebeb4d51611cb77",
+      "size": 12001
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/SKILL.md",
+      "sha256": "076383b346cbf4646f265a6a19266afff81324141b5f1f3bea46bf0bbe3ecf1e",
+      "size": 6538
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/references/alv-screens.md",
+      "sha256": "64889cd20443fa1551babfb907a9dd21ee23fc6b7f950e22a3f04aa468f44e26",
+      "size": 10895
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/note-rules-plan-cards.md",
+      "sha256": "5b3c3cfd43dab74d61acd121ce129b34fd11e9eb0361aee8c41dca6a6b466a43",
+      "size": 4034
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/rap-extensibility.md",
+      "sha256": "debc4d8ccabe345be3e071b0e6f1983dc14fab8cfbf27ff3bd8f4330bca52a5f",
+      "size": 10467
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-code-audit/references/analysis-tools.md",
+      "sha256": "2d83ef7780d4fbed107f8705bdf9372adac2b85697db89e0e9ee80ccef889b9b",
+      "size": 9229
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/module-data-maps.md",
+      "sha256": "6cfb30837d7b0c59ca604f4ef028c9ac68251eea8fb0776956686f7d67d0e4b0",
+      "size": 10664
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/references/ddic-reference.md",
+      "sha256": "1b6f732b7716b87a79886b56dac9f3c7ba907602efcd311066cad60dc2dbc512",
+      "size": 9247
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/references/maintenance-dialogs.md",
+      "sha256": "84334126df987b0685a38855c24228144ec57ea5a72cc60f0655057f4709d267",
+      "size": 9952
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/references/delivery-lessons.md",
+      "sha256": "7ea6199e895a7f94d6e4fe6848ee326577801a334248875bea9dcd6d17071db4",
+      "size": 3412
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/SKILL.md",
+      "sha256": "5846e97c364be5f980681bbfceb506498467142f21c18b9895bce003be43a89d",
+      "size": 9140
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/adobe-forms-service.md",
+      "sha256": "ec2987f2b8c9f1b759fc299da20888a932cb80aa6bba91c79a583960a9a7c806",
+      "size": 11963
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/forms-legacy-lessons.md",
+      "sha256": "701e3ce05a7501a3796600725893955132dc785115c58c66d763cfd0dcd1d411",
+      "size": 8634
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/print-spool-smartforms.md",
+      "sha256": "f7e18de5f098e46a448b6977b3d4e6c77a86c9a4f50c43b00da4650d719166b3",
+      "size": 11990
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-integration/references/idoc-bapi-load.md",
+      "sha256": "37a126e5f4adf41eb336fbf407dcbf7412f53863b915d7c7e4c559c1e5f801a1",
+      "size": 10799
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-knowledge-graph/SKILL.md",
+      "sha256": "ff10efef935f8984df796c0ccb9dabcfb60398d5327549377442ee4baa9dae6e",
+      "size": 4143
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-release-gate/references/release-matrix.md",
+      "sha256": "9ee9088d019a4a75b8b35bd40d62ff1474242e5b983e2d913605c8d712404a45",
+      "size": 5529
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-roles-sod/SKILL.md",
+      "sha256": "73d50ddc691e2d23127b5ff1eccc1602b8fc5f16e335064316ccbd3aeff5aca7",
+      "size": 5052
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-safety-rules/SKILL.md",
+      "sha256": "5149429f76b711a8ffaa47d12af8ef99dd710c3e5b9236a47eb49d6169b9eba7",
+      "size": 2625
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/fe-recipes.md",
+      "sha256": "73df68bec4f74edab203791a17abe9ec097cb350d5fb2079da2d36955a210965",
+      "size": 11304
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/template-metadata-extension.md",
+      "sha256": "b27c3d07a1137e0ed6c505c2a845a9df5103793c6ef98569749e0cc30412f863",
+      "size": 6489
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "2988bddccdabeed8f4a9cf353f2da17749a0f5ef72ef71eff7911e6d6eb49fe6",
+      "size": 283902
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "bc2ead176b627a2a78dbc33c42207c29476d70d88c858c77d52820b6e43f6be6",
+      "size": 26045196
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "c91dd2c2bbcec17b254b0c5ddde7657b0ce633d3039e62073ccd94973df03b4f",
+      "size": 3123239
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "177e8854a36c679cdbba3ac808dba548f293c8b750d4a7959f6e17e99fa195dd",
+      "size": 6070537
+    },
+    {
+      "path": "dist/flow.worker.mjs",
+      "sha256": "77b70dac3a5f30da7be1c90c12d78408d0ca2e60e1505f59cb38ab2369345ac6",
+      "size": 6783513
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "fcc270d61ae056496c1e52dc01e247a83ef74bcdc3d7ec717e57040924ad82a5",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "03497493219607370d4a20bbb36e41218ea8adcb274c4631c6a21bf6f1fb5cb4",
+      "size": 1581174
+    }
+  ],
+  "createdAt": "2026-12-05T11:16:12.478Z",
+  "signature": "Ta8SMvjeAVHe9KlIJOWYZRMY/EHvFBwWoqTiGr2N8Xyy+gelJfqOwLOS7CY9jG3Ouq+Qc0JW/+99TdDdqA9ZAA=="
+}
