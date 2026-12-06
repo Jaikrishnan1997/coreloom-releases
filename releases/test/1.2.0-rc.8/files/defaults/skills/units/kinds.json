@@ -1,0 +1,1154 @@
+{
+ "schema": 1,
+ "note": "SKL-1: tags and required units per source file (owner 29 Nov 23:04). Every unit gets its file entry; unit overrides in units{}. required: all | unit numbers (NN of the id). Reviewed by the coordinator; B4 reviews.",
+ "files": {
+  "abap-coding/SKILL.md": {
+   "tags": [
+    "abap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/abap-cloud.md": {
+   "tags": [
+    "cloud"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/amdp-dcl-rules.md": {
+   "tags": [
+    "amdp",
+    "dcl"
+   ],
+   "required": [
+    "01",
+    "04"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/api-luw.md": {
+   "tags": [
+    "abap",
+    "api"
+   ],
+   "required": [
+    "01"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/atc-slin-abaplint.md": {
+   "tags": [
+    "abap",
+    "atc"
+   ],
+   "required": [
+    "01",
+    "02",
+    "06",
+    "08"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/cds-dcl-amdp.md": {
+   "tags": [
+    "cds",
+    "amdp",
+    "dcl"
+   ],
+   "required": [
+    "01",
+    "03"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/cds-syntax-annotations.md": {
+   "tags": [
+    "cds"
+   ],
+   "required": [
+    "01",
+    "02",
+    "06"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/classic-patterns.md": {
+   "tags": [
+    "report",
+    "function_module",
+    "migration"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/clean-design.md": {
+   "tags": [
+    "class",
+    "function_module"
+   ],
+   "required": [
+    "01",
+    "02",
+    "03"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/data-itab-strings.md": {
+   "tags": [
+    "abap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/json-xml.md": {
+   "tags": [
+    "json_xml",
+    "integration"
+   ],
+   "required": [
+    "01",
+    "05"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/object-name-limits.md": {
+   "tags": [
+    "ddic",
+    "cds",
+    "rap",
+    "abap",
+    "report",
+    "class",
+    "function_module",
+    "build_process"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/rap-behaviour-rules.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": [
+    "09"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/rap-eml.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": [
+    "01",
+    "03",
+    "07"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/rap-services-errors.md": {
+   "tags": [
+    "rap",
+    "service"
+   ],
+   "required": [
+    "02"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/reuse-modularization.md": {
+   "tags": [
+    "report",
+    "class",
+    "function_module"
+   ],
+   "required": [
+    "01"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/rule-check-map.md": {
+   "tags": [
+    "abap",
+    "review",
+    "atc"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/selfcheck-bdef-dcl.md": {
+   "tags": [
+    "rap",
+    "dcl"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/sql-exact-rules.md": {
+   "tags": [
+    "sql"
+   ],
+   "required": [
+    "00",
+    "01",
+    "03"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/sql-for-all-entries.md": {
+   "tags": [
+    "sql"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/sql-itab-performance.md": {
+   "tags": [
+    "sql"
+   ],
+   "required": [
+    "01"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/syntax-by-release.md": {
+   "tags": [
+    "release_other"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/template-cds-stack.md": {
+   "tags": [
+    "cds"
+   ],
+   "required": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "07"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/template-class-test.md": {
+   "tags": [
+    "class"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/template-rap-bdef.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/template-rap-bo.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ],
+   "phase": "build"
+  },
+  "abap-coding/references/template-rap-messages.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/template-rap-pool.md": {
+   "tags": [
+    "rap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/template-rap-test.md": {
+   "tags": [
+    "rap",
+    "unit_test"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/template-report-740.md": {
+   "tags": [
+    "report",
+    "release_other"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-coding/references/template-report.md": {
+   "tags": [
+    "report"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-coding/references/unit-tests.md": {
+   "tags": [
+    "class",
+    "unit_test"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-onprem/SKILL.md": {
+   "tags": [
+    "abap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-onprem/references/cds-rap-758.md": {
+   "tags": [
+    "cds",
+    "rap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-onprem/references/dynamic-758.md": {
+   "tags": [
+    "abap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-onprem/references/enhancements-classic.md": {
+   "tags": [
+    "enhancement"
+   ],
+   "required": [
+    "00",
+    "02",
+    "08"
+   ],
+   "phase": "build"
+  },
+  "abap-onprem/references/language-lessons.md": {
+   "tags": [
+    "abap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "abap-onprem/references/sql-itab-758.md": {
+   "tags": [
+    "sql"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "abap-onprem/references/workflow-abap-oo.md": {
+   "tags": [
+    "workflow"
+   ],
+   "required": [
+    "00",
+    "01",
+    "08"
+   ],
+   "phase": "build"
+  },
+  "activation/SKILL.md": {
+   "tags": [
+    "ddic",
+    "cds",
+    "rap",
+    "abap",
+    "activation"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "activation/references/activation-quirks.md": {
+   "tags": [
+    "activation"
+   ],
+   "required": "all",
+   "phase": "repair"
+  },
+  "activation/references/ddic-change-planner.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ams-orchestrator/SKILL.md": {
+   "tags": [
+    "process"
+   ],
+   "required": [],
+   "phase": "always"
+  },
+  "architect/SKILL.md": {
+   "tags": [
+    "design"
+   ],
+   "required": "all",
+   "phase": "design"
+  },
+  "architect/references/design-method.md": {
+   "tags": [
+    "design"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "atc-repair-loop/SKILL.md": {
+   "tags": [
+    "repair",
+    "atc"
+   ],
+   "required": "all",
+   "phase": "repair"
+  },
+  "cap-btp/SKILL.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "cap-btp/references/btp-platform-guide.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "cap-btp/references/cds-model-services.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "cap-btp/references/data-security.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "cap-btp/references/deploy-mtx-tools.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "cap-btp/references/java-services.md": {
+   "tags": [
+    "cap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "cap-btp/references/s4-integration-events.md": {
+   "tags": [
+    "cap",
+    "integration"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "classic-ui/SKILL.md": {
+   "tags": [
+    "report",
+    "module_pool"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "classic-ui/references/alv-screens.md": {
+   "tags": [
+    "report",
+    "module_pool"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "clean-core-verdict/SKILL.md": {
+   "tags": [
+    "design",
+    "clean_core"
+   ],
+   "required": "all",
+   "phase": "design"
+  },
+  "clean-core-verdict/references/contracts-repository-extensions.md": {
+   "tags": [
+    "design",
+    "clean_core",
+    "enhancement"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "clean-core-verdict/references/levels-from-sap-notes.md": {
+   "tags": [
+    "design",
+    "clean_core"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "clean-core-verdict/references/note-rules-plan-cards.md": {
+   "tags": [
+    "design",
+    "clean_core"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "clean-core-verdict/references/rap-extensibility.md": {
+   "tags": [
+    "rap_extension",
+    "enhancement"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "clean-refactor/SKILL.md": {
+   "tags": [
+    "refactor"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "code-audit/SKILL.md": {
+   "tags": [
+    "audit",
+    "review"
+   ],
+   "required": "all",
+   "phase": "review"
+  },
+  "code-audit/references/analysis-tools.md": {
+   "tags": [
+    "audit"
+   ],
+   "required": [],
+   "phase": "review"
+  },
+  "consultant/SKILL.md": {
+   "tags": [
+    "consult"
+   ],
+   "required": "all",
+   "phase": "design"
+  },
+  "consultant/references/deliverables.md": {
+   "tags": [
+    "consult",
+    "document"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/explain-and-enhancement-timing.md": {
+   "tags": [
+    "consult",
+    "enhancement"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/module-data-maps.md": {
+   "tags": [
+    "consult"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "data-read-policy/SKILL.md": {
+   "tags": [
+    "data_read"
+   ],
+   "required": "all",
+   "phase": "always"
+  },
+  "ddic-build/SKILL.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "ddic-build/references/ddic-reference.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ddic-build/references/maintenance-dialogs.md": {
+   "tags": [
+    "ddic",
+    "table_maintenance"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "dependency-build/SKILL.md": {
+   "tags": [
+    "build_process"
+   ],
+   "required": [
+    "00",
+    "01"
+   ],
+   "phase": "build"
+  },
+  "dependency-build/references/delivery-lessons.md": {
+   "tags": [
+    "build_process"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "dependency-build/references/layer-checks.md": {
+   "tags": [
+    "build_process"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "documents/SKILL.md": {
+   "tags": [
+    "document"
+   ],
+   "required": "all",
+   "phase": "document"
+  },
+  "documents/references/outlines.md": {
+   "tags": [
+    "document"
+   ],
+   "required": [],
+   "phase": "document"
+  },
+  "evidence-first/SKILL.md": {
+   "tags": [
+    "incident"
+   ],
+   "required": "all",
+   "phase": "incident"
+  },
+  "evidence-report/SKILL.md": {
+   "tags": [
+    "report_out"
+   ],
+   "required": [
+    "00"
+   ],
+   "phase": "always"
+  },
+  "forms/SKILL.md": {
+   "tags": [
+    "forms"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "forms/references/adobe-conversion.md": {
+   "tags": [
+    "forms"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "forms/references/adobe-forms-service.md": {
+   "tags": [
+    "forms",
+    "adobe"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "forms/references/calls-and-output.md": {
+   "tags": [
+    "forms"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "forms/references/forms-legacy-lessons.md": {
+   "tags": [
+    "forms"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "forms/references/print-spool-smartforms.md": {
+   "tags": [
+    "forms"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "incident-triage/SKILL.md": {
+   "tags": [
+    "incident"
+   ],
+   "required": "all",
+   "phase": "incident"
+  },
+  "integration/SKILL.md": {
+   "tags": [
+    "integration"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "integration/references/idoc-bapi-load.md": {
+   "tags": [
+    "integration"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "integration/references/partner-lessons.md": {
+   "tags": [
+    "integration"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "integration/references/technologies.md": {
+   "tags": [
+    "integration"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "knowledge-graph/SKILL.md": {
+   "tags": [
+    "design",
+    "knowledge"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "knowledge-graph/references/configuration-knowledge.md": {
+   "tags": [
+    "config"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "lean-change/SKILL.md": {
+   "tags": [
+    "change"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "pm/SKILL.md": {
+   "tags": [
+    "pm"
+   ],
+   "required": "all",
+   "phase": "pm"
+  },
+  "pm/references/templates.md": {
+   "tags": [
+    "pm"
+   ],
+   "required": [],
+   "phase": "pm"
+  },
+  "release-gate/SKILL.md": {
+   "tags": [
+    "release"
+   ],
+   "required": [],
+   "phase": "always"
+  },
+  "release-gate/references/ecc-rules.md": {
+   "tags": [
+    "release_other"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "release-gate/references/release-matrix.md": {
+   "tags": [
+    "release",
+    "release_other"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "reuse-first/SKILL.md": {
+   "tags": [
+    "design",
+    "reuse"
+   ],
+   "required": "all",
+   "phase": "design"
+  },
+  "reviewer/SKILL.md": {
+   "tags": [
+    "review"
+   ],
+   "required": "all",
+   "phase": "review"
+  },
+  "roles-sod/SKILL.md": {
+   "tags": [
+    "roles"
+   ],
+   "required": "all",
+   "phase": "review"
+  },
+  "router/SKILL.md": {
+   "tags": [
+    "routing"
+   ],
+   "required": [],
+   "phase": "always"
+  },
+  "router/references/skills-by-task.md": {
+   "tags": [
+    "routing"
+   ],
+   "required": [],
+   "phase": "always"
+  },
+  "safety-rules/SKILL.md": {
+   "tags": [
+    "always"
+   ],
+   "required": "all",
+   "phase": "always"
+  },
+  "test-run/SKILL.md": {
+   "tags": [
+    "test"
+   ],
+   "required": "all",
+   "phase": "test"
+  },
+  "ui5/SKILL.md": {
+   "tags": [
+    "ui5"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "ui5/references/annotations-manifest.md": {
+   "tags": [
+    "ui5",
+    "mde"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ui5/references/fe-recipes.md": {
+   "tags": [
+    "ui5",
+    "mde"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ui5/references/freestyle-ui5.md": {
+   "tags": [
+    "ui5"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ui5/references/spa-as-bsp.md": {
+   "tags": [
+    "ui5"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "ui5/references/template-metadata-extension.md": {
+   "tags": [
+    "ui5",
+    "mde"
+   ],
+   "required": "all",
+   "phase": "build"
+  },
+  "zero-error/SKILL.md": {
+   "tags": [
+    "build_process"
+   ],
+   "required": [
+    "00",
+    "01"
+   ],
+   "phase": "build"
+  },
+  "zero-error/references/gates.md": {
+   "tags": [
+    "build_process"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "consultant/references/modules/basis-security.md": {
+   "tags": [
+    "consult",
+    "module:basis-security"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/co.md": {
+   "tags": [
+    "consult",
+    "module:co"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/data-migration.md": {
+   "tags": [
+    "consult",
+    "module:data-migration"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/fi.md": {
+   "tags": [
+    "consult",
+    "module:fi"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/fiori.md": {
+   "tags": [
+    "consult",
+    "module:fiori"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/hcm.md": {
+   "tags": [
+    "consult",
+    "module:hcm"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/integration.md": {
+   "tags": [
+    "consult",
+    "module:integration"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/mm.md": {
+   "tags": [
+    "consult",
+    "module:mm"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/pm-eam.md": {
+   "tags": [
+    "consult",
+    "module:pm-eam"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/pp.md": {
+   "tags": [
+    "consult",
+    "module:pp"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/ps.md": {
+   "tags": [
+    "consult",
+    "module:ps"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/qm.md": {
+   "tags": [
+    "consult",
+    "module:qm"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/sd.md": {
+   "tags": [
+    "consult",
+    "module:sd"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "consultant/references/modules/wm-ewm.md": {
+   "tags": [
+    "consult",
+    "module:wm-ewm"
+   ],
+   "required": [],
+   "phase": "design"
+  },
+  "object-templates/SKILL.md": {
+   "tags": [
+    "abap",
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/name-budget.md": {
+   "tags": [
+    "abap",
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-abstract-entity.md": {
+   "tags": [
+    "cds",
+    "rap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-append-structure.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-badi-implementation.md": {
+   "tags": [
+    "enhancement"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-custom-entity.md": {
+   "tags": [
+    "cds",
+    "rap"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-ddic-view.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-function-module.md": {
+   "tags": [
+    "function_module"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-interactive-report.md": {
+   "tags": [
+    "report"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-interface.md": {
+   "tags": [
+    "class"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-lock-object.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-number-range-object.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-search-help.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-structure.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-table-function.md": {
+   "tags": [
+    "cds",
+    "amdp"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-table-type.md": {
+   "tags": [
+    "ddic"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-text-elements.md": {
+   "tags": [
+    "report",
+    "module_pool"
+   ],
+   "required": [],
+   "phase": "build"
+  },
+  "object-templates/references/template-transaction.md": {
+   "tags": [
+    "report",
+    "module_pool"
+   ],
+   "required": [],
+   "phase": "build"
+  }
+ },
+ "units": {}
+}

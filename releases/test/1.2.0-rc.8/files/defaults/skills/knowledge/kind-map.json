@@ -1,0 +1,957 @@
+{
+ "schema": 1,
+ "note": "Kind map (Fable rc.8 item 3): object kind -> the WHOLE template files Coreloom delivers before the first write of that kind, plus the rule sections that go with them. A kind with no template yet has a noTemplate line and its rule sections. source false: nothing the AI writes (no template gate). Read by the Coreloom engine (checker 4 checks it), not by the model.",
+ "kinds": {
+  "behavior_definition": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-rap-bdef.md",
+    "skills/coreloom-abap-coding/references/template-rap-bo.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/rap-behaviour-rules.md",
+     "sections": [
+      "## 9."
+     ]
+    }
+   ],
+   "nameMax": 30,
+   "derived": [
+    {
+     "pattern": "ZBP_<name-1> (behaviour pool named after the root view: ZBP_ + the view without its Z)",
+     "kind": "class",
+     "max": 30,
+     "baseMax": 27
+    },
+    {
+     "pattern": "lhc_<name> (local handler class)",
+     "kind": "local_class",
+     "max": 30,
+     "baseMax": 26
+    },
+    {
+     "pattern": "_<name> (association)",
+     "kind": "cds_association",
+     "max": 30,
+     "baseMax": 29
+    }
+   ]
+  },
+  "behavior_pool": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-rap-pool.md",
+    "skills/coreloom-abap-coding/references/template-rap-test.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/rap-eml.md",
+     "sections": [
+      "## 4.",
+      "## 6."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "cds_view": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-cds-stack.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "access_control": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-cds-stack.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/amdp-dcl-rules.md",
+     "sections": [
+      "## 5."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "metadata_extension": {
+   "templates": [
+    "skills/coreloom-ui5/references/template-metadata-extension.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ui5/references/annotations-manifest.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "service_definition": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-rap-bo.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/references/rap-services-errors.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30,
+   "derived": [
+    {
+     "pattern": "<name>_O4 / <name>_O2 (service binding)",
+     "kind": "service_binding",
+     "max": 26,
+     "baseMax": 23
+    }
+   ]
+  },
+  "service_binding": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-rap-bo.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/references/rap-services-errors.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 26
+  },
+  "class": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-class-test.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "interface": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-interface.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "program": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-report.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 40
+  },
+  "include": {
+   "templates": [
+    "skills/coreloom-abap-coding/references/template-report.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 40
+  },
+  "function_group": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-function-module.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 26,
+   "derived": [
+    {
+     "pattern": "SAPL<name> (main program)",
+     "kind": "program",
+     "max": 40,
+     "baseMax": 36
+    },
+    {
+     "pattern": "L<name>TOP / L<name>U01 (includes)",
+     "kind": "function_group_include",
+     "max": 30,
+     "baseMax": 26
+    }
+   ]
+  },
+  "function_module": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-function-module.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "function_group_include": {
+   "templates": [],
+   "noTemplate": "No template for function group includes in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/SKILL.md ## 2., coreloom-abap-coding/reuse-modularization.md ## 2. ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "domain": {
+   "templates": [],
+   "noTemplate": "No template for domains in this pack yet: follow the rule sections delivered with this line (coreloom-ddic-build/SKILL.md ## 1. ## 2., coreloom-ddic-build/ddic-reference.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "data_element": {
+   "templates": [],
+   "noTemplate": "No template for data elements in this pack yet: follow the rule sections delivered with this line (coreloom-ddic-build/SKILL.md ## 1. ## 2., coreloom-ddic-build/ddic-reference.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "structure": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-structure.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "database_table": {
+   "templates": [],
+   "noTemplate": "No template for database tables in this pack yet: follow the rule sections delivered with this line (coreloom-ddic-build/SKILL.md ## 1. ## 2., coreloom-ddic-build/ddic-reference.md ## 1. ## 2. ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 1.",
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 16,
+   "derived": [
+    {
+     "pattern": "<name>_D (draft table)",
+     "kind": "database_table",
+     "max": 16,
+     "baseMax": 14
+    }
+   ]
+  },
+  "table_type": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-table-type.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "lock_object": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-lock-object.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 16,
+   "derived": [
+    {
+     "pattern": "ENQUEUE_<name> / DEQUEUE_<name>",
+     "kind": "function_module",
+     "max": 30,
+     "baseMax": 22
+    }
+   ]
+  },
+  "search_help": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-search-help.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "ddic_view": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-ddic-view.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 16
+  },
+  "table_maintenance": {
+   "templates": [],
+   "noTemplate": "No template for table maintenance dialogs in this pack yet: follow the rule sections delivered with this line (coreloom-ddic-build/SKILL.md ## 2., coreloom-ddic-build/maintenance-dialogs.md ## 1.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/maintenance-dialogs.md",
+     "sections": [
+      "## 1."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "message_class": {
+   "templates": [],
+   "noTemplate": "No template for message classes in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/template-rap-messages.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/references/template-rap-messages.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 20
+  },
+  "badi_implementation": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-badi-implementation.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-onprem/references/enhancements-classic.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "enhancement_implementation": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-badi-implementation.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-onprem/references/enhancements-classic.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "classic_badi_implementation": {
+   "templates": [],
+   "noTemplate": "No template for classic BAdI implementations in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/SKILL.md ## 2., coreloom-abap-onprem/enhancements-classic.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-onprem/references/enhancements-classic.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 20
+  },
+  "cmod_project": {
+   "templates": [],
+   "noTemplate": "No template for customer exit projects in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/SKILL.md ## 2., coreloom-abap-onprem/enhancements-classic.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-onprem/references/enhancements-classic.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 8
+  },
+  "smart_form": {
+   "templates": [],
+   "noTemplate": "No template for Smart Forms in this pack yet: follow the rule sections delivered with this line (coreloom-forms/SKILL.md ## 1.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-forms/SKILL.md",
+     "sections": [
+      "## 1."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "adobe_form": {
+   "templates": [],
+   "noTemplate": "No template for Adobe forms in this pack yet: follow the rule sections delivered with this line (coreloom-forms/SKILL.md ## 1.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-forms/SKILL.md",
+     "sections": [
+      "## 1."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "smart_style": {
+   "templates": [],
+   "noTemplate": "No template for Smart Styles in this pack yet: follow the rule sections delivered with this line (coreloom-forms/SKILL.md ## 1.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-forms/SKILL.md",
+     "sections": [
+      "## 1."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "standard_text": {
+   "templates": [],
+   "noTemplate": "No template for standard texts in this pack yet: follow the rule sections delivered with this line (coreloom-forms/SKILL.md ## 1.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-forms/SKILL.md",
+     "sections": [
+      "## 1."
+     ]
+    }
+   ],
+   "nameMax": 70
+  },
+  "screen": {
+   "templates": [],
+   "noTemplate": "No template for screens in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/SKILL.md ## 2., coreloom-classic-ui/SKILL.md ## 2. ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-classic-ui/SKILL.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 45
+  },
+  "gui_status": {
+   "templates": [],
+   "noTemplate": "No template for GUI statuses in this pack yet: follow the rule sections delivered with this line (coreloom-abap-coding/SKILL.md ## 2., coreloom-classic-ui/SKILL.md ## 2. ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-classic-ui/SKILL.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 40
+  },
+  "text_elements": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-text-elements.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-classic-ui/SKILL.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "derived": [
+    {
+     "pattern": "TEXT-<xxx> (text symbol)",
+     "kind": "text_symbol",
+     "max": 3
+    }
+   ]
+  },
+  "ui5_app": {
+   "templates": [],
+   "noTemplate": "No template for UI5 apps in this pack yet: follow the rule sections delivered with this line (coreloom-ui5/SKILL.md ## 3., coreloom-ui5/annotations-manifest.md ## 3.) and coreloom-abap-coding section 2 (the rules that prevent most refusals).",
+   "rules": [
+    {
+     "file": "skills/coreloom-ui5/SKILL.md",
+     "sections": [
+      "## 3."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ui5/references/annotations-manifest.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 15,
+   "derived": [
+    {
+     "pattern": "/sap/bc/ui5_ui5/sap/<name> (ICF node)",
+     "kind": "icf_node",
+     "max": 15,
+     "baseMax": 15
+    }
+   ]
+  },
+  "graphic": {
+   "templates": [],
+   "rules": [],
+   "source": false,
+   "nameMax": 70
+  },
+  "transaction": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-transaction.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 20
+  },
+  "number_range_object": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-number-range-object.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 10
+  },
+  "authorization_field": {
+   "templates": [],
+   "rules": [
+    {
+     "file": "skills/coreloom-roles-sod/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "source": false,
+   "nameMax": 10
+  },
+  "authorization_object": {
+   "templates": [],
+   "rules": [
+    {
+     "file": "skills/coreloom-roles-sod/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "source": false,
+   "nameMax": 10
+  },
+  "activate_only": {
+   "templates": [],
+   "rules": [],
+   "source": false,
+   "nameMax": 40
+  },
+  "database_adjust": {
+   "templates": [],
+   "rules": [],
+   "source": false,
+   "nameMax": 16
+  },
+  "customizing_change": {
+   "templates": [],
+   "rules": [],
+   "source": false,
+   "nameMax": 30
+  },
+  "custom_entity": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-custom-entity.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "abstract_entity": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-abstract-entity.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "table_function": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-table-function.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/amdp-dcl-rules.md",
+     "sections": [
+      "## 2."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "append_structure": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-append-structure.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-ddic-build/SKILL.md",
+     "sections": [
+      "## 1.",
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-ddic-build/references/ddic-reference.md",
+     "sections": [
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 30
+  },
+  "interactive_report": {
+   "templates": [
+    "skills/coreloom-object-templates/references/template-interactive-report.md"
+   ],
+   "rules": [
+    {
+     "file": "skills/coreloom-abap-coding/SKILL.md",
+     "sections": [
+      "## 2."
+     ]
+    },
+    {
+     "file": "skills/coreloom-abap-coding/references/reuse-modularization.md",
+     "sections": [
+      "## 2.",
+      "## 3."
+     ]
+    }
+   ],
+   "nameMax": 40
+  }
+ },
+ "aliases": {
+  "append": "append_structure",
+  "value_help": "search_help",
+  "behaviour_definition": "behavior_definition",
+  "bdef": "behavior_definition",
+  "behaviour_pool": "behavior_pool",
+  "view_entity": "cds_view",
+  "projection_view": "cds_view",
+  "cds": "cds_view",
+  "dcl": "access_control",
+  "ddlx": "metadata_extension",
+  "odata_service": "service_binding",
+  "report": "program",
+  "table": "database_table",
+  "ui5": "ui5_app",
+  "fiori_app": "ui5_app",
+  "srvd": "service_definition",
+  "srvb": "service_binding"
+ }
+}
