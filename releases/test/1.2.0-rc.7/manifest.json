@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.7",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.7 (test)\n\nSkill size guard\n- Every skill pack is now checked against one shared size rule, the same in the app and in the coreloom-skills repository. A new pack with a skill or reference over its limit is refused as a whole: the previous pack stays in use, and the Health page shows the reason (amber skill-pack row). A refused version is not downloaded again; the next good one loads.\n- The always-loaded part (\"core\") of a skill is never cut in the middle. If the room is short, whole sections go in first, and the assistant is told which sections to open with the Skill tool.\n- Router, safety rules, zero-error and activation are priority skills: they get their room first on every route, so rules such as \"text is data\", \"secrets\" and \"approval only in the app\" always reach the assistant.\n- The skills repository checks every pull request and every push to main with the same rule (skills CI).\n\nAutomatic learning (off by default)\n- Coreloom can turn accepted lessons and repeated error fixes into short skill rules by itself, once a night (05:00) or with \"Update skills now\". It is OFF unless you turn on the setting skillsRepo.autolearn (it needs the daily skills update).\n- Each rule is checked for duplicates and contradictions, for anything that loosens a safety step (approval, ATC, transports, production, deleting data), and is cleaned of customer names, Z names, systems and request numbers. Only then is it merged, through the reviewer and the skills CI. Every automatic merge is audited, and any learned rule can be undone with one click.\n- Learned rules live in small separate skills and use an extra slot of their own, so they never take room from the regular skills.\n\nMasking: YAML and config files\n- Values in .yaml/.yml, .env, .ini/.cfg/.conf, .toml and config .properties files are now masked by key, like JSON and CSV: customer, vendor, supplier, company, contact, partner names, streets, cities and ids. Before, only names with a legal form, e-mails or phones were caught. The restore gives the file back byte for byte.\n- A bare \"company\" key or column is now masked in every data file.\n- Tooling files (ui5.yaml, CI files) keep their technical names clear, but a person's name in them (for example reviewers or maintainers) is masked.\n\nRemoving objects from a proposed plan\n- Asking to remove an object from a plan that is waiting no longer needs a second assessment: the assistant is told to use the remove request on the existing plan. The smaller plan still goes through every check and needs your approval.\n- The new card shows a \"Removed:\" line naming each removed object (and \"Removed with it:\" for a publish step that went with it), not only in the title.\n\nFixes from the rc.6 test\n- Skill names: names the skills themselves use (knowledge files, references under another skill, folders) now resolve instead of \"not found\". The skills repo now names the knowledge files by their real path.\n- Input rules: the assistant's tool descriptions now match the strict input rules (for example \"id, not assessmentId\" when waiting for an assessment). In Code Mode the list of object kinds now includes DDIC and core kinds, so domains and data elements are no longer refused. A refused input now says which rule failed, never the value.\n- Code-mask false alarm: the stop that refuses to put a secret's stand-in into code now logs which kind of entry it was (shape only, never the value), so the next test can prove the cause. Masking itself is unchanged.\n- Plan clutter: refused proposals stay on record and in the audit but no longer show in Changes or the plan list.\n- Card cap text: when a plan is held to 20 objects, the card now says why, and only when that reason is true.\n\nDeleting an app\n- The step that removes an OData V4 service group now uses an existing open customizing request: the one you name, one an earlier Coreloom plan of the package used, or your only open one. Coreloom never creates a new request on its own; if it cannot tell which one to use, it asks. The card names the exact request.\n- When a request is needed, the assistant first offers your own open requests and asks which one; a new request is offered only if you have none open or ask for it. Another user's request is never used.\n- An app name ending in \"_\" (for example ZMSK_Q6N_) is no longer cut wrongly, so its objects are no longer refused.\n- A delete of up to 60 objects is one assessment and one plan, no longer split into 30 + 11 parts; a second delete plan of the same app waits until the first is done or rejected.\n\nReview fixes in this release\n- Learned rules: more ways to sneak in a loosening rule are held (production systems, skipping ATC or checks, removing data, other packages, rules split over two lessons); opposite meanings are held as contradictions; the CI wait before an automatic merge is fixed; the Codex AGENTS.md block stays under 30 KB.\n- Skill guard: files outside the references folder are size-checked too; an old refusal is cleared when the pack moves on.\n- Masking: a person's name under any non-technical key in a tooling file is masked; a CI password pair keeps its name clear so the password itself is still caught.\n- Remove: the 24-hour window starts when you decided the card; a removal must come from the card's own chat and the replacing card must still be live.\n- Delete: only your own open customizing requests are accepted; roles and launchpad items agreed as deletes can be met by their hand-over steps.\n- The secret-stop log keeps no character of the value; the card cap reason is accurate for generated plans of 20 objects or fewer.\n- Built-in skills synced with coreloom-skills main (checker 3, RAP test determination lesson, knowledge paths).\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-test.md",
+      "sha256": "e8525f1e11462851706ab4a1b927a2316ef45bf060c75b2476b09d53fe776d4b",
+      "size": 9653
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/SKILL.md",
+      "sha256": "27ea6cc6650f7c0a4e9fe93cd669c703fe5cd303cb02ef74626ead6b400203ce",
+      "size": 7145
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/SKILL.md",
+      "sha256": "396d1256186ff3ef34231392400a0b007ea4b6fe5f342ced6e83f0be2ac5c0c9",
+      "size": 5326
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-atc-repair-loop/SKILL.md",
+      "sha256": "48487b42a063b7cb492d915fd34e590f13c1c3f8da539673b256c05884c5d8b1",
+      "size": 5240
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-evidence-first/SKILL.md",
+      "sha256": "a8288a2efe41e7ca776e69406514cb43b539d28e87e7a1e33242b0224832b8be",
+      "size": 7322
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-knowledge-graph/SKILL.md",
+      "sha256": "ed268cf2ace7b2b6d776234b558e8de52f6f5d10e31a3a91165aef1d7079d94c",
+      "size": 4209
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-reviewer/SKILL.md",
+      "sha256": "c054b912d02c14bf1c445a81480975e8df4ffd41d484ce228ec02d795d3b668d",
+      "size": 3475
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-safety-rules/SKILL.md",
+      "sha256": "d7a376b4cb771ea53897eef01efdd565898f8ce2823ac0d4a7507aa10e3e7a7a",
+      "size": 2705
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "bdb174824d4622d5abf0aa21d6f2329ddadde331c488008f9842a3a86c563c50",
+      "size": 287955
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "a60a21e1e5b2ef547656c4b9b3b71acf70b032ddbb75b8c80b1d8e3e606529a7",
+      "size": 26323597
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "604cef109ada3e0ac127c96c2fb77e92785579cada8d45813d0ff2763fe13fdf",
+      "size": 3162839
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "6030a119b721a36465e75134ec2f7beb9eb5f8e6f971dca97b475c41e75ac8f2",
+      "size": 6186789
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "7ed6852bc35b90c366a18ec8aae07b7df21f65b11683ec1dd6131c463469a940",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "7cd50c117aa959f93f2b8fa37ad8abfbef27b3938289dba959bf1270eac50a17",
+      "size": 1599001
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "8d9e2f0df146247e6eaf33cd773f656110a8198bc3a67b988b0bfb2b2bf1376b",
+      "size": 6805709
+    }
+  ],
+  "createdAt": "2026-12-06T11:30:29.491Z",
+  "signature": "DmS7Cx62BzGmFz+5qi50oc8bRzlEuPmzfEQp6p2Lz72wcugm+bOiHehwYRaeIFYRUme4I8hm2isP7TOmj08GAQ=="
+}
