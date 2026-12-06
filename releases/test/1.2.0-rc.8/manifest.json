@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.8",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.8 (test)\n\n255-character line limit, every source kind\n- SAP refuses a source line over 255 characters. Coreloom now keeps every line it writes within that limit for every kind with source: ABAP (programs, classes, behaviour pools, function groups, enhancement implementations) and CDS, metadata extensions, behaviour definitions, service definitions, access controls and tables.\n- The app generators write fitting lines themselves (for example the long @UI line of a metadata extension is written one element per line). A plan's lines are wrapped safely before the plan is stored, so the card you approve shows the exact text that is written. Run, save and enhancement writes never rewrite: they refuse a long line with its object, line number and length.\n- Never wrapped, because a wrap would change what the code does: SQL inside AMDP methods and EXEC SQL, a line that starts inside a block comment, a string template expression, a literal with a backslash before a quote. Such a line is reported instead.\n- The run's own fix line now reads \"SAP allows 255 characters per source line\" (it said ABAP for every kind).\n\nSkill delivery: whole templates per object kind\n- The writing agent (architect, developer or lead) now gets the coding skills, and for each object kind the WHOLE template file(s) from the skill pack before it writes the first object of that kind. One kind map in the skills repository says which templates and rule sections each kind needs; a kind without a template gets its rules and a \"No template yet\" line.\n- Each answer stays under the size Claude Code shows inline (46,000 characters). What does not fit comes with the next draft answer. If a write comes before its template reached the writer, nothing is written: the answer carries the template and the same call then goes through. This never blocks a build.\n- Every template delivery is recorded (which pack commit, size, checksum, to which agent). The plan card shows the pinned skill pack commit and how many objects were written after their template was consulted. The Health row says which pack is serving (repository or built-in) and whether it is behind GitHub.\n- Each kind's SAP name limit and the names derived from it (for example ZBP_ + the root view for the behaviour pool) are printed as a \"Name:\" line with its templates.\n\nSAP name limits\n- Names are checked against SAP's limit per object kind and release before the assessment card and before every write: object names, and names inside sources (CDS elements and parameters, aliases, BDEF actions, functions and events, service definition aliases, local classes and interfaces, FORMs, selection-screen parameters, text symbols). An unknown release counts as the strictest.\n- Free wording can no longer reach a looser limit (\"catalog class\", \"logo table\" are still 30). A structure component named text is no longer taken for a text symbol.\n\nPublish: never silently unpublished\n- An agreed publish step can no longer end \"done\" while the service is not published. When a run ends with ATC findings or activation errors, the card summary and the chat report now say NOT PUBLISHED (binding - reason), so it is never hidden; older plans are guarded too.\n- A generated plan goes to the proposal unchanged, with its publish step (an edited copy over 20 objects was refused before).\n- Shortened skill unit names resolve.\n\nDeleting objects that reference each other, BAdI delete\n- RAP objects that reference each other (composition parent and child, both view layers, a root behaviour definition with its view, classes that are friends) are now deleted together with SAP's ADT deletion service: SAP's deletion check first, then one request for the group in the plan's existing request. Before, SAP refused the single delete (\"DDL source could not be deleted\").\n- A user outside the plan keeps the whole group; members still there after the call are named in a red step. If SAP refuses the request format, nothing is deleted and the card says to delete them together in ADT.\n- BAdI implementations (ENHO) can now be deleted, before the class that implements them.\n- Only customer objects (Z / Y) in the client's allowed packages are deleted, never SAP objects or $TMP, and only through an approved delete card. The deletion service path is guarded: only the approved plan's objects, request and dev client; any other spelling of the path is refused.\n- Not yet proven on DS4: the first real group delete is the live Retry of the rc.7 test plan.\n\nObject matrix test suite\n- A new regression suite runs every object kind offline on every build: generator grid (line length, abaplint, name table), byte-exact round trips, plan sizes and phases, publish states, tool input examples, and every plan kind in every guard (a new kind fails the build until classified).\n- A harness for test agents runs the same catalogue on DS4 (no AI). Test agents may approve a delete card only for the run's own ZMASKTEST objects in the given request; this rule is for test agents only, never for the product.\n\nReview fixes in this release\n- Deletion guard: encoded or odd spellings of the deletion path, extra XML, URIs with a query; real authorization errors are no longer shown as dependencies.\n- Skills: the template answer is no longer cut by the client or counted as a refused plan; templates are sent again until each one arrived.\n- Matrix: the test agents' delete rule reads the real card (system, request not new, customizing request, every object).\n",
+  "files": [
+    {
+      "path": "defaults/skills/agents/coreloom-architect.md",
+      "sha256": "16149f89d58c96502c127eaee102daacac8fdc4960aea9917f9533e5ec874176",
+      "size": 1950
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-developer.md",
+      "sha256": "d6a0c88243ae68f778ad54ffca8d154cf7aeaefcfd12cff2d30086ab27e3ff06",
+      "size": 2221
+    },
+    {
+      "path": "defaults/skills/knowledge/kind-map.json",
+      "sha256": "c91bdeedaa46a9a338d93643173a4d2aaee4d426ea7546f3f6b16a824f1343d5",
+      "size": 22131
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/SKILL.md",
+      "sha256": "8471473f85c30546ffb705cac8b8e1d34e25a856715c86c6290d8af26c884f83",
+      "size": 9990
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/object-name-limits.md",
+      "sha256": "05ec1d33554258a8d1eb945053b3264828c938b6527a39df94d1a81515707676",
+      "size": 4363
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-class-test.md",
+      "sha256": "a49d107a739f7b6d903e6665b3a28c06983225aa5952140176d2b3422458ccac",
+      "size": 10180
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-pool.md",
+      "sha256": "59e2d5e78bb61cd9643050ce211a5c1b4fdb73a6c820b0ed432ff8616392e22a",
+      "size": 15993
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-test.md",
+      "sha256": "c9316c42528c4579d2fccc7288c995596e5354f9e0bcc168816abdf2b4c7bd8a",
+      "size": 10059
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/SKILL.md",
+      "sha256": "43c15c5fcf4b8f9ad4e79f0c81bf8f5035cefc5c9e7d610d6177a0381ef6106c",
+      "size": 7304
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/SKILL.md",
+      "sha256": "28a94272f51dc1c14b249a16273277ead2237e62a2ee7a1b2251a123561b120e",
+      "size": 5612
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/SKILL.md",
+      "sha256": "2f229bf8a42cbafbbfc2c8d9a9ea35feb62c9d0b39d1a8ebf8391058ca673dc9",
+      "size": 6671
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/SKILL.md",
+      "sha256": "bb203b1d2581dfd3659b37fd79200abf849e080abdebd2f8ae6cdb78f09a4a7a",
+      "size": 5715
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/SKILL.md",
+      "sha256": "253d7940ad01d6a53cec9729d07932652f3055bf81075cc54dc39826133a52c6",
+      "size": 5132
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/name-budget.md",
+      "sha256": "41cca6948d2a67918eec7648ae3310d05bc4dd37384d2f39a64df0664ed272a0",
+      "size": 2983
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-abstract-entity.md",
+      "sha256": "749fdff3d6e5257f05ab599a1318b6098803cb8a28ec159f382c79f43b08fe90",
+      "size": 4224
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-append-structure.md",
+      "sha256": "0dc37d09c61cefc470096282ee25b912a21bfa1108caf326882ebdcb6085c146",
+      "size": 3083
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-badi-implementation.md",
+      "sha256": "744b40cca3db0a72babf5269d41b88f9c4c7fd8fc03f348fdada490ee1a29599",
+      "size": 4220
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-custom-entity.md",
+      "sha256": "3855905aba537c8a65029911a0ba7d44fff40135733d41986a4f436dccace089",
+      "size": 6614
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-ddic-view.md",
+      "sha256": "ff66be5a6d9ce04d9fb432708869b4d9950bc793b36d7e62df6fdd8f74101827",
+      "size": 3418
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-function-module.md",
+      "sha256": "6e62e25a73ff25b40265164e9dfada291e124727911f78c5bdc4ba81d0e4d17e",
+      "size": 4865
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-interactive-report.md",
+      "sha256": "d0080c6b15ac588610ec5e8cda9f78eb3ac590c775036e5eb31b278da4812fad",
+      "size": 6283
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-interface.md",
+      "sha256": "d92ed4a396db59fe2aae5d1157a359b197dad36fcdd24639b8aa0aac918b6ba6",
+      "size": 3203
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-lock-object.md",
+      "sha256": "c375d70184a36a71b4f68d40a91d6a7ba4df0f0e1551b8b051fffc65f0f6c066",
+      "size": 4520
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-number-range-object.md",
+      "sha256": "9eae3152cc0396e903203f20a43fea54f45d18382c92281af5f20f8030726237",
+      "size": 3794
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-search-help.md",
+      "sha256": "df6c8bee296465643ec5df4497483177e01d62616d81daa2838698334a43b5cd",
+      "size": 3620
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-structure.md",
+      "sha256": "1d7fceefb610e20baea6fb66b1f21f9a23642e6c0b0928b32bbadc5de040c721",
+      "size": 3779
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-table-function.md",
+      "sha256": "0732aec1a40dfbf72a58a6c1f9ecec2e0e2aae12f89d43daf1dd2742f8b0e21b",
+      "size": 4304
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-table-type.md",
+      "sha256": "f9d409d73c5632086288562861fb98d53eec54d1c4607dfb5249a7cf187a85b5",
+      "size": 2411
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-text-elements.md",
+      "sha256": "dcfc35771ae17ba205b15961c7aa5c930d3dd4bea72e15e87f0ab8d9580290a4",
+      "size": 2895
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-transaction.md",
+      "sha256": "52a23cfdb7f31a3d8260b637fe2bcb634161106e66b4836c72f6bc52fcb3e237",
+      "size": 3188
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-router/references/skills-by-task.md",
+      "sha256": "2e970bf4fe5b8db8570b969ddc6e546cda68c58f5d61bb6bb78dd73a0185ab7b",
+      "size": 1255
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/template-metadata-extension.md",
+      "sha256": "f2dcec73a8bdd20bb11efea53b5bd1667f7472b97b31a6249269db9b58db442b",
+      "size": 6991
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/SKILL.md",
+      "sha256": "b72765059fc3bf0c79cb8f70c4e6cef97f6e721076605a8d6822e79c5de693b4",
+      "size": 7108
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/references/gates.md",
+      "sha256": "bcae48488aefa442902915f791e188b0b62bfe56eef8997ad68e40bce3cb8b61",
+      "size": 9071
+    },
+    {
+      "path": "defaults/skills/units/kinds.json",
+      "sha256": "04d8695b96d089a72549cbac209dc9b6cdc2fd937e77b92e49720891340defd5",
+      "size": 19541
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "054728d716243a4fb289a0016f5b69e70666c1da0620b561ffdb28bd4de02b90",
+      "size": 290419
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "8082be4b9986e2ea35641cc1365a855da62ec0b73bc3d1f610b719d69e93189b",
+      "size": 26486834
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "f705dbc2a873b24bdf01972f794035153f373e48ef129a28569ad504ba228647",
+      "size": 3182839
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "998c972e67520286a9373eb3fc91567a7bf6fd3f88dc97c95298426e93ae93b0",
+      "size": 6266970
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "11c7fa57cd5ce6bf782d611f166536a8a8e7ec1593498679a9a0e9a1bd6dc17b",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "f8b24b8dec7d7a84b126845ea114dd2c18f33430a30cf6b5fc87b52ecf103270",
+      "size": 1608996
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "05dbd91ccb259161b17f930b75b9a7eb85e102bb4983fbaa7b59f22a3568f7fe",
+      "size": 6819575
+    }
+  ],
+  "createdAt": "2026-12-06T17:33:31.917Z",
+  "signature": "EmXeSZjVG1hsm532/AaHApN8wCnc3OMOdvYNHlbtG+o7Pd/vbR+bGR5jSg3ShP2mcrX+m6IFK+VsWyr50YAaAQ=="
+}
