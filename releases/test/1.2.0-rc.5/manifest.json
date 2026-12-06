@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.5",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.5 (test)\n\nObject names\n- Names are checked against SAP's real length limits before any card is made: in the assessment, in a draft, in a generated spec plan and in a proposed plan. Coreloom now also checks the names written inside the sources: a behaviour definition's draft and persistent tables, a CDS sqlViewName, and table and structure fields. The answer names the object, its length and the limit, and says to keep the prefix and shorten the rest (F59).\n- A table with draft is limited to 14 characters, so its draft table \"<table>_D\" fits SAP's 16. This was the cause of the live case.\n- Programs and includes may now have up to 40 characters, as in SAP. A function group include stays at 30.\n- The assistant is told the main name limits before it plans.\n\nRefusal reasons\n- When Coreloom refuses a tool call, the log now records why, in one short line: the tool, the code and the reason. The line is built from the masked answer, and names, numbers, hosts, user names, secrets and \"key=value\" values are removed from it (F60).\n- The transport request and package rules now say what they expect (\"a transport request number: 3 characters, K, 6 digits\").\n\nRouting in a plan chat\n- A follow-up about a plan in the same chat stays on the build route, also when it says \"exception\" in the clean-core or approval sense, or names an object of the plan (F61).\n- A real runtime problem still gets its own incident route with a root-cause card first: a dump, ST22, \"crashes\", \"hangs\", \"is broken\", \"throws an exception\", \"fails with error message ...\", a cancelled job, \"production is down\", \"since yesterday\" and the like.\n\nRemoving objects from a proposed plan\n- The assistant can remove new objects from a plan that is still proposed (not yet approved). The smaller plan goes through every gate check again and comes as a new card that needs your approval; the old card is closed. Changes of existing objects, steps, the package and the request cannot be removed this way, and nothing that remains may still use a removed object. Nothing is written to SAP (F62).\n- If the gate refuses the smaller plan, the original plan stays exactly as it was, and the answer says so.\n- If the old card is approved at the same moment, your approval wins and the new card is closed. There are never two approvable versions of one build.\n\nRAP code (backslash paths)\n- Wrong RAP derived-type paths are refused before the card, with the object, the line and the correct form: a doubled backslash before an association, three backslashes, an alias used without its behaviour definition in a TYPE ... FOR declaration, or an association that does not exist. Comments and texts in quotes are not judged (F64).\n- A new behaviour pool cannot be checked by SAP before it is written. The card and the run log now say \"NOT PASSED - the check did not run\" for it, instead of \"no finding\" or \"passed\". Approve stays possible.\n\nProposing again and again\n- When a plan differs from the generated plan, the answer now lists every difference at once, so the assistant can fix them all in one revision (F65).\n- After 2 failed proposals in a row in one turn, the next proposal is stopped with \"fix all listed problems first\". The one after that runs the gate again. No gate is weakened.\n\nCards and status\n- Plan, chat and assessment cards show the object limit: for example \"27 objects + publish of 30 allowed (generated plan)\" or \"12 objects of 20 allowed\". It is information only; the gate still decides (F66).\n- A card no longer shows \"Approved - the run has started\" after the run has ended. A revised plan starts with a clean card; it still needs your approval.\n- Only one Retry button: the chat result says \"Retry is on the plan card above.\" when the plan card is in the chat.\n- The compact chat card has a Reject button with an optional reason. It only rejects a proposed plan that was not replaced; it never deletes anything.\n- coreloom_systems reports the client the calls really use: the one chosen in the app, else the engine's default. It never presents a production client as the default.\n\nMasking\n- Two over-masks from the rc.4 runtime test are fixed (F67):\n  - A list of RAP behaviour names such as \"validateA/validateB\" next to a RAP word (validations, determinations, BDEF, action ...) is no longer taken for a base64 secret, so it is no longer learned as a SECRET and no \"SECRET\" notice comes when the assistant quotes it. The same list near a password, token, key or other credential word, in code literals, or glued to other text stays masked.\n  - A GUID that the assistant itself sent in a call (for example a session folder in a path) is no longer learned from that call's error message. GUIDs the vault holds, GUIDs from other calls and data results stay masked.\n- Values already learned before this release (for example from the rc.4 test) stay masked until you mark them \"Not client data\" in the Masking tab.\n\nSkills\n- The built-in skills are synced with the coreloom-skills main branch (PRs #7 to #13): the researched SAP object name limits, the full-screen SALV report template, and the RAP backslash forms (after \"\\\\\" the alias when the behaviour definition defines one, else the CDS name). The RAP reference was made shorter so its rules fit in one draft answer again.\n\nReview fixes in this release\n- The refusal reason line removes lower-case and camel-case object names, secrets that contain digits, the word after \"user\" or \"token\", hosts, IPs, ports and \"key=value\" values.\n- An assessment that names a kind in its own words (\"RAP draft table\", \"DB table (draft)\") is measured against the right limit.\n- Table and structure fields written on one line are all checked.\n- Incidents that name an object outside the build are no longer kept on the build route; \"since the ...\" in a sentence no longer turns a build follow-up into an incident, nor does \"catch CX_... so it does not dump\".\n- If the plan cannot be read, the assessment check refuses the call instead of skipping it.\n- RAP aliases are resolved in the behaviour pool's own behaviour definition, so a plan with an interface and a projection behaviour definition is not falsely refused. Nested string templates no longer cause false \"doubled backslash\" refusals. \"lock / authorization / etag dependent by _X\" counts as an association.\n- The audit line and the run summary say \"no check ran\" when SAP checked nothing, never \"passed\".\n- The propose stop also counts coreloom_plan_propose, which reaches the same gate; a stored plan clears it.\n- The object limit on the cards counts what the gate counts: launchpad tiles, target mappings, the UI5 deployment, roles and table rows are not counted as objects. The 30 limit is shown only for a plan on the same client as its assessment.\n- coreloom_systems no longer presents a production client chosen in the app as the client that calls without \"system\" use.\n- The RAP name-list exemption in masking applies only next to a RAP word and with no credential word nearby (the first version let 21 password phrasings through).\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/SKILL.md",
+      "sha256": "02b4b51611356192e11cbaf80a80556361a18587dd77c6e57ffe90d3a0eb98e1",
+      "size": 9949
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/object-name-limits.md",
+      "sha256": "414cec7925045813a668b98c8e1960c069e71cc43a5a8ec3ae0a3cc74d3de600",
+      "size": 4348
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-eml.md",
+      "sha256": "bc1bdbb76cad3bcfde1b120debbd9d265778a0793c0fba1fa69865ef7355896f",
+      "size": 13693
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "699e28b6809a550eeb0a70c05c9379ebc398076adf2726b0e2ae0f6cce18f7d7",
+      "size": 11821
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/SKILL.md",
+      "sha256": "b4505836b6f945076dd47e3f9e060ee2c9a4fce1de2c2ebdb008eebe43096d69",
+      "size": 4699
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/references/alv-screens.md",
+      "sha256": "38065f6cb843d81f9c9e1b416f85127264b1bfe0850fb0652ee84feebe9e114c",
+      "size": 10910
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/SKILL.md",
+      "sha256": "6147032a3dd24fff0f89b4dd6387a7d5dff9867c43e79933ede08fb2082da4ae",
+      "size": 6442
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/SKILL.md",
+      "sha256": "f9df899760a685ef357e789c46237ac0436bada0278d203e3edca0c34be0b011",
+      "size": 9459
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/SKILL.md",
+      "sha256": "e76c52dae4517a39780e79efbb88cbf2af571cb4574d9c4b757496bc7bed5993",
+      "size": 7043
+    },
+    {
+      "path": "defaults/skills/units/kinds.json",
+      "sha256": "616f579d53e09ef9dc5e81637bc19cdf2fb7072a5fb22406630231037bc30d8c",
+      "size": 17028
+    },
+    {
+      "path": "dist/chat.css",
+      "sha256": "004e329bbaf3fe095f4bb6da1793a653594e83d3a383c13e0ce91f05aecb83ae",
+      "size": 89594
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "9d6375b8a36a3e3ea85f02830a6a2b0fe150cda5fc53323b30178b6501ec0d7b",
+      "size": 287334
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "85fe9b43bedc516e918308e2203dd2630f6d265f09cf635070b5c61b826fb045",
+      "size": 26145916
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "ba2ca5e146f6236e9dd173b05a8d3857f3f9169eabc5bc0b90c94e50e71fb353",
+      "size": 3133417
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "26637535efa1123523afac91a356725d8c2b8c7e0cca1fd492fdcfa7aa08217c",
+      "size": 6097103
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "528491a502b3733ed071f0cc9211f05cfe791753603d8eb97f32e4b909f437d9",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "4802e50f6db9d05cf196cf7071abd3137d4fa1974bffa036438d5402733696b2",
+      "size": 1588267
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "75d165f2ae5b493b7ab9b996f246c61277fad290812c7486f495c89e0cee2489",
+      "size": 6791181
+    }
+  ],
+  "createdAt": "2026-12-06T00:46:23.655Z",
+  "signature": "3njRwZqTCRce+Wp2+YPMhks+aKU22khUEYoMNhXMcOLkK9hnpNZEG2KBVcqDJYf+k7LOXSj12DM8ILigk4esBQ=="
+}
