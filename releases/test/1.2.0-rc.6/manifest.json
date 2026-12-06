@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.6",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.6 (test)\n\nRemoving objects from a proposed plan\n- The assistant now names the object to remove by its kind and name, for example \"metadata_extension:ZC_TRAVEL\". Before, it named only the object name, so \"remove the metadata extension\" also removed the view, access control and behaviour definition of the same name, and the request was refused (F62).\n- Accepted forms: NAME, kind:NAME, \"kind NAME\" and \"NAME (kind)\", in any case; SAP type words such as DDLX, DCLS, BDEF and SRVB work too. If several objects share a name, Coreloom lists the kind:NAME forms and asks which one; it never guesses.\n- The check whether something still uses a removed object now follows the plan's real references by kind: a behaviour definition is still needed by its behaviour pool and by its projection, a service definition by its binding and the publish step, a table by a view or a behaviour definition, a data element by a table, a domain by its data element. Removing a service binding also removes its publish step, and the answer says so.\n- Message classes and lock objects are checked by their use in code (MESSAGE ...(class), ENQUEUE_/DEQUEUE_). This check can refuse more than needed, never less.\n- The smaller plan still goes through every gate check again and comes as a new card for your approval. Nothing is written to SAP.\n\nPlan card object limit\n- A generated plan with up to 30 objects no longer shows \"of 20 allowed - over the limit\" on its card. The card now shows the limit the gate really applied when the plan was proposed (F66).\n\nReuse warning and authorization objects\n- The \"reuses another app's object\" warning now counts only real uses: a name used as a type (domain, data element, TYPE ... with), read, joined, associated, included or used as a value help. Names that were only read during the analysis, named after \"not\" or \"instead of\", or followed as a pattern no longer cause the warning. The app's own namespace (for example ZMSK) is never \"another app\" (F54).\n- A shorter name of the same namespace (for example ZMM_STOCK for the app ZMM_STOCK_AGING_*) is still reported as another app's object.\n- An app spec may no longer use another app's authorization object unless you named it in the requirement. The refusal says what to do: leave it out, plan the app's own object, or name the foreign one. A foreign object you named is shown on the card as a cross-app dependency.\n\nProposal input\n- The assistant is told, in the places it reads first, to send the full feasibility block with every proposal (verdict, requirement, acceptance, call path, at least 2 pieces of evidence, assessment id) and one block per patch. In the rc.5 test, 4 of 5 first proposals were refused because only the assessment id was sent. Every example in these texts is checked against the real input schema. The schemas themselves are unchanged.\n- The authorization object example for a spec plan shows a correct field (never ACTVT) and only the app's own object.\n- The assessment's \"phases\" field now says that phases are only for a build with more objects than one plan holds.\n\nSkill lessons and names (coreloom_skill)\n- When a skill tells the assistant to read the lessons files (learned-lessons.md, learned-recipes.json), it now gets your accepted lessons, or \"none accepted yet\", instead of \"not found\". Only lessons Coreloom wrote when you pressed Accept are served: a lesson file edited by hand is reported as \"not served - accept again in the Lessons list\". The lesson text is masked like any answer.\n- Reference names in the forms the route card and draft answers use (ref:x, x, x.md, without the coreloom- prefix) now resolve. Unknown names, and paths that try to leave the skill folder, are still refused.\n\nLock check wording\n- When the lock check could not run, the plan now says it plainly: \"not checked (NOT PASSED): Coreloom cannot read SAP's lock entries without a write before your approval\". The \"Ready to deliver\" line says \"NOT PASSED (not checked)\" for any check that did not run. A check that did not run never counts as passed.\n\nTurn cost\n- The chat usage log line now shows the turn's own cost next to the chat's running total. Claude's figures add up over a whole chat, so in rc.5 two turns looked like $13.81 when they really cost $1.68 and $2.59.\n- The usage report still adds the running totals; that follow-up is not in this release.\n\nMasking\n- Three over-masks from the rc.5 runtime test are fixed (F67):\n  - SAP's own UI5 module names in an app's manifest.json (for example \"sap.fe.templates.ListReport\") are no longer learned as a business partner name, so the assistant's own mention of them is no longer flagged. Entries an older build learned this way from a manifest.json are retired when the vault opens, unless you confirmed or entered them. The same shape in data (a CSV, OData or SQL row of partner names) stays masked.\n  - A short number such as a message number \"001\" written next to a stand-in in the assistant's chat answer is no longer reported as a purchasing group. If the word \"purchasing group\" or EKGRP is written next to it, it is still reported.\n  - Short lower-case words from a browser UI tree that the assistant repeats in its own request no longer show \"Please check\" in the log. They stay masked in every answer to the assistant.\n- One suspected secret (a 44-character list of behaviour names with \"/\") stays masked on purpose: its shape alone cannot prove it is safe.\n\nSkills\n- The built-in skills are synced with the coreloom-skills main branch, including PR #14: the full feasibility block on every proposal (draft id too), one METHOD block per patch, an authorization object only of the app's own and only when asked, and reading the lessons files before the first Accept.\n- The skill references a new assessment sends may now total 32 KB (was 24 KB), so a RAP app plus a class gets all its required sections before the first object is written. When the assessment's structured answer is refused for length, the references still come with it.\n\nReview fixes in this release\n- Removing objects: a kept change that still names a removed view in its code is refused even when every object of that name is removed; message classes and lock objects are checked; the clean-core report on a stored plan no longer causes a false \"uses\" refusal.\n- A plan made smaller by a removal is held to the 20-object limit of a plan the assistant writes; the 30-object limit of a generated plan does not carry over to it. So removing objects from a generated plan of more than 20 objects is refused.\n- Reuse warning: uses written before or after the name (\"X is reused\", \"existing X domain\", \"use X\", a default that names the type) are recognised; the old exception that accepted any sibling app's authorization object is removed.\n- Lessons: only the lines of lessons Coreloom wrote on an Accept are served (see above).\n- The assistant's always-loaded rules were shortened slightly so they stay below Claude Code's 4,096-character limit with masking and a landscape; no rule was dropped.\n- Masking: the first version of the UI5 module name rule let partner names of the form \"sap.m.<name>\" through in CSV, OData and SQL data reads; it now applies only to names learned from an app's manifest.json. A real long number next to its own stand-in is still reported, and a customer name written in another case keeps its \"Please check\".\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/SKILL.md",
+      "sha256": "c2cfe50f939cd56f4c5ef1db67c2ed5130eeabe810d7eb0d3041851ae09e78d7",
+      "size": 7163
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/SKILL.md",
+      "sha256": "d84432eb363816e059ce9a8e7c3fdfa2f9a1d8825d348920902cdb9bcf9e6514",
+      "size": 5103
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-atc-repair-loop/SKILL.md",
+      "sha256": "2b0a3e50087d030003bc84b9089796b300a26b39cea875fe8e2fd46baba7f614",
+      "size": 5197
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/SKILL.md",
+      "sha256": "70789412e16309ac241b7739485f026326cd3b9a0089361be6adda0b23276a11",
+      "size": 9588
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "34156820e3681c3b3e6b901305677dfec3bfe171c283692d552e13063cfd3e71",
+      "size": 26174909
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "bc70057422fe8cf11b4e3ba30927287b790747fe1ccc5f66f6300ef0a10bd23f",
+      "size": 3134595
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "123dbc3361ebdca0e8a625377876dbf46be1cf6a4a0478f33a6acd4b1a0076b9",
+      "size": 6099061
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "d97ee6c3bb7bb2e84e66b33ac7005b8deba33c267b82586903938c3396da2ea5",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "69c698df1866720616876ca1818102ee81e5e95faf3c7cacecf0d64e4f2a310c",
+      "size": 1589331
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "e506d6e6e035537d7f9abcbe7778fe4141fb3a12ca6a6efb368608eb5e6e3fee",
+      "size": 6792359
+    }
+  ],
+  "createdAt": "2026-12-06T07:35:51.839Z",
+  "signature": "SdXo2CmnjpAXHf5yXbFJhdjYJ4qDGdAV0As6YuvL4HGXijrhrFwYd/OEbKJt7BQI2Ak1Ask9+HeVsiFWOsGADQ=="
+}
