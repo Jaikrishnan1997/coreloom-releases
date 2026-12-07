@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.9",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.9 (test)\n\nACTION FOR THE OWNER: reinstall the helper programs\n- The DDIC delete helper ZCFGAI_DDIC_DELETE is now version 2. After installing rc.9, open Setup > Install helper programs and install the helpers again. A delete plan with a search help, database view or lock object is refused until v2 is installed (\"helper ZCFGAI_DDIC_DELETE v2 is not usable here\"; an installed v1 is named as version 1).\n\nDDIC activation order (waves)\n- The dictionary objects of a plan are now written and activated in dependency waves instead of one activation at the end: domains and data elements before the structures and tables that use them, an included structure before the structure that includes it, a table type before the structure that is typed with it, the check table of a foreign key before the table, a currency / unit reference table before the table that names it in @Semantics.\n- Objects that use each other are written and activated together. A new object that sits on a change of the same plan waits for a later round, so SAP always checks against an active dictionary.\n- Table types that other plan objects name are activated with them. A retry recomputes the same waves and never writes an object differently from the approved card.\n- The card's \"Dependencies / layers\" line shows the write order.\n- Refused before approval: a structure or table field bound with value help to a NEW search help of the same plan, or typed with a NEW view of the plan. Build such a plan in two steps (first without the binding, then a second plan that changes the table).\n- When a text on the assessment card was cut to its field limit, the AI is told which field was cut.\n\nDDIC delete helper v2 (search help, database view, lock object)\n- A deleted view no longer loops on \"still there\". The helper now marks the object directory entry (TADIR) deleted in the same step, and the run proves \"gone\" from the dictionary definition plus TADIR, never from the ADT object read.\n- A view / lock object / search help whose definition was already deleted by an earlier attempt (only its TADIR entry left) is finished by a new delete plan: the card says so, and only the TADIR entry is marked deleted.\n- That path never deletes a definition: if the helper finds one, nothing is deleted and the step asks for Retry. An unreadable dictionary answer is never taken as \"already gone\".\n\nDelete: the app name rule\n- A delete card accepts an object of the app when its name carries the app key as a whole segment, or, only where SAP's name limit leaves no room for the full prefix, the short form (the key without its underscores plus up to 3 characters), for example ZMSKM8CTCK for ZMSK_M8_C.\n- Another app's objects with a longer key (ZMSK_Q6N_T for app ZMSK_Q6) are refused. Only customer Z / Y objects in the allowed packages are ever deleted, through an approved card.\n\nSkill texts are never masked; pack secret check at load\n- Skill pack texts (templates, rules) go to the AI unmasked, as written. Only texts that come from the client system are masked.\n- Every skill pack is checked for secret-shaped text when it is loaded (repository head, client pins, daily update), with the same rule as the Git push check. A pack with a hit is refused and the previous pack keeps serving; the refusal names the file, line and rule, never the value. Over-long lines, secret-shaped file names and failed checks are refused too.\n\nCredential over-masking narrowed\n- A plain dictionary word that was once learned as a credential value (for example \"per\", \"goods\", \"material\") is now masked only at credential sites (password keys, connection strings, headers), no longer in every code literal. Real passwords that read as words (for example \"letmein\") stay masked everywhere. Such entries appear on the mask review list.\n\nIn-plan precheck and the IS INITIAL rule\n- The ATC / syntax pre-check before approval now judges each finding: a finding that only waits for another object of the same plan (for example a new interface) is shown as \"depends on objects of this plan\" and does not block; every other finding of the class is still a real P1.\n- New offline rule before the card: `IS INITIAL` / `IS NOT INITIAL` after a string, Boolean or predicate function (for example `condense( v ) IS INITIAL`) is refused with the fix (compare with the initial value, or `NOT line_exists( ... )`). SAP refuses that code at activation.\n- When SAP stopped at the first error, the card says the class was not fully checked (warn, never pass).\n\nFunction groups, router, New chat, card texts\n- Function group leftovers of a stopped run (inactive TOP or function module) can be completed: TOP / U01 includes written by the AI are folded into the group and its module; the card line \"Earlier objects reused\" lists them. A function group that is not Coreloom's own is never reused.\n- An agreed CREATE is never met by a CHANGE of existing code.\n- Router: \"a class ... with its ABAP Unit test class\" now goes to the build route; run, test and import orders keep their routes.\n- New header button New chat (same as the menu, /new and Ctrl+N); the Clean view switch says it shows the same conversation.\n- Removing objects from a plan also refreshes its title, purpose and acceptance texts on the new card.\n- test_abap_unit says \"not run - class inactive, activate first\" instead of reporting 0 tests.\n- A whole-app delete route line reads \"<app> + every object of it\".\n\nCreated-object registry cleanup\n- When a delete plan proves an object gone, Coreloom forgets it as \"created by Coreloom\". A same-name object created later by someone else is therefore never treated as Coreloom's own.\n- Re-creating a transaction or number range object over a TADIR entry left by a delete is allowed only when that entry is marked deleted, is in the plan's package and is not locked in another open request.\n\nKnown limits\n- AMDP methods on CDS views with session-client handling: no change in this release (the AMDP change is on hold).\n- Determination generation for RAP behaviour pools: not part of this release.\n- Router: reusing an existing customizing request is not yet handled by the router.\n- A masked entity name in a plan can still end as PLAN_INVALID; rephrase with the real name in a new plan.\n- The search help binding refusal (above) is stricter than SAP may need; it is not yet proven live whether SAP only warns.\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report-740.md",
+      "sha256": "7d8706cf41f027d6ffa8fdde2bb7261451ca4c062216cc4b9bb33f32f66b91cf",
+      "size": 10792
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "cbad9a0ceb29fe4dd707f4b3e8ddb217d5c20a28dbfff4e201f4ac0f63244e93",
+      "size": 11878
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-table-function.md",
+      "sha256": "f2423948aff0e7d380a947f2bd9d2c03394b10804a214906aa72ba6f2dcf8965",
+      "size": 4749
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/SKILL.md",
+      "sha256": "f66f3b8b58f35a691f7e1a380348b18eb22ff90486637ef5ea98dd6f7a1acbb0",
+      "size": 7571
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "bc54d3e716320ed142a19afc1050fc9f1d54a21f49c33203897765a6448b63ee",
+      "size": 292035
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "223a7010cd0b134b8136d76a76561641b53ab7f2d6a73198bdcd6fc961ce27a7",
+      "size": 26587017
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "753b8f862465a39b06d2e262b2dde990a90198224de17b880c707fd19d8329d5",
+      "size": 3183799
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "b7c80039857d7f8d841d50f2cea6d894d39f0969f4f60f8c52aba26fc3814d29",
+      "size": 6268081
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "b1c9e6bfd69dd13a7168934408f59fd54c3a5959e464217575b13525db98c756",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "a12052f486fd439d1b9ed9b59f1f1eb0294c0cdba8089c0c389206bef78d4210",
+      "size": 1609451
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "231761cd3c1a0b68eb57b64a2ad7afb3c38a12953b8a12cbd40c4cc68bf04f31",
+      "size": 6820535
+    }
+  ],
+  "createdAt": "2026-12-07T04:22:47.332Z",
+  "signature": "sn3IJwzXfL7MMHOW4r+2TzZmvAQ/0x1Gt/ZZB2tzuYo57ONJ7wINFEZlIgJCKwBZBjZeRDbkJ9L1g2vWgRTZCQ=="
+}
