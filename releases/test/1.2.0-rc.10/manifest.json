@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "version": "1.2.0-rc.10",
+  "channel": "test",
+  "notes": "Coreloom 1.2.0-rc.10 (test)\n\nACTION FOR THE OWNER: reinstall the helper programs\n- The number range helper ZCFGAI_NUMRANGE_PUT is now version 6. After installing rc.10, open Setup > Install helper programs and install the helpers again. A number range plan is refused until v6 is installed.\n\nNumber range delete after the domain is gone\n- A number range object can be deleted even when its length domain was deleted earlier (the object still sits in the number range table). The delete no longer depends on the domain; helper v6 does the delete on its own.\n\nFunction module delete folded into the group\n- Deleting a function module is now part of deleting its function group in the same plan, instead of a separate step that could stop the group delete.\n\nRequired coding skill delivered on every write path\n- The coding skill the audit requires is now delivered with the kind templates on every path that writes: draft put, revise, propose and plan propose. A writer that had not read the skill itself no longer gets a \"required skill not delivered\" warning. The first propose of a kind may be held once with the names to read; the same call again goes through.\n\nRouter: use the existing request\n- Sentences such as \"do not create a new customizing request, use the existing request DS4K...\" now stay in the change and no longer go to the transport route. Release, import, create-new-transport and change-owner orders keep their route.\n\nDeterminations generated\n- RAP determinations are generated from the spec, with the reserved-name and key checks of the generator.\n\nReserved names ORDER / COMMENT\n- CDS and table field names that are SQL reserved words (for example ORDER, COMMENT) are renamed by the generator or refused with the fix before the card, instead of failing at activation.\n\nKey-name masking fix\n- A technical name made only of technical words (for example Uuid, Item Uuid, ItemUuid) that was learned as a partner name stays readable in an app spec. A real customer or partner name stays masked wherever it stands, also inside a field, entity or key name you chose, in table rows and in checks at exit. Restore writes the value in the spelling the matchers find.\n\nSAP syntax proof before the card for new classes\n- A new class is now copied to $TMP and syntax-checked by SAP before the card is shown; a syntax error is refused with SAP's message. The copy is removed afterwards.\n\nKnown limits\n- A table function and its AMDP class cannot be proven by the $TMP copy before the card; they are checked at activation.\n- If the shadow check wrongly refuses with \"failed\" (a false refusal), the escape is the setting write.atc.shadow = false.\n",
+  "files": [
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "14f135ca226457ed54e9edb3e0eb5566c64e51c692a39304f046da921d5c2522",
+      "size": 11878
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-number-range-object.md",
+      "sha256": "4bd1f90689470f6d51339238351ead684045b7779068e642d2afbacd6c436681",
+      "size": 3975
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/SKILL.md",
+      "sha256": "fa7021e5068f0c06c93a76952c0af5db4da9f0f5cfd65f0e22b1fee152bc300c",
+      "size": 7735
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "f9d934fa2046d5d6903b62f62d2e553e62c72e6bd079f3c0b7d59e0f9b448049",
+      "size": 292118
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "d9c51825f3d8b5a98cb4c08f5d35cbf65f9c951774456f35832347fb7e966ae5",
+      "size": 26635929
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "61847147d8e1d9ce0cf87ecd8721541ce3dfd7f9d1314d2a145911c4f7f1aab9",
+      "size": 3191151
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "adb344e8e4d98377a51a1230a012f55e4377c5b6251c76ba401f8fca6a6f12b9",
+      "size": 6287543
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "a382a21c210f4a9a2829121637371c7ea60b865baab19a9867df99dbcc54eb5c",
+      "size": 119
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "b26e75cf3c7e930aefdea04d36b22b2234f9d3ea04517357c628c36cd571e383",
+      "size": 1614137
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "f91c7f543ee88a41d5afacd794b84767d6551b700c7252f67395f3ec4982f523",
+      "size": 6827861
+    }
+  ],
+  "createdAt": "2026-12-07T10:36:18.243Z",
+  "signature": "CFCJtq3KNayFrIaLHAei9dgGVCsMxIqTRvPqsZh5BkQiTYc5pNg3eUCxFcScywgGMhnZW+K3Qvqm0s7P/r+wAw=="
+}
