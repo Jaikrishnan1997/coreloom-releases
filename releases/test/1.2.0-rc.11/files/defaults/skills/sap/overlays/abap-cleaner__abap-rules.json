@@ -1,0 +1,1275 @@
+{
+  "entry": "sap:abap-cleaner/abap-rules",
+  "default": {
+    "minBasis": 700,
+    "langVersion": "any",
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "ABAP Cleaner honours the target release (ABAP.java RELEASE_RESTRICTION_NAMES 7.02..7.58); rules without a declared release only reformat",
+    "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/base/ABAP.java:155-180"
+  },
+  "items": [
+    {
+      "id": "AbapDocLangRule",
+      "match": {
+        "file": "docs/rules/AbapDocLangRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/AbapDocLangRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AbapDocParametersRule",
+      "match": {
+        "file": "docs/rules/AbapDocParametersRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/AbapDocParametersRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AddToEtcRule",
+      "match": {
+        "file": "docs/rules/AddToEtcRule.md"
+      },
+      "minBasis": 754,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "default output uses += -= *= /= (7.54); below 7.54 the rule only replaces with a = a + ... or keeps the statement, depending on option 'AddToReplacementStyle' - use that fallback, never += ; not on ECC",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/AddToEtcRule.java:109"
+    },
+    {
+      "id": "AlignAbapDocRule",
+      "match": {
+        "file": "docs/rules/AlignAbapDocRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignAbapDocRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignAliasesForRule",
+      "match": {
+        "file": "docs/rules/AlignAliasesForRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignAliasesForRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignAssignmentsRule",
+      "match": {
+        "file": "docs/rules/AlignAssignmentsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignAssignmentsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignClearFreeAndSortRule",
+      "match": {
+        "file": "docs/rules/AlignClearFreeAndSortRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignClearFreeAndSortRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignCondExpressionsRule",
+      "match": {
+        "file": "docs/rules/AlignCondExpressionsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "only aligns existing COND / SWITCH expressions (7.40 SP02); reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignCondExpressionsRule.java:166 + SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "AlignDeclarationsRule",
+      "match": {
+        "file": "docs/rules/AlignDeclarationsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignDeclarationsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignFormDeclarationRule",
+      "match": {
+        "file": "docs/rules/AlignFormDeclarationRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "formats obsolete FORM declarations; FORM is not allowed in ABAP for Cloud Development, so only Standard ABAP (ECC / S/4HANA on-prem)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignFormDeclarationRule.java:53"
+    },
+    {
+      "id": "AlignLogicalExpressionsRule",
+      "match": {
+        "file": "docs/rules/AlignLogicalExpressionsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignLogicalExpressionsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignMethodsDeclarationRule",
+      "match": {
+        "file": "docs/rules/AlignMethodsDeclarationRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignMethodsDeclarationRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignMethodsForTestingRule",
+      "match": {
+        "file": "docs/rules/AlignMethodsForTestingRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignMethodsForTestingRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignMethodsRedefinitionRule",
+      "match": {
+        "file": "docs/rules/AlignMethodsRedefinitionRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignMethodsRedefinitionRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignParametersRule",
+      "match": {
+        "file": "docs/rules/AlignParametersRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignParametersRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignPerformRule",
+      "match": {
+        "file": "docs/rules/AlignPerformRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "formats obsolete PERFORM calls; not allowed in ABAP for Cloud Development, so only Standard ABAP",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignPerformRule.java:55"
+    },
+    {
+      "id": "AlignSelectClausesRule",
+      "match": {
+        "file": "docs/rules/AlignSelectClausesRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignSelectClausesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignSelectFromRule",
+      "match": {
+        "file": "docs/rules/AlignSelectFromRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignSelectFromRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignSelectListsRule",
+      "match": {
+        "file": "docs/rules/AlignSelectListsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignSelectListsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AlignWithSecondWordRule",
+      "match": {
+        "file": "docs/rules/AlignWithSecondWordRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/alignment/AlignWithSecondWordRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AssertClassRule",
+      "match": {
+        "file": "docs/rules/AssertClassRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/AssertClassRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "AssertEqualsBooleanRule",
+      "match": {
+        "file": "docs/rules/AssertEqualsBooleanRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); uses CL_ABAP_UNIT_ASSERT=>ASSERT_TRUE/ASSERT_FALSE",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/AssertEqualsBooleanRule.java:24"
+    },
+    {
+      "id": "AssertEqualsSubrcRule",
+      "match": {
+        "file": "docs/rules/AssertEqualsSubrcRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); uses CL_ABAP_UNIT_ASSERT=>ASSERT_SUBRC - [check on the system] that the method exists on 7.0x systems before using it",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/AssertEqualsSubrcRule.java:24 | [check on the system]"
+    },
+    {
+      "id": "AssertParameterOrderRule",
+      "match": {
+        "file": "docs/rules/AssertParameterOrderRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/AssertParameterOrderRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "CalculationAssignmentRule",
+      "match": {
+        "file": "docs/rules/CalculationAssignmentRule.md"
+      },
+      "minBasis": 754,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces calculation assignment operators += -= *= /= &&= (7.54); not on ECC",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/CalculationAssignmentRule.java:44"
+    },
+    {
+      "id": "CallMethodRule",
+      "match": {
+        "file": "docs/rules/CallMethodRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); replaces CALL METHOD with functional call meth( ) (available on all 7.0x releases); dynamic calls are kept",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/CallMethodRule.java:37"
+    },
+    {
+      "id": "CamelCaseInCdsTestRule",
+      "match": {
+        "file": "docs/rules/CamelCaseInCdsTestRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "works on local test classes for CDS views (CDS test double framework) with VDM view names; S/4HANA / cloud only - [check on the system] for CL_CDS_TEST_ENVIRONMENT availability",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/prettyprinter/CamelCaseInCdsTestRule.java:61 | [check on the system]"
+    },
+    {
+      "id": "CamelCaseNameRule",
+      "match": {
+        "file": "docs/rules/CamelCaseNameRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "changes known VDM CDS view and field names (I_/C_ views of S/4HANA) to CamelCase; no VDM views on ECC, so not relevant there",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/prettyprinter/CamelCaseNameRule.java:53"
+    },
+    {
+      "id": "CdsTestClassLinesRule",
+      "match": {
+        "file": "docs/rules/CdsTestClassLinesRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "formats test classes for CDS views (CDS test double framework); S/4HANA / cloud only - [check on the system] for CL_CDS_TEST_ENVIRONMENT availability",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/emptylines/CdsTestClassLinesRule.java:61 | [check on the system]"
+    },
+    {
+      "id": "ChainOfOneRule",
+      "match": {
+        "file": "docs/rules/ChainOfOneRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/ChainOfOneRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ChainRule",
+      "match": {
+        "file": "docs/rules/ChainRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/ChainRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "CheckInLoopRule",
+      "match": {
+        "file": "docs/rules/CheckInLoopRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/CheckInLoopRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "CheckOutsideLoopRule",
+      "match": {
+        "file": "docs/rules/CheckOutsideLoopRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/CheckOutsideLoopRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ClassDefinitionRule",
+      "match": {
+        "file": "docs/rules/ClassDefinitionRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/ClassDefinitionRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ClosingBracketsPositionRule",
+      "match": {
+        "file": "docs/rules/ClosingBracketsPositionRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/spaces/ClosingBracketsPositionRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "CommentTypeRule",
+      "match": {
+        "file": "docs/rules/CommentTypeRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/CommentTypeRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ComparisonOperatorRule",
+      "match": {
+        "file": "docs/rules/ComparisonOperatorRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/ComparisonOperatorRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "CondenseRule",
+      "match": {
+        "file": "docs/rules/CondenseRule.md"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces string function condense( ) (7.02); rule code states why no release check is declared",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/CondenseRule.java:55"
+    },
+    {
+      "id": "CreateObjectRule",
+      "match": {
+        "file": "docs/rules/CreateObjectRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces NEW instance operator; rule code declares 7.40, NEW came with 7.40 SP02 (ABAP news 7.40 SP02)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/CreateObjectRule.java:46 + SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "DescribeTableRule",
+      "match": {
+        "file": "docs/rules/DescribeTableRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); introduces built-in function lines( ), which the cleaner treats as available on all supported releases",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/DescribeTableRule.java:31"
+    },
+    {
+      "id": "EmptyCommandRule",
+      "match": {
+        "file": "docs/rules/EmptyCommandRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/EmptyCommandRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EmptyLinesInClassDefinitionRule",
+      "match": {
+        "file": "docs/rules/EmptyLinesInClassDefinitionRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/emptylines/EmptyLinesInClassDefinitionRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EmptyLinesOutsideMethodsRule",
+      "match": {
+        "file": "docs/rules/EmptyLinesOutsideMethodsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/emptylines/EmptyLinesOutsideMethodsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EmptyLinesWithinMethodsRule",
+      "match": {
+        "file": "docs/rules/EmptyLinesWithinMethodsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/emptylines/EmptyLinesWithinMethodsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EmptySectionsInClassDefRule",
+      "match": {
+        "file": "docs/rules/EmptySectionsInClassDefRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/EmptySectionsInClassDefRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EndOfCommentRule",
+      "match": {
+        "file": "docs/rules/EndOfCommentRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/EndOfCommentRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EqualsSignChainRule",
+      "match": {
+        "file": "docs/rules/EqualsSignChainRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/EqualsSignChainRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "EscapeCharForParametersRule",
+      "match": {
+        "file": "docs/rules/EscapeCharForParametersRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/EscapeCharForParametersRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ExitOutsideLoopRule",
+      "match": {
+        "file": "docs/rules/ExitOutsideLoopRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/ExitOutsideLoopRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ExportingKeywordRule",
+      "match": {
+        "file": "docs/rules/ExportingKeywordRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); omits optional EXPORTING keyword (any release)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/ExportingKeywordRule.java"
+    },
+    {
+      "id": "FinalVariableRule",
+      "match": {
+        "file": "docs/rules/FinalVariableRule.md"
+      },
+      "minBasis": 757,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replaces DATA( ) with FINAL( ) inline declarations (7.57 = S/4HANA 2022+); not on ECC or S/4HANA <= 2021",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/FinalVariableRule.java:55"
+    },
+    {
+      "id": "IfBlockAtLoopEndRule",
+      "match": {
+        "file": "docs/rules/IfBlockAtLoopEndRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/IfBlockAtLoopEndRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "IfBlockAtMethodEndRule",
+      "match": {
+        "file": "docs/rules/IfBlockAtMethodEndRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/IfBlockAtMethodEndRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ImplicitTypeRule",
+      "match": {
+        "file": "docs/rules/ImplicitTypeRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/ImplicitTypeRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "IndentRule",
+      "match": {
+        "file": "docs/rules/IndentRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/prettyprinter/IndentRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "LocalDeclarationOrderRule",
+      "match": {
+        "file": "docs/rules/LocalDeclarationOrderRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/LocalDeclarationOrderRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "LogicalOperatorPositionRule",
+      "match": {
+        "file": "docs/rules/LogicalOperatorPositionRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/LogicalOperatorPositionRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "MoveToRule",
+      "match": {
+        "file": "docs/rules/MoveToRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); MOVE a TO b -> b = a works on all releases, BUT 'MOVE EXACT a TO b' is rewritten to 'b = EXACT #( a )' (EXACT operator 7.40 SP02) - on releases below 7.40 SP02 keep MOVE EXACT",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/MoveToRule.java:136 + SAP keyword documentation (ABAP release news)"
+    },
+    {
+      "id": "NeedlessClearRule",
+      "match": {
+        "file": "docs/rules/NeedlessClearRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/NeedlessClearRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "NeedlessParenthesesRule",
+      "match": {
+        "file": "docs/rules/NeedlessParenthesesRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/NeedlessParenthesesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "NeedlessSpacesRule",
+      "match": {
+        "file": "docs/rules/NeedlessSpacesRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/spaces/NeedlessSpacesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "NotIsRule",
+      "match": {
+        "file": "docs/rules/NotIsRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/NotIsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "OneCommandPerLineRule",
+      "match": {
+        "file": "docs/rules/OneCommandPerLineRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/emptylines/OneCommandPerLineRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "PragmaPositionRule",
+      "match": {
+        "file": "docs/rules/PragmaPositionRule.md"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "only moves existing pragmas (pragmas since 7.02); reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/PragmaPositionRule.java:36"
+    },
+    {
+      "id": "PseudoCommentRule",
+      "match": {
+        "file": "docs/rules/PseudoCommentRule.md"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replaces pseudo comments with pragmas ##... (pragmas since 7.0 EhP2 = 7.02)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/PseudoCommentRule.java:53"
+    },
+    {
+      "id": "RaiseTypeRule",
+      "match": {
+        "file": "docs/rules/RaiseTypeRule.md"
+      },
+      "minBasis": 752,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces RAISE EXCEPTION NEW ... (7.52); not on ECC (max SAP_BASIS 750)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/RaiseTypeRule.java:51"
+    },
+    {
+      "id": "ReadTableRule",
+      "match": {
+        "file": "docs/rules/ReadTableRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces table expressions, line_exists( ), line_index( ); rule code declares 7.40, table expressions came with 7.40 SP02 (SP level from ABAP news 7.40 SP02)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/ReadTableRule.java:62 + SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "ReceivingKeywordRule",
+      "match": {
+        "file": "docs/rules/ReceivingKeywordRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); functional call with assignment, no new syntax beyond 7.00",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/ReceivingKeywordRule.java:25"
+    },
+    {
+      "id": "SelfReferenceMeRule",
+      "match": {
+        "file": "docs/rules/SelfReferenceMeRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/SelfReferenceMeRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "SpaceAroundCommentSignRule",
+      "match": {
+        "file": "docs/rules/SpaceAroundCommentSignRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/spaces/SpaceAroundCommentSignRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "SpaceAroundTextLiteralRule",
+      "match": {
+        "file": "docs/rules/SpaceAroundTextLiteralRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/spaces/SpaceAroundTextLiteralRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "SpaceBeforePeriodRule",
+      "match": {
+        "file": "docs/rules/SpaceBeforePeriodRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/spaces/SpaceBeforePeriodRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "StringTemplateRule",
+      "match": {
+        "file": "docs/rules/StringTemplateRule.md"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces string templates |...{ }...| (7.02)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/StringTemplateRule.java:51"
+    },
+    {
+      "id": "TranslateRule",
+      "match": {
+        "file": "docs/rules/TranslateRule.md"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "introduces string functions to_upper( ) / to_lower( ) / translate( ) (7.02); rule code states why no release check is declared",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/TranslateRule.java:60"
+    },
+    {
+      "id": "TypoRule",
+      "match": {
+        "file": "docs/rules/TypoRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rewrites only into syntax available on all releases (no new syntax); rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/TypoRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "UnusedParametersRule",
+      "match": {
+        "file": "docs/rules/UnusedParametersRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); adds TODO comments only; ##NEEDED pragma it honours exists since 7.02",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/UnusedParametersRule.java:44"
+    },
+    {
+      "id": "UnusedVariablesRule",
+      "match": {
+        "file": "docs/rules/UnusedVariablesRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "rule declares no getRequiredAbapRelease (base Rule.java: NO_REQUIRED_RELEASE); option 'add pragma ##NEEDED' writes a pragma (pragmas since 7.02) - on 7.00/7.01 use the TODO-comment option",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/declarations/UnusedVariablesRule.java:104 + SAP keyword documentation (ABAP release news)"
+    },
+    {
+      "id": "UpperAndLowerCaseRule",
+      "match": {
+        "file": "docs/rules/UpperAndLowerCaseRule.md"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformat only (layout/case/empty lines), no syntax change: any release",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/prettyprinter/UpperAndLowerCaseRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "ValueStatementRule",
+      "match": {
+        "file": "docs/rules/ValueStatementRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "only shortens existing VALUE #( ) constructor expressions (VALUE since 7.40 SP02), so it only acts on code that already needs 7.40",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/syntax/ValueStatementRule.java:48 + SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    }
+  ]
+}
