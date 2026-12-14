@@ -1,0 +1,64 @@
+{
+  "entry": "sap:code-pal-for-abap/checks",
+  "default": {
+    "minBasis": 740,
+    "minSp": 8,
+    "langVersion": "standard",
+    "products": [
+      "ecc",
+      "s4op"
+    ],
+    "reason": "legacy code pal edition needs SAP NetWeaver 7.40 SP8+ (local SCI/ATC checks); not for ABAP Cloud / Public Cloud - use the separate Cloud Edition there",
+    "evidence": "SAP/code-pal-for-abap@0fce18a README.md:11 and README.md:34"
+  },
+  "items": [
+    {
+      "id": "test-seam-usage",
+      "match": {
+        "file": "docs/checks/test-seam-usage.md"
+      },
+      "minBasis": 750,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "check targets TEST-SEAM, which exists from 7.50; on 7.40 systems it finds nothing",
+      "evidence": "SAP/code-pal-for-abap@0fce18a src/examples/y_demo_failures.clas.abap:468 ('SAP_BASIS >= 7.50')"
+    },
+    {
+      "id": "db-access-in-ut",
+      "match": {
+        "file": "docs/checks/db-access-in-ut.md",
+        "heading": "3. Test Frameworks"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "check itself runs on the code-pal baseline; the remedy (CL_OSQL_TEST_ENVIRONMENT / CL_CDS_TEST_ENVIRONMENT test doubles) needs newer releases - [check on the system] that these classes exist before proposing them",
+      "evidence": "SAP/code-pal-for-abap@0fce18a docs/checks/db-access-in-ut.md:36-39 | [check on the system]"
+    },
+    {
+      "id": "unit-test-coverages",
+      "match": {
+        "file": "docs/checks/unit-test-coverages.md"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "statement/branch/procedure coverage checks call CL_AUCV_TASK and IF_SCV_COVERAGE - [check on the system] that the coverage API exists on the system",
+      "evidence": "SAP/code-pal-for-abap@0fce18a src/foundation/y_unit_test_coverage.clas.abap:40 | [check on the system]"
+    }
+  ]
+}
