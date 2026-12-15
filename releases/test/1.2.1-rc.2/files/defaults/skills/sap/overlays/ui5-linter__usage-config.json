@@ -1,0 +1,42 @@
+{
+  "entry": "sap:ui5-linter/usage-config",
+  "default": {
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "CLI/config usage is release-neutral (Node.js tool); only the fix target version matters",
+    "evidence": "SAP/ui5-linter@d3432b7 README.md:74"
+  },
+  "items": [
+    {
+      "id": "features-target-1136",
+      "match": {
+        "file": "README.md",
+        "heading": "Features"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "hints and fixes target UI5 1.136 or newer; on older UI5 treat findings as UI5 2.x readiness and check each replacement against the release bands",
+      "evidence": "SAP/ui5-linter@d3432b7 README.md:57"
+    },
+    {
+      "id": "autofix-target-1136",
+      "match": {
+        "file": "README.md",
+        "heading": "`--fix`"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "--fix writes replacements aimed at 1.136+; on older systems use the dry run first and keep only fixes whose API exists in the system's UI5",
+      "evidence": "SAP/ui5-linter@d3432b7 README.md:167 + SAP/ui5-linter@d3432b7 README.md:57"
+    }
+  ]
+}
