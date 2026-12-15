@@ -1,0 +1,307 @@
+{
+  "entry": "sap:ui5-linter/rules",
+  "default": {
+    "products": [
+      "s4op",
+      "cloud"
+    ],
+    "reason": "rules target UI5 2.x readiness; on S/4HANA 2023 (UI5 1.120) findings whose replacement is newer than the system's UI5 are readiness items, not fixes; UI5 by release: 1909 1.71, 2020 1.84, 2021 1.96, 2022 1.108, 2023 1.120, 2025 1.136 [check on the system]",
+    "evidence": "SAP/ui5-linter@d3432b7 README.md:57 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md"
+  },
+  "items": [
+    {
+      "id": "async-component-flags",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "async-component-flags"
+      },
+      "minUi5": "1.89",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "proposes sap.ui.core.IAsyncContentCreation (1.89); below 1.89 keep async: true on rootView and routing in manifest",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (IAsyncContentCreation 1.89) + SAP/ui5-linter@d3432b7 docs/Rules.md:25"
+    },
+    {
+      "id": "csp-unsafe-inline-script",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "csp-unsafe-inline-script"
+      },
+      "minUi5": "1.58",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replacement for inline bootstrap script is sap/ui/core/ComponentSupport or a module-based on-init (1.58) - [check on the system]",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (ComponentSupport 1.58 [check on the system])"
+    },
+    {
+      "id": "no-ambiguous-event-handler",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-ambiguous-event-handler"
+      },
+      "minUi5": "1.69",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "fix via core:require needs 1.69; the dot-prefixed controller handler works on all versions - use that below 1.69",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (core:require 1.69)"
+    },
+    {
+      "id": "no-deprecated-api",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-deprecated-api"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "linter hints/fixes target UI5 1.136+; replacements start at different versions (Component.create/View.create 1.56, Fragment.load + sap/base 1.58, Lib/Messaging/Core.ready 1.118, Element.getElementById 1.119, ControlBehavior, Security 1.120, manifest v2 1.136) - on an older UI5 accept a proposed replacement only after the band check; otherwise report it as UI5 2.x readiness",
+      "evidence": "SAP/ui5-linter@d3432b7 README.md:57 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md"
+    },
+    {
+      "id": "no-deprecated-theme",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-deprecated-theme"
+      },
+      "minUi5": "1.102",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replacement theme sap_horizon needs 1.102; below that use sap_fiori_3 (1.65+)",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (sap_horizon 1.102)"
+    },
+    {
+      "id": "no-deprecated-control-renderer-declaration",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-deprecated-control-renderer-declaration"
+      },
+      "minUi5": "1.67",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "correct renderer declaration with apiVersion 2 (semantic rendering) needs 1.67; apiVersion 4 [check on the system]",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (renderer apiVersion 2 1.67) | [check on the system]"
+    },
+    {
+      "id": "no-globals",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-globals"
+      },
+      "minUi5": "1.58",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replacement is module import via sap.ui.define/require; the sap/base/* modules most fixes import exist from 1.58",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (sap/base/* 1.58)"
+    },
+    {
+      "id": "no-implicit-globals",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-implicit-globals"
+      },
+      "minUi5": "1.69",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "fix for odata globals in bindings is an explicit core:require import (1.69)",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (core:require 1.69)"
+    },
+    {
+      "id": "no-pseudo-modules",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-pseudo-modules"
+      },
+      "minUi5": "1.120",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "replacement imports enum/type modules directly instead of the library pseudo module - [check on the system] that the module exists in the system's UI5 version",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Rules.md:103 | [check on the system]"
+    },
+    {
+      "id": "prefer-test-starter",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "prefer-test-starter"
+      },
+      "minUi5": "1.124",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Test Starter concept is newer than UI5 1.120 - [check on the system] (believed 1.124); on 1.120 keep the classic QUnit/OPA test pages",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Rules.md:118 | [check on the system]"
+    },
+    {
+      "id": "no-outdated-manifest-version",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-outdated-manifest-version"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Manifest Version 2 is supported only from UI5 1.136; on older systems keep manifest 1.x (finding = readiness only)",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Rules.md:145"
+    },
+    {
+      "id": "no-removed-manifest-property",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-removed-manifest-property"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "properties to remove belong to Manifest Version 2 (1.136); do not remove them on older UI5",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Rules.md:145"
+    },
+    {
+      "id": "no-legacy-ui5-version-in-manifest",
+      "match": {
+        "file": "docs/Rules.md",
+        "heading": "no-legacy-ui5-version-in-manifest"
+      },
+      "minUi5": "1.136",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "raising minUI5Version for Manifest Version 2 needs a 1.136 runtime; never set minUI5Version above the system's UI5",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Rules.md:145"
+    },
+    {
+      "id": "autofix-jquery-sap-apis",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "jQuery.sap APIs"
+      },
+      "minUi5": "1.58",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "jQuery.sap.* replacements are sap/base/* modules (1.58)",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (sap/base 1.58)"
+    },
+    {
+      "id": "autofix-component-application-apis",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Component/Application APIs"
+      },
+      "minUi5": "1.118",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Core#getMessageManager replacement sap/ui/core/Messaging needs 1.118",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (Messaging 1.118)"
+    },
+    {
+      "id": "autofix-other-core-apis",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Other Core APIs"
+      },
+      "minUi5": "1.118",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Core#isInitialized -> Core.ready() needs 1.118; below use attachInit",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Scope-of-Autofix.md:111 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md (Core.ready 1.118)"
+    },
+    {
+      "id": "autofix-core-configuration-apis",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Core Configuration APIs (See [#620](https://github.com/UI5/linter/issues/620))"
+      },
+      "minUi5": "1.120",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "configuration getter replacements (sap/base/i18n/Localization, Formatting, sap/ui/core/Theming 1.118-1.120; ControlBehavior, Security 1.120) - [check on the system]",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md | [check on the system]"
+    },
+    {
+      "id": "autofix-library-loading",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Library Loading"
+      },
+      "minUi5": "1.118",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Core#loadLibrary -> sap/ui/core/Lib.load() (1.118 [check on the system])",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Scope-of-Autofix.md:154 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md | [check on the system]"
+    },
+    {
+      "id": "autofix-component-creation",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Component Creation"
+      },
+      "minUi5": "1.56",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Core#createComponent -> Component.create() (1.56)",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Scope-of-Autofix.md:160 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md"
+    },
+    {
+      "id": "autofix-resource-bundle-loading",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Resource Bundle Loading"
+      },
+      "minUi5": "1.118",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "Core#getLibraryResourceBundle -> Lib.getResourceBundleFor (1.118 [check on the system])",
+      "evidence": "coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md | [check on the system]"
+    },
+    {
+      "id": "autofix-other-sync-apis",
+      "match": {
+        "file": "docs/Scope-of-Autofix.md",
+        "heading": "Other APIs"
+      },
+      "minUi5": "1.58",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "sap.ui.view/xmlview -> View.create/XMLView.create (1.56), sap.ui.xmlfragment -> Fragment.load (1.58)",
+      "evidence": "SAP/ui5-linter@d3432b7 docs/Scope-of-Autofix.md:173 + coreloom-skills/skills/coreloom-ui5-fix-review/references/release-bands.md"
+    }
+  ]
+}
