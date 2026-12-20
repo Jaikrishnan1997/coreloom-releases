@@ -1,0 +1,677 @@
+{
+  "entry": "sap:styleguides/clean-abap",
+  "default": {
+    "minBasis": 700,
+    "langVersion": "any",
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "style rules are release-neutral unless an item says otherwise; the guide itself says to validate against the oldest release you support",
+    "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:655"
+  },
+  "items": [
+    {
+      "id": "prefer-functional-to-procedural-language-constructs",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer functional to procedural language constructs"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "examples need DATA( ), NEW, VALUE, table expressions (7.40 SP02); VALUE ... OPTIONAL and xsdbool( ) need 7.40 SP08; index += 1 only from 7.54 (guide itself gives the < 7.54 form index = index + 1)",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:726 + SAP keyword documentation 'News for ABAP 7.40 SP02', SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "avoid-obsolete-language-elements",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Avoid obsolete language elements"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "example uses @-escaped host variables in ABAP SQL (7.40 SP05); which elements are obsolete depends on the system's own release - use the obsolete list of that release",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:770 + SAP keyword documentation 'News for ABAP 7.40 SP05'"
+    },
+    {
+      "id": "prefer-enum-to-constants-interfaces",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer ENUM to constants interfaces"
+      },
+      "minBasis": 751,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "native ENUM needs 7.51 (guide states it); on ECC (max 750) use the enumeration patterns from Enumerations.md instead",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:861"
+    },
+    {
+      "id": "prefer-inline-to-up-front-declarations",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer inline to up-front declarations"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "inline declarations DATA( ) / FIELD-SYMBOL( ) (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "prefer-line-exists-to-read-table-or-loop-at",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer LINE_EXISTS to READ TABLE or LOOP AT"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "line_exists( ) with table expressions (7.40 SP02); below that READ TABLE ... TRANSPORTING NO FIELDS stays correct",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "use-pipe-to-assemble-text",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Use | to assemble text"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "string templates |...| (7.02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02'"
+    },
+    {
+      "id": "use-xsdbool-to-set-boolean-variables",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Use XSDBOOL to set Boolean variables"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "xsdbool( ) (7.40 SP08); on older releases use boolc( ) or IF/ELSE",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "consider-using-predicative-method-calls-for-boolean-methods",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Consider using predicative method calls for boolean methods"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "predicative method calls IF meth( ) (7.02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02'"
+    },
+    {
+      "id": "prefer-simpler-methods-to-regular-expressions",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer simpler methods to regular expressions"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "string functions contains( ) / matches( ) (7.02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02'"
+    },
+    {
+      "id": "prefer-basis-checks-to-regular-expressions",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer basis checks to regular expressions"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "example calls function module SEO_CLIF_CHECK_NAME, which is not a released API: not usable in ABAP for Cloud Development; in cloud use a released API - [check on the system]",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:1678 | [check on the system]"
+    },
+    {
+      "id": "prefer-new-to-create-object",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer NEW to CREATE OBJECT"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "NEW instance operator (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "dump-for-totally-unrecoverable-situations",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Dump for totally unrecoverable situations"
+      },
+      "minBasis": 753,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "RAISE SHORTDUMP needs 7.53 (guide states it); below 7.53 the guide's alternative MESSAGE x... applies (ECC always uses that form)",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:3473"
+    },
+    {
+      "id": "prefer-raise-exception-new-to-raise-exception-type",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer RAISE EXCEPTION NEW to RAISE EXCEPTION TYPE"
+      },
+      "minBasis": 752,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "RAISE EXCEPTION NEW needs 7.52 (guide states it); not on ECC - keep RAISE EXCEPTION TYPE there",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:3484"
+    },
+    {
+      "id": "prefer-pragmas-to-pseudo-comments",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Prefer pragmas to pseudo comments"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "pragmas ##... (7.02); on 7.00/7.01 only pseudo comments exist",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02'"
+    },
+    {
+      "id": "use-test-seams-as-temporary-workaround",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Use test seams as temporary workaround"
+      },
+      "minBasis": 750,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "TEST-SEAM / TEST-INJECTION (7.50)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.50' + SAP/code-pal-for-abap@0fce18a src/examples/y_demo_failures.clas.abap:468"
+    },
+    {
+      "id": "consider-to-use-the-tool-abap-test-double",
+      "match": {
+        "file": "clean-abap/CleanABAP.md",
+        "heading": "Consider to use the tool ABAP test double"
+      },
+      "minBasis": 740,
+      "minSp": 9,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "CL_ABAP_TESTDOUBLE (ABAP Test Double Framework) - [check on the system] that the class exists in the system (introduced around 7.40 SP09)",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/CleanABAP.md:4650 | [check on the system]"
+    },
+    {
+      "id": "modern-inline-declaration-of-variables",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Inline declaration of variables"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "DATA( ) / FIELD-SYMBOL( ) (7.40 SP02); the example SELECT ... INTO TABLE @DATA( ) needs 7.40 SP08",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02', SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "modern-compound-assignment-operators",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Compound Assignment Operators"
+      },
+      "minBasis": 754,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "+= -= *= /= &&= need 7.54 (guide states it); not on ECC",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/sub-sections/ModernABAPLanguageElements.md:145"
+    },
+    {
+      "id": "modern-non-initial-conditions",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Non-Initial Conditions"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "predicative method calls IF meth( ) (7.02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02'"
+    },
+    {
+      "id": "modern-enumerations",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Enumerations"
+      },
+      "minBasis": 751,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "TYPES BEGIN OF ENUM (7.51); not on ECC",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/sub-sections/Enumerations.md:11"
+    },
+    {
+      "id": "modern-check-existence-of-a-table-line",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Check existence of a table line"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "line_exists( ) / table expressions (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-access-table-key-with-uncertain-result",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Access table key with uncertain result"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "VALUE #( itab[ ... ] OPTIONAL ) (7.40 SP08)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "modern-access-table-index",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Access table index"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "table expressions itab[ n ] (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-conditional-distinction",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Conditional distinction"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "COND #( ) (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-case-distinction",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Case distinction"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "SWITCH #( ) (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-case-distinctions-of-reference-types",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Case distinctions of reference types class and interface"
+      },
+      "minBasis": 750,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "CASE TYPE OF and IS INSTANCE OF (7.50)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.50'"
+    },
+    {
+      "id": "modern-cast-data-references",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Cast data references"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "CAST #( ) / NEW (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-create-data-references",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Create data references"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "REF #( ) (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-convert-data-types",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Convert data types"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "CONV #( ) (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-copy-fields-with-matching-names",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Copy fields with matching names"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "CORRESPONDING #( ) operator (7.40 SP05)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP05'"
+    },
+    {
+      "id": "modern-construct-objects-and-data",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Construct objects and data"
+      },
+      "minBasis": 740,
+      "minSp": 2,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "NEW / CAST (7.40 SP02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02'"
+    },
+    {
+      "id": "modern-construct-data-types",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Construct data types"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "VALUE #( ) is 7.40 SP02; the table-comprehension example VALUE #( FOR ... ) needs 7.40 SP05",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP02', SAP keyword documentation 'News for ABAP 7.40 SP05'"
+    },
+    {
+      "id": "modern-filter-tables",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Filter tables"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "FILTER #( ) (7.40 SP08)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "modern-lower-and-upper-case-conversion",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Lower and upper case conversion"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "to_upper( ) / to_lower( ) (7.02)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.02' + SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/commands/TranslateRule.java:60"
+    },
+    {
+      "id": "modern-loop-with-control-break",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Loop with control break"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "LOOP AT ... GROUP BY / LOOP AT GROUP (7.40 SP08)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP08'"
+    },
+    {
+      "id": "modern-behavior-on-not-implemented-interface-methods",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Behavior on not implemented interface methods"
+      },
+      "minBasis": 740,
+      "minSp": 8,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "METHODS ... DEFAULT IGNORE | FAIL - [check on the system] (believed 7.40 SP08)",
+      "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP08' | [check on the system]"
+    },
+    {
+      "id": "modern-partially-implement-interfaces-in-tests",
+      "match": {
+        "file": "clean-abap/sub-sections/ModernABAPLanguageElements.md",
+        "heading": "Partially implement interfaces in tests"
+      },
+      "minBasis": 740,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "INTERFACES ... PARTIALLY IMPLEMENTED in test classes - [check on the system] for the exact release/SP",
+      "evidence": "[check on the system]"
+    },
+    {
+      "id": "enum-native-enumerations",
+      "match": {
+        "file": "clean-abap/sub-sections/Enumerations.md",
+        "heading": "Native enumerations"
+      },
+      "minBasis": 751,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "native enumerated types need 7.51; the Patterns sections of the same file are the alternative for older releases (ECC)",
+      "evidence": "SAP/styleguides@42dee68 clean-abap/sub-sections/Enumerations.md:11"
+    }
+  ]
+}
