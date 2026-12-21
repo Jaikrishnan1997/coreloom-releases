@@ -1,0 +1,10 @@
+{
+ "format": "coreloom-scenario-hints-v1",
+ "technique": "condition-technique",
+ "tables": { "steps": "T683S", "type": "T685A", "access": "T685", "accessSteps": "T682I", "elements": ["PRCD_ELEMENTS", "KONV"] },
+ "contextKeys": { "KVEWE": "$usage", "KAPPL": { "fromData": "$elements.KAPPL" } },
+ "chain": ["$procedure -> steps.KALSM", "steps.KSCHL -> type.KSCHL", "type.KSCHL -> access.KSCHL", "access.KOZGF -> accessSteps.KOZGF"],
+ "control": { "type": ["KRECH", "KMANU", "KNEGA", "KKOPF", "KPOSI", "KGRPE", "KNTYP"], "steps": ["KSTAT", "KOBLI", "KOFRM", "KOFRA", "KOBED"] },
+ "multi": { "dimension": "condition type", "carrier": "$elements.KSCHL", "via": "$docKey = $elements.KNUMV", "also": ["$elements.KHERK", "$elements.KINAK"] },
+ "customerRoutines": { "fields": ["steps.KOFRM", "steps.KOFRA", "steps.KOBED"], "customerFrom": 600 }
+}

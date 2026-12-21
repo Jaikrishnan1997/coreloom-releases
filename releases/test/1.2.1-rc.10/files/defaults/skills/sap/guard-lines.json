@@ -1,0 +1,830 @@
+[
+  {
+    "entry": "sap:styleguides/abap-code-review",
+    "file": "styleguides/abap-code-review/ABAPCodeReview.md",
+    "line": 295,
+    "text": "One developer would typically work on one repository in a system at a time, utilizing both the push and pull features in the git client."
+  },
+  {
+    "entry": "sap:styleguides/abap-code-review",
+    "file": "styleguides/abap-code-review/ABAPCodeReview.md",
+    "line": 327,
+    "text": "4. Online repositories are [created](https://docs.abapgit.org/user-guide/projects/online/install) and linked to the development packages"
+  },
+  {
+    "entry": "sap:abap-cleaner/abap-rules",
+    "file": "abap-cleaner/docs/rules/CdsTestClassLinesRule.md",
+    "line": 34,
+    "text": "\"! In CLASS_SETUP, corresponding doubles and clone(s) for the CDS view under test and its dependencies are created."
+  },
+  {
+    "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+    "file": "abap-atc-cr-cv-s4hc/README.md",
+    "line": 44,
+    "text": "2. In the attributes of the check enter the URL to this git repository e.g https://raw.githubusercontent.com/SAP/abap-atc-cr-cv-s4hc/main/src/objectReleaseInfoL"
+  },
+  {
+    "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+    "file": "abap-atc-cr-cv-s4hc/README.md",
+    "line": 55,
+    "text": "2. In the attributes of the check enter the URL to this git repository e.g https://raw.githubusercontent.com/SAP/abap-atc-cr-cv-s4hc/main/src/objectReleaseInfo_"
+  },
+  {
+    "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+    "file": "abap-atc-cr-cv-s4hc/README.md",
+    "line": 59,
+    "text": "e.g. https://raw.githubusercontent.com/SAP/abap-atc-cr-cv-s4hc/main/src/  + filename"
+  },
+  {
+    "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+    "file": "abap-atc-cr-cv-s4hc/README.md",
+    "line": 62,
+    "text": "--> https://raw.githubusercontent.com/SAP/abap-atc-cr-cv-s4hc/main/src/objectReleaseInfo_PCE2025.json"
+  },
+  {
+    "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+    "file": "abap-atc-cr-cv-s4hc/README.md",
+    "line": 70,
+    "text": "a new data format is needed and persited in file [objectClassifications_SAP.json](https://raw.githubusercontent.com/SAP/abap-atc-cr-cv-s4hc/refs/heads/main/src/"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 43,
+    "text": "- [`ui5lint`](#ui5lint)"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 81,
+    "text": "Install the CLI using the npm package manager:"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 85,
+    "text": "npm install --global @ui5/linter"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 88,
+    "text": "npm install --save-dev @ui5/linter"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 93,
+    "text": "Run the `ui5lint [files...]` command in your project root folder"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 96,
+    "text": "> ui5lint"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 117,
+    "text": "Note: Use \"ui5lint --details\" to show more information about the findings"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 120,
+    "text": "You can provide multiple glob patterns as arguments after the `ui5lint` command to filter and narrow down the linting results."
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 127,
+    "text": "> ui5lint \"webapp/**/*.xml\""
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 137,
+    "text": "Note: Use \"ui5lint --details\" to show more information about the findings"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 148,
+    "text": "ui5lint --details"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 157,
+    "text": "ui5lint --format json"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 164,
+    "text": "ui5lint --format markdown > ui5-linter-findings.md"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 173,
+    "text": "ui5lint --fix"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 193,
+    "text": "UI5LINT_FIX_DRY_RUN=true ui5lint --fix"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 204,
+    "text": "ui5lint --quiet"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 209,
+    "text": "Pattern/files that will be ignored during linting. Can also be defined in `ui5lint.config.js`."
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 213,
+    "text": "ui5lint --ignore-pattern \"webapp/thirdparty/**\" \"webapp/test/e2e/**\""
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 218,
+    "text": "Load a custom config by relative file path (default: `./ui5lint.config.js`)."
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 222,
+    "text": "ui5lint --config ./ui5lint-custom.config.js"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 231,
+    "text": "ui5lint --ui5-config ./configs/ui5-custom.yaml"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 242,
+    "text": "ui5lint --log-level=warn"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 251,
+    "text": "ui5lint --verbose"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 260,
+    "text": "ui5lint --perf"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 269,
+    "text": "ui5lint --silent"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 278,
+    "text": "ui5lint --version"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 290,
+    "text": "- `ui5lint.config.js`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 291,
+    "text": "- `ui5lint.config.mjs`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 292,
+    "text": "- `ui5lint.config.cjs`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 336,
+    "text": "> **Note:** This option corresponds to the CLI command `ui5lint [files...]`. If CLI's `[files...]` are provided, the configuration gets ignored."
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 351,
+    "text": "* **ui5lint-disable**: Disables all linting rules from the position of the comment"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 352,
+    "text": "* **ui5lint-enable**: Re-enables linting rules that were disabled by ui5lint-disable"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 353,
+    "text": "* **ui5lint-disable-line**: Disables all linting rules for the current line"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 354,
+    "text": "* **ui5lint-disable-next-line**: Disables all linting rules for the next line"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 362,
+    "text": "* `/* ui5lint-disable no-deprecated-api */`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 363,
+    "text": "* `/* ui5lint-disable no-deprecated-api, no-deprecated-library */`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 364,
+    "text": "* `// ui5lint-disable-line no-deprecated-api`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 368,
+    "text": "* `// ui5lint-disable-next-line no-deprecated-api -- explanation`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 372,
+    "text": "* `<!-- ui5lint-disable no-deprecated-api -->`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 373,
+    "text": "* `<!-- ui5lint-disable-next-line -->`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 374,
+    "text": "* `<Text tap=\".onTap\"/> <!-- ui5lint-disable-line no-deprecated-api -->`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 378,
+    "text": "* `<!-- ui5lint-disable-next-line no-deprecated-api --> <!-- explanation -->`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 380,
+    "text": "Also, since comments can't be placed inside XML and HTML tags, you might need to use `ui5lint-disable` and `ui5lint-enable` directives outside of the tags inste"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 383,
+    "text": "<!-- ui5lint-disable no-deprecated-api -->"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 387,
+    "text": "<!-- ui5lint-enable no-deprecated-api -->"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 392,
+    "text": "* `# ui5lint-disable no-deprecated-api`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 393,
+    "text": "* `# ui5lint-disable-next-line`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 401,
+    "text": "### `ui5lint`"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 403,
+    "text": "The `ui5lint` function is the main entry point for the UI5 linter. It resolves with an array of `LinterResult` objects, identical to the CLI output with the `--"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 407,
+    "text": "import {ui5lint} from \"@ui5/linter\";"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 410,
+    "text": "await ui5lint();"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 413,
+    "text": "await ui5lint({"
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 418,
+    "text": "config: \"ui5lint-foo.config.mjs\","
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 428,
+    "text": "The `UI5LinterEngine` class can be used to run `ui5lint` multiple times with different options while reusing and caching common parts to improve performance."
+  },
+  {
+    "entry": "sap:ui5-linter/usage-config",
+    "file": "ui5-linter/README.md",
+    "line": 446,
+    "text": "config: \"ui5lint-foo.config.mjs\","
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/preview-middleware/README.md",
+    "line": 5,
+    "text": "The `@sap-ux/preview-middleware` is a [Custom UI5 Server Middleware](https://sap.github.io/ui5-tooling/pages/extensibility/CustomServerMiddleware) for previewin"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/preview-middleware/README.md",
+    "line": 144,
+    "text": "\"start-variants-management\": \"ui5 serve --open \\\"test/variant-editor.html.html#app-preview\\\"\""
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/preview-middleware/README.md",
+    "line": 216,
+    "text": "\"start-mobile\": \"ui5 serve --open test/flp.html#app-preview --accept-remote-connections\""
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/backend-proxy-middleware/README.md",
+    "line": 7,
+    "text": "It can be used either with the `ui5 serve` or the `fiori run` commands."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/backend-proxy-middleware/README.md",
+    "line": 36,
+    "text": "Executing `ui5 serve` in your project with the configuration below in the `ui5.yaml` file would forward any request starting with the `path` parameter to the pr"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/ui5-proxy-middleware/README.md",
+    "line": 5,
+    "text": "The `@sap-ux/ui5-proxy-middleware` is a [Custom UI5 Server Middleware](https://sap.github.io/ui5-tooling/pages/extensibility/CustomServerMiddleware) for loading"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/ui5-proxy-middleware/README.md",
+    "line": 85,
+    "text": "**NOTE: this does not work with virtualized html files provided by the `preview-middleware`. In that case, call `npx @sap-ux/create add html` to generate a phys"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 8,
+    "text": "It is recommended to use the cli using `npx` to always get the latest version without the need to install or update it manually. You can run it using:"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 11,
+    "text": "npx -y @sap-ux/create@latest [command] [sub-command] /path/to/project"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 14,
+    "text": "If you prefer to download the module, you can install it globally or add it as `devDependency` to a project. Once installed, you can run it using"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 18,
+    "text": "npm i -g @sap-ux/create@latest"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 20,
+    "text": "npm i -D @sap-ux/create@latest"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 48,
+    "text": "npx -y @sap-ux/create@latest telemetry disable   # opt out, the setting is shared with other SAP Fiori tools"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 49,
+    "text": "npx -y @sap-ux/create@latest telemetry enable    # opt in again"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 50,
+    "text": "npx -y @sap-ux/create@latest telemetry status    # show the current setting"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 63,
+    "text": "Usage: `npx --yes @sap-ux/create@latest generate [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 76,
+    "text": "`npx --yes @sap-ux/create@latest generate adaptation-project`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 79,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 99,
+    "text": "`npx --yes @sap-ux/create@latest generate opa5-tests`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 112,
+    "text": "Usage: `npx --yes @sap-ux/create@latest add [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 125,
+    "text": "`npx --yes @sap-ux/create@latest add mockserver-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 129,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 141,
+    "text": "`npx --yes @sap-ux/create@latest add smartlinks-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 155,
+    "text": "`npx --yes @sap-ux/create@latest add eslint-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 161,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 171,
+    "text": "`npx --yes @sap-ux/create@latest add cds-plugin-ui5`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 174,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 186,
+    "text": "`npx --yes @sap-ux/create@latest add inbound-navigation`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 201,
+    "text": "`npx --yes @sap-ux/create@latest add cards-editor`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 216,
+    "text": "`npx --yes @sap-ux/create@latest add model`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 232,
+    "text": "`npx --yes @sap-ux/create@latest add annotations`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 246,
+    "text": "`npx --yes @sap-ux/create@latest add html`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 261,
+    "text": "`npx --yes @sap-ux/create@latest add component-usages`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 274,
+    "text": "`npx --yes @sap-ux/create@latest add deploy-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 291,
+    "text": "`npx --yes @sap-ux/create@latest add variants-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 309,
+    "text": "`npx --yes @sap-ux/create@latest add adp-cf-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 330,
+    "text": "`npx --yes @sap-ux/create@latest add system --name \"My System\" --url https://my-sap.example.com`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 332,
+    "text": "`npx --yes @sap-ux/create@latest add system --name \"My System\" --url https://my-sap.example.com --client 100 --username myuser`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 334,
+    "text": "`npx --yes @sap-ux/create@latest add system` (interactive mode)"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 358,
+    "text": "`npx --yes @sap-ux/create@latest add flp-embedded-config --bspApplication my-bsp-app`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 373,
+    "text": "Usage: `npx --yes @sap-ux/create@latest convert [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 386,
+    "text": "`npx --yes @sap-ux/create@latest convert preview-config --simulate=false --tests=false`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 388,
+    "text": "`npx --yes @sap-ux/create@latest convert preview-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 399,
+    "text": "Executed in the root folder of an app, it converts the ESLint configuration of the respective app to flat config format (used since ESLint version 9). It also i"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 403,
+    "text": "`npx --yes @sap-ux/create@latest convert eslint-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 409,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step. Also skips deleting the `package-lock.json` file and the `@sap-ux/eslint-plugin-fiori-tools` module from t"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 417,
+    "text": "Usage: `npx --yes @sap-ux/create@latest remove [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 430,
+    "text": "`npx --yes @sap-ux/create@latest remove mockserver-config`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 444,
+    "text": "`npx --yes @sap-ux/create@latest remove system --url https://my-sap.example.com`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 446,
+    "text": "`npx --yes @sap-ux/create@latest remove system --url https://my-sap.example.com --client 100`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 448,
+    "text": "`npx --yes @sap-ux/create@latest remove system` (interactive mode)"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 461,
+    "text": "Usage: `npx --yes @sap-ux/create@latest update [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 475,
+    "text": "`npx --yes @sap-ux/create@latest update system --url https://my-sap.example.com --name \"New Name\"`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 477,
+    "text": "`npx --yes @sap-ux/create@latest update system --url https://my-sap.example.com --client 100 --username newuser`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 479,
+    "text": "`npx --yes @sap-ux/create@latest update system` (interactive mode)"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 503,
+    "text": "`npx --yes @sap-ux/create@latest update service-metadata /path/to/my-fiori-app`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 505,
+    "text": "`npx --yes @sap-ux/create@latest update service-metadata /path/to/my-fiori-app --simulate`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 519,
+    "text": "Usage: `npx --yes @sap-ux/create@latest change [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 534,
+    "text": "`npx --yes @sap-ux/create@latest change data-source`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 551,
+    "text": "`npx --yes @sap-ux/create@latest change inbound`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 562,
+    "text": "Usage: `npx --yes @sap-ux/create@latest list [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 575,
+    "text": "`npx --yes @sap-ux/create@latest list system`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 577,
+    "text": "`npx --yes @sap-ux/create@latest list system --json`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 588,
+    "text": "Usage: `npx --yes @sap-ux/create@latest get [subcommand] [options]`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 601,
+    "text": "`npx --yes @sap-ux/create@latest get system --url https://my-sap.example.com`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 603,
+    "text": "`npx --yes @sap-ux/create@latest get system --url https://my-sap.example.com --client 100`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 605,
+    "text": "`npx --yes @sap-ux/create@latest get system --url https://my-sap.example.com --json`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-tools-docs",
+    "file": "open-ux-tools/packages/create/README.md",
+    "line": 625,
+    "text": "- `-n, --skip-install` - Skip the `npm install` step after migration"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 9,
+    "text": "npm: `npm install --save @sap-ux/eslint-plugin-fiori-tools`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 11,
+    "text": "Yarn: `yarn add @sap-ux/eslint-plugin-fiori-tools`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 13,
+    "text": "pnpm: `pnpm add @sap-ux/eslint-plugin-fiori-tools`"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 88,
+    "text": "6. Execute in the project root directory: `npm install`."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 101,
+    "text": "8. Execute in the project root directory: `npm run lint`. Check the output for errors or warnings and fix them."
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 108,
+    "text": "npx --yes @sap-ux/create@latest convert eslint-config"
+  },
+  {
+    "entry": "sap:open-ux-tools/fiori-eslint-rules",
+    "file": "open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+    "line": 114,
+    "text": "npx --yes @sap-ux/create@latest convert eslint-config --help"
+  }
+]

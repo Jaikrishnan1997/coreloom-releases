@@ -1,0 +1,99 @@
+{
+  "entry": "sap:open-ux-tools/fiori-eslint-rules",
+  "default": {
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "ESLint rules run locally on any UI5 app; only rules listed as items state a UI5 minimum in their doc",
+    "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/README.md"
+  },
+  "items": [
+    {
+      "id": "sap-flex-enabled",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-flex-enabled.md"
+      },
+      "minUi5": "1.56",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "flexEnabled check applies to apps with UI5 1.56 or higher",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-flex-enabled.md:3"
+    },
+    {
+      "id": "sap-enable-export.v2-change-property",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-enable-export.md",
+        "heading": "Correct `.change` File in OData V2"
+      },
+      "minUi5": "1.145",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": ".change property enableExport needs minUI5 1.145; below 1.145 the .change file uses property useExportToExcel (shown in the same doc)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-enable-export.md:42"
+    },
+    {
+      "id": "sap-strict-uom-filtering",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-strict-uom-filtering.md"
+      },
+      "minUi5": "1.143",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "disableStrictUomFiltering in sap.fe.app only for OData V4 apps with UI5 1.143+ - not on S/4HANA 2023/2025 on-prem UI5",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-strict-uom-filtering.md:7"
+    },
+    {
+      "id": "sap-table-personalization.grouping",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-table-personalization.md"
+      },
+      "minUi5": "1.108",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "grouping personalization: Analytical tables from minUI5 1.108, Responsive tables from minUI5 1.120 (OData V4)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-table-personalization.md:7"
+    },
+    {
+      "id": "sap-width-including-column-header",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-width-including-column-header.md"
+      },
+      "minUi5": "1.120",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "applies to OData V4 apps with minimum SAPUI5 1.120",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-width-including-column-header.md:3"
+    },
+    {
+      "id": "sap-table-column-vertical-alignment",
+      "match": {
+        "file": "packages/eslint-plugin-fiori-tools/docs/rules/sap-table-column-vertical-alignment.md"
+      },
+      "minUi5": "1.75",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "applies to OData V2 apps with UI5 1.75 or higher",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/eslint-plugin-fiori-tools/docs/rules/sap-table-column-vertical-alignment.md:5"
+    }
+  ]
+}
