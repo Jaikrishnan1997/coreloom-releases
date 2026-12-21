@@ -1,0 +1,422 @@
+{
+  "format": "coreloom-fix-recipes-v1",
+  "note": "seed recipes from real S/4HANA 2023 sessions and research; trigger is a human description, build the regex from real messages during probes",
+  "recipes": [
+    {
+      "id": "R001",
+      "trigger": "KX612 / 'reserved word' on a table or draft-table field",
+      "cause": "Field name is in the DDIC reserved list (TRESE), e.g. LineNo -> LINENO; a RAP element name becomes the draft table field.",
+      "fix": "Rename the element (e.g. ItemNo); check TRESE before generating names.",
+      "autoFixable": true,
+      "evidence": "po-inward chat 2026-10-12"
+    },
+    {
+      "id": "R002",
+      "trigger": "'@ClientHandling' not allowed on table function",
+      "cause": "Seen once on 7.58 (one object). It contradicts SAP's 7.58 documentation, which allows the client-handling annotations on table functions, and a second 7.58 observation where the annotated form activated: UNVERIFIED until probe P15 answers.",
+      "fix": "Do not remove the annotation by rule. Write the form of coreloom-abap-coding references/cds-dcl-amdp.md section 5; only when SAP refuses it on THIS object, remove it and keep the explicit client parameter and filter. Record SAP's exact message.",
+      "autoFixable": false,
+      "evidence": "po-inward 2026-10-12"
+    },
+    {
+      "id": "R003",
+      "trigger": "'action / default function' is not supported in this ABAP release",
+      "cause": "7.58 has no default function on action parameters.",
+      "fix": "Remove it; blank parameter = keep instance value, show current values on the object page.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R004",
+      "trigger": "Unable to interpret REPORTED/FAILED (derived types) in behavior pool",
+      "cause": "Root entity/BDEF is inactive, so every derived-type line errors; also derived types in helper signatures are fragile on 7.58.",
+      "fix": "Read Problems bottom-up; activate the CDS chain first; return REF TO if_abap_behv_message tables from helpers.",
+      "autoFixable": false,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R005",
+      "trigger": "'DELIVERYNUMBER is invalid here (due to grammar)' with FOR ALL ENTRIES",
+      "cause": "FAE cannot be combined with ORDER BY on 7.58.",
+      "fix": "SORT after the SELECT; guard the driver table with IS NOT INITIAL.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R006",
+      "trigger": "LS_KEY does not have a component called %TKY",
+      "cause": "TABLE FOR LOCK keys have %key, not %tky.",
+      "fix": "Use %key in the lock method.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R007",
+      "trigger": "reference information missing / Could not parse DDL source on a projection view",
+      "cause": "@Metadata.ignorePropagatedAnnotations:true drops @Semantics for currency/quantity fields.",
+      "fix": "Remove the annotation and annotate CURR/QUAN fields explicitly.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R008",
+      "trigger": "EndUserText.label longer than 40 characters",
+      "cause": "Label limit 40.",
+      "fix": "Shorten label.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R009",
+      "trigger": "ATC P2 'Possible sequential read on a sorted table'; fix 'key PRIMARY_KEY has the type SORTED KEY. The left initial part ...'",
+      "cause": "Table type key not known; guessed key read does not compile.",
+      "fix": "Never guess a type's key: read it in SE11/type group, or copy into an own HASHED TABLE and use line_exists on table_line.",
+      "autoFixable": false,
+      "evidence": "coreloom ZCFGAI_FORM_* 2026-10-30"
+    },
+    {
+      "id": "R010",
+      "trigger": "ATC P3 'SELECT SINGLE is possibly not unique' on a text/header table",
+      "cause": "Language field is part of the key but not restricted.",
+      "fix": "RANGE OF spras (empty = any) + SELECT ... ORDER BY ... INTO TABLE ... UP TO 1 ROWS, then lt[ 1 ].",
+      "autoFixable": true,
+      "evidence": "coreloom 2026-10-30"
+    },
+    {
+      "id": "R011",
+      "trigger": "SLIN: return code (SY-SUBRC) of the EXCEPTION addition is not processed",
+      "cause": "CALL FUNCTION with EXCEPTIONS but sy-subrc not evaluated.",
+      "fix": "Store and check sy-subrc (also for cleanup calls). Without EXCEPTIONS never check.",
+      "autoFixable": true,
+      "evidence": "coreloom 2026-10-30"
+    },
+    {
+      "id": "R012",
+      "trigger": "'... is not a table function' / 'Type ZR_... is unknown' cascade",
+      "cause": "Table function and its AMDP class depend on each other.",
+      "fix": "Activate table function + AMDP class in ONE activation call, then the rest of the chain.",
+      "autoFixable": true,
+      "evidence": "po-inward 2026-10-13"
+    },
+    {
+      "id": "R013",
+      "trigger": "Access control for projection fails while interface role inactive",
+      "cause": "DCL projection role checked before the interface role is active.",
+      "fix": "Activate roles in dependency order; if still failing re-activate once after the first wave.",
+      "autoFixable": true,
+      "evidence": "coreloom hotfix 2026-10-31"
+    },
+    {
+      "id": "R014",
+      "trigger": "Failed activation leaves a new inactive version, old stays active",
+      "cause": "Source saved as inactive version after failed activation.",
+      "fix": "Compare installed sources with ?version=active; next change must activate the pending inactive version too.",
+      "autoFixable": true,
+      "evidence": "coreloom 2026-10-30"
+    },
+    {
+      "id": "R015",
+      "trigger": "'Domain ... cannot be activated due to dependent tables' / 'TABLE ... was not activated' / AD449",
+      "cause": "Indirect DDIC change needs table adjustment (ALTER / conversion).",
+      "fix": "Run the DDIC change planner (design section 5): classify dependent tables, get approval for data-loss risk, run adjustment, re-activate the domain/data element.",
+      "autoFixable": false,
+      "evidence": "activation research 2026-11-02; Coreloom DB-adjust v4"
+    },
+    {
+      "id": "R016",
+      "trigger": "Action fails for authorization-dependent RAP entity",
+      "cause": "Missing 'authorization : update' on actions.",
+      "fix": "Add authorization : update to each action.",
+      "autoFixable": true,
+      "evidence": "po-inward-ai 2026-10-12"
+    },
+    {
+      "id": "R017",
+      "trigger": "'LT_x is a table with an empty primary key'",
+      "cause": "Sorted/de-duplicated elementary table without key.",
+      "fix": "WITH DEFAULT KEY or typed WITH EMPTY KEY as appropriate.",
+      "autoFixable": true,
+      "evidence": "coreloom 2026-10-30"
+    },
+    {
+      "id": "R018",
+      "trigger": "Fiori 'Proceed anyway?' (412) after an action",
+      "cause": "severity-error without FAILED triggers strict-mode 412 like a warning.",
+      "fix": "Report persisted failures as information plus status fields; error only together with FAILED.",
+      "autoFixable": false,
+      "evidence": "po-inward-ai 2026-10-12"
+    },
+    {
+      "id": "R019",
+      "trigger": "Output length (n) is less/greater than the calculated output length (m)",
+      "cause": "Signed DEC domain output length wrong.",
+      "fix": "Use calculated output length (length + sign + separators).",
+      "autoFixable": true,
+      "evidence": "po-inward-ai 2026-10-12"
+    },
+    {
+      "id": "R020",
+      "trigger": "Syntax-check noise on domain/data element XML documents",
+      "cause": "SAP ABAP syntax check run on DDIC definition documents.",
+      "fix": "Skip syntax check for definition parts; check via DDIC activation instead.",
+      "autoFixable": true,
+      "evidence": "coreloom hotfix38"
+    },
+    {
+      "id": "R021",
+      "trigger": "ED064 'no next/previous object found' on batch activation",
+      "cause": "Known batch quirk.",
+      "fix": "Retry each object individually.",
+      "autoFixable": true,
+      "evidence": "activation research"
+    },
+    {
+      "id": "R022",
+      "trigger": "Parent activated but only its parts are inactive (function group etc.)",
+      "cause": "ADT refuses silently.",
+      "fix": "Add own inactive objects whose URI starts with the parent URI and activate again.",
+      "autoFixable": true,
+      "evidence": "activation research (vibing-steampunk)"
+    },
+    {
+      "id": "R023",
+      "trigger": "SDDL_PARSER_MSG087",
+      "cause": "Association can produce cyclical dependencies.",
+      "fix": "Fix the CDS source; do not retry activation.",
+      "autoFixable": false,
+      "evidence": "activation research"
+    },
+    {
+      "id": "R024",
+      "trigger": "Naming/ATC: SELECT * , FAE with possibly empty table, DB access in loop, missing authority check, obsolete statements",
+      "cause": "Typical ATC DEFAULT findings.",
+      "fix": "See design section 6 fix table.",
+      "autoFixable": true,
+      "evidence": "ATC research"
+    },
+    {
+      "id": "R025",
+      "trigger": "ATC P2 'buffered table' / CI_GENBUFF on a SELECT by part of the key (USOBX, USOBX_C, TCDCOUPLES, TSTCT, TVDIR, TADIR)",
+      "cause": "A read on a generic/single-record buffered table that does not use the full key bypasses or misuses the buffer; ATC priority 2 blocks.",
+      "fix": "When the read is intended, put \"#EC CI_GENBUFF on every line of the statement (accepted by SAP's ATC on 7.58) or add BYPASSING BUFFER.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 ZCFGAI_TCODE_PUT v3; 2026-11-02 D24 (TADIR)"
+    },
+    {
+      "id": "R026",
+      "trigger": "ATC or activation line numbers of a function module point 2 lines below the statement",
+      "cause": "SAP counts lines of the generated include (FUNCTION + interface comment block), not of the ADT source.",
+      "fix": "Never map SAP lines 1:1 for function modules: match the statement SAP quotes or the one naming the object of the message.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 ZCFGAI_TCODE_PUT v3"
+    },
+    {
+      "id": "R027",
+      "trigger": "Statement is longer than 255 characters / source line too long",
+      "cause": "ABAP source lines are limited to 255 characters on 7.58.",
+      "fix": "Break the statement over several lines (after commas, before AND/OR, between parameters); keep generated code under 255 characters per line.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 common rules (7.58 strict syntax)"
+    },
+    {
+      "id": "R028",
+      "trigger": "'SELECT COUNT(*) ... INTO TABLE' refused by activation (7.58)",
+      "cause": "Bare COUNT(*) is the single-value form; it cannot fill an internal table.",
+      "fix": "Name the aggregate (COUNT(*) AS cnt); for a duplicate-key check use SELECT 1 AS cnt ... GROUP BY ... HAVING COUNT(*) > 1 INTO TABLE @lt UP TO 1 ROWS.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 ZCFGAI_DB_ADJUST v1; v3 adapted and activated on 7.58"
+    },
+    {
+      "id": "R029",
+      "trigger": "String template shows nothing / type error for '{ lv_row }' after SELECT col ... INTO TABLE @DATA(lt)",
+      "cause": "SELECT of one column INTO TABLE @DATA(...) creates rows that are one-component STRUCTURES, not elementary values.",
+      "fix": "Use the component in templates and comparisons: { lv_row-col }, never { lv_row }.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 ZCFGAI_DB_ADJUST v4"
+    },
+    {
+      "id": "R030",
+      "trigger": "Runtime error PERFORM_CONFLICT_TAB_TYPE (dump) when calling an SAP function module with a TABLES parameter",
+      "cause": "An actual table declared WITH EMPTY KEY is handed to a TABLES parameter whose code passes it to a FORM typed with a standard table (DEFAULT key); key compatibility breaks at runtime only (test runs and syntax check pass).",
+      "fix": "Use the module's own table type (DD40L) or WITH DEFAULT KEY for every table passed to TABLES. Read the dump (sap_dumps) before guessing.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D13 (NUMBER_RANGE_INTERVAL_UPDATE), D24 (SAPLSIFP)"
+    },
+    {
+      "id": "R031",
+      "trigger": "ATC 'The text symbol X is not defined in the text pool of <prog>' after writing text symbols; or ATC 'contains inactive parts'",
+      "cause": "ADT saves text elements INACTIVE and activating the program does not activate its text pool; one request holding a program AND its text pool activates only the pool.",
+      "fix": "Activate the text pool (PROG/PX, parentUri = the program) in a second request after the program, then read GET /sap/bc/adt/activation/inactiveobjects and activate what is still listed. Still listed = not activated.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D20, D20b/D23"
+    },
+    {
+      "id": "R032",
+      "trigger": "'SAP object VIEW zname cannot be assigned to package ...' in the transport check",
+      "cause": "SAP's transport check takes the object name of a VIT URI (/sap/bc/adt/vit/wb/object_type/<type>/object_name/<NAME>) literally; a lower-cased name is a different object.",
+      "fix": "Send VIT object names in upper case; lower-case only for comparison, never in what is sent.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D12c"
+    },
+    {
+      "id": "R033",
+      "trigger": "DCL warning 'inheriting from entity ZI_X does not yield any access conditions' when roles activate in one wave",
+      "cause": "SAP checks an inheriting role against ZI_X's role as it is at that moment; in the same request it is not active yet.",
+      "fix": "Activate roles with that warning once more alone after the wave; only a repeated warning counts. Projection roles only INHERIT; interface roles carry the real condition; #NOT_REQUIRED and no role for unrestricted views.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D29"
+    },
+    {
+      "id": "R034",
+      "trigger": "'Blocked POST /sap/bc/soap/rfc: not part of approved plan' for a planned helper call with a large payload",
+      "cause": "The write guard's SOAP body size limit was smaller than a real Smart Form copy, so the planned call looked unlisted.",
+      "fix": "Size limits must fit the largest planned payload (forms up to 8 MB XML-escaped); test with real-size payloads; a step that stopped before the helper answered is reported as not written.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D28"
+    },
+    {
+      "id": "R035",
+      "trigger": "'Unknown column name X' in a SELECT on an SAP table (e.g. DEVCLASS in STXSADM)",
+      "cause": "A column was assumed because a sibling table has it (STXH / TADIR have DEVCLASS, STXSADM does not).",
+      "fix": "Read the real definition on the target client (sap_read_source TABL / STRU / FUNC) before writing a SELECT, component access or CALL FUNCTION parameter; the package of any repository object is in TADIR.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 ZCFGAI_FORM_READ v3"
+    },
+    {
+      "id": "R036",
+      "trigger": "MOVE-CORRESPONDING does not compile between structures whose same-named components are a table and a string; CHAR substring keeps trailing blanks",
+      "cause": "Same-named components with incompatible kinds; string functions on CHAR fields keep trailing blanks.",
+      "fix": "Use CORRESPONDING #( ... EXCEPT comp ); assign CHAR offsets to a CHAR variable when the length matters.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-01 review"
+    },
+    {
+      "id": "R037",
+      "trigger": "'User X is currently editing <object>' when activating right after saving",
+      "cause": "SAP does not activate an object that is still locked, even from the session that holds the lock.",
+      "fix": "Release the lock after the save (same session and handle) and only then activate.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D22"
+    },
+    {
+      "id": "R038",
+      "trigger": "'Check of condition failed' on activation of one object while a plan activated it fine",
+      "cause": "An activation body with an empty adtcore:parentUri / type is refused by 7.58.",
+      "fix": "Send only uri + name for each object reference (no empty parentUri); apply a fix of one SAP call to every code path that makes the same call.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D10"
+    },
+    {
+      "id": "R039",
+      "trigger": "'System expected the element {http://www.sap.com/dictionary/tabletype}dataType' (or alias) when writing a table type",
+      "cause": "ADT reads documents in sequence and names only the first missing element; table types need rowType with builtInType, rangeType, primaryKey with alias.",
+      "fix": "GET a real object of each variant first and copy SAP's full element sequence before writing.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D06, D06c"
+    },
+    {
+      "id": "R040",
+      "trigger": "Domain / data element change: SE14 adjust reports success but the database column is unchanged",
+      "cause": "SE14 online never applies a pending (inactive) domain or data element; the log shows test activation only (GT133/GT134/GT060/GT066).",
+      "fix": "Read the SAP log (DDPRS) before trusting a utility's subrc; use the transport/upgrade method for one table (Coreloom's DB adjust helper), never MOVE_NTABS / RDDMNTAB.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D18b"
+    },
+    {
+      "id": "R041",
+      "trigger": "Data class / size category / buffering requested but APPL0 / size 0 written for a new table",
+      "cause": "The DDL table source does not hold technical settings; they are a separate ADT object (TABL/DTT).",
+      "fix": "Write technical settings { dataClass, sizeCategory, buffering } after the source under their own lock and read them back.",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D05"
+    },
+    {
+      "id": "R042",
+      "trigger": "Module pool name SAPMZ... refused as a customer name",
+      "cause": "Customer module pools are SAPMZ... / SAPMY...; SAPL... is never a program.",
+      "fix": "Accept SAPMZ/SAPMY only for programType module_pool; do not fall back to another name.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D21"
+    },
+    {
+      "id": "R043",
+      "trigger": "The addition \"WITH CONTROL TC_ITEMS\" is missing in; RPY_DYNPRO_INSERT failed ... (8 = flow logic does not generate)",
+      "cause": "A screen with a table control (container TABLE_CTRL) has a LOOP in PBO or PAI without WITH CONTROL <name>, or the LOOP names another control.",
+      "fix": "PBO: LOOP AT gt_x INTO gs_x WITH CONTROL tc CURSOR tc-current_line. ... ENDLOOP. PAI: LOOP AT gt_x WITH CONTROL tc. ... ENDLOOP. (split over lines of at most 72 characters); CONTROLS tc TYPE TABLEVIEW USING SCREEN nnnn in TOP; column elements in container TABLE_CTRL tc. Coreloom refuses the plan before proposal otherwise.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D39 (two live plans)"
+    },
+    {
+      "trigger": "Assessment/plan for a new data element + the structure or table field that uses it is split into two plans; syntax check before the card: \"<DTEL> is not active or does not exist\" / Type \"<DTEL>\" is unknown",
+      "cause": "The proposal-time SAP syntax check of the changed structure ran against SAP where the new data element of the same plan does not exist yet.",
+      "fix": "One plan: domain -> data element -> structure/table -> table type/view; the cockpit writes in that order and activates the group together. Errors that name another object of the same plan are ignored before the card (activation remains the check).",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D46 (live test on 7.58, a program + a structure)",
+      "id": "R044"
+    },
+    {
+      "trigger": "Inconsistent type properties of field <F> of structure <TAB> / dump DDIC_COMPTYPE_INCONSISTENT after a domain or data element length change; ZCFGAI_DB_ADJUST: Inactive runtime object of <X> waits (DDXTT)",
+      "cause": "The domain / data element was activated (or adjusted) without its dependents in one mass activation; their runtime objects (nametabs) stayed in DDXTT, so the active nametab of the table and of the type disagree.",
+      "fix": "One plan with activate_only entries (no source change) for every customer object DDXTT lists (data elements, tables incl. RAP draft, CDS views) plus database_adjust only for a table that still needs a conversion: Coreloom saves them unchanged, activates all in ONE ADT call, reads DDXTT again. New change: Coreloom group-activates the type change (where-used on the card).",
+      "autoFixable": false,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D45 (live test on 7.58, data element 15 -> 20)",
+      "id": "R045"
+    },
+    {
+      "id": "R046",
+      "trigger": "ZCFGAI_DB_ADJUST BLOCKED: Inactive runtime object of <X> waits (DDXTT) where X has nothing to do with the adjusted table; or <DOMA> is also used by <view of the table>-<field>",
+      "cause": "The helper treats every DDXTT row and every DD03L user of the pending type as a blocker; leftovers of an earlier, unrelated repair (or the table's own database / maintenance views) stopped the conversion.",
+      "fix": "Coreloom (D-A12-3) passes unrelated DDXTT rows and the table's own views in IV_WITH_TABLES automatically; repropose the plan. A DDXTT row of the table's own dependents (CDS views on it, users of the pending type) still blocks: repair those first with activate_only.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D-A12-3 (live test on 7.58, data element 10 -> 12)"
+    },
+    {
+      "id": "R047",
+      "trigger": "Still waiting in DDXTT (inactive runtime objects) after the group activation: <CDS view entities>; or <object> could not be saved for the group activation: recorded in request <A>, not in the approved request <B>",
+      "cause": "An unchanged DDL source save is a no-op (no inactive version, the activation skips the view), and before D-A12-1 one member saved in another request stopped the touch of all others.",
+      "fix": "Coreloom (D-A12-1) writes a regeneration comment line into each DDLS and keeps going when one member cannot be saved; re-run the activate_only repair. Put a member that lives in another open request into a plan on that request.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D-A12-1 (live test on 7.58, two requests)"
+    },
+    {
+      "id": "R048",
+      "trigger": "Domain <D> cannot be activated due to dependent tables / Dependent table <T> must be converted (group activation of a domain length change)",
+      "cause": "A key field of <T> uses the domain; a key length change converts the table even when it only grows and even when the table is empty, so the domain cannot be activated without a database adjust.",
+      "fix": "Coreloom (D-A12-3) classes such tables CONVERSION and adds a database_adjust entry for each to the same plan (runs after the group activation, data-loss test first). Repropose the change as one plan.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D-A12-3 (live test on 7.58, data element 10 -> 12)"
+    },
+    {
+      "id": "R049",
+      "trigger": "Can't save due to errors in source; execute check for details (write of a NEW database table that includes a structure / uses data elements created earlier in the same plan)",
+      "cause": "SAP's save check of a table source resolves the include structure and field types against the ACTIVE dictionary; the plan had written the new domains, data elements and structure but activated everything only after the table, so the table save was refused and SAP kept only its creation shell.",
+      "fix": "Coreloom (D-A12-4) activates the plan's new domains / data elements / structures as their own wave before writing the first table that uses them, and on any 'errors in source' refusal runs SAP's check of the same text and shows its messages (line + text) on the card and in the report. Read those lines; fix the source they name and re-run.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-02 D-A12-4 (live test on 7.58, a second table after the first)"
+    },
+    {
+      "id": "R050",
+      "trigger": "Text elements not written: 'Cannot parse the source code, due to invalid syntax' (toast 'Fix selection text of P_...')",
+      "cause": "The selections pool was sent with '@DDICReference:true' (abap-adt-api's format). SAP 7.58 lists and accepts only a bare '@DDICReference' line before 'ID=text' (ids padded to 8); '@MaxLength:n' belongs to symbols only.",
+      "fix": "Write pools with Coreloom's formatPool (bare @DDICReference). In the plan give every PARAMETERS / SELECT-OPTIONS a selectionTexts entry (text <= 30, or ddicReference: true with empty text) and every TEXT-xxx / 'literal'(xxx) a textSymbols entry; the pre-card gate 'Text elements' refuses the plan otherwise.",
+      "autoFixable": true,
+      "evidence": "Coreloom BUILD-RULES 2026-11-03 1.17 (live test on 7.58, a report; RM07DOCS selections read via ADT)"
+    },
+    {
+      "id": "R051",
+      "trigger": "V1 204 (condition cannot be processed manually) from BAPI_PO_CREATE1 / BAPI_PO_CHANGE",
+      "cause": "The gross price condition of the calculation schema has T685A-KMANU = D: a price cannot be passed, neither as NET_PRICE nor as a POCOND line of that condition.",
+      "fix": "Read T685A-KMANU of the gross price condition first (config_entries / test_sql_select, recorded on the root-cause card). With D: do not pass the price; the condition record prices it, and a missing record is a clear message to the user.",
+      "autoFixable": false,
+      "evidence": "E1 design 2026-11-11 (return purchase order loop 9-11 Nov, cause a)"
+    },
+    {
+      "id": "R052",
+      "trigger": "06 218 / 06 215 (net price / price problems) after POCOND lines were sent to BAPI_PO_CREATE1 / BAPI_PO_CHANGE",
+      "cause": "Often a consequence: a fixed-amount condition (T685A-KRECH B) was sent without CURRENCY and its X flag, its value was read on another scale and the net price fell to zero.",
+      "fix": "Check CURRENCY and CURRENCYX of every amount condition in POCOND first; reproduce with a failing and a passing test run that differ only in CURRENCY before changing code. Do not fix 06 218 directly.",
+      "autoFixable": false,
+      "evidence": "E1 design 2026-11-11 (SE37 runs L, M, N: without currency fails, with currency passes; cause b)"
+    }
+  ]
+}
