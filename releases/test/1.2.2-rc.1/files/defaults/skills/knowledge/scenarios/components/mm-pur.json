@@ -1,0 +1,21 @@
+{
+ "format": "coreloom-scenario-hints-v1",
+ "component": "MM-PUR",
+ "title": "Purchasing documents",
+ "appliesTo": { "tcodes": ["ME21N", "ME22N", "ME23N"], "funcs": ["BAPI_PO_CREATE1", "BAPI_PO_CHANGE"], "bos": ["I_PURCHASEORDERTP_2"], "tables": ["EKKO", "EKPO"] },
+ "documents": [
+  { "role": "header", "table": "EKKO", "key": ["EBELN"], "type": "BSART", "date": ["AEDAT", "BEDAT"], "category": "BSTYP" },
+  { "role": "item", "table": "EKPO", "parent": "EKKO", "on": ["EBELN"], "deleted": "LOEKZ" }
+ ],
+ "indicators": [
+  { "table": "EKPO", "field": "RETPO" }, { "table": "EKPO", "field": "PSTYP" },
+  { "table": "EKPO", "field": "KNTTP" }, { "table": "EKPO", "field": "WEBRE" }
+ ],
+ "relations": [
+  { "id": "waers-waers", "left": "EKKO.WAERS", "right": "T001.WAERS", "join": "EKKO.BUKRS = T001.BUKRS" },
+  { "id": "meins-bprme", "left": "EKPO.MEINS", "right": "EKPO.BPRME" }
+ ],
+ "techniques": [
+  { "use": "condition-technique", "with": { "usage": "A", "procedure": "EKKO.KALSM", "docKey": "EKKO.KNUMV" } }
+ ]
+}
