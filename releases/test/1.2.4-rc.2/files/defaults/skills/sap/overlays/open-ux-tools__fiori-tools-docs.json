@@ -1,0 +1,103 @@
+{
+  "entry": "sap:open-ux-tools/fiori-tools-docs",
+  "default": {
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "local tooling (Node.js); release limits come from the target system (SAP_UI) and the UI5 version used for preview",
+    "evidence": "SAP/open-ux-tools@6c49046 packages/deploy-tooling/README.md:9"
+  },
+  "items": [
+    {
+      "id": "preview-enhanced-home-page",
+      "match": {
+        "file": "packages/preview-middleware/README.md",
+        "heading": "[Configuration Options](#configuration-options)"
+      },
+      "minUi5": "1.123",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "flp.enhancedHomePage only from UI5 1.123 - not on S/4HANA 2023 (1.120)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/preview-middleware/README.md:29"
+    },
+    {
+      "id": "preview-new-sandbox",
+      "match": {
+        "file": "packages/preview-middleware/README.md",
+        "heading": "[Configuration Options](#configuration-options)"
+      },
+      "minUi5": "1.151",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "flp.useNewSandbox only has an effect from UI5 1.151 (or legacy-free UI5)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/preview-middleware/README.md:30"
+    },
+    {
+      "id": "preview-card-generator",
+      "match": {
+        "file": "packages/preview-middleware/README.md",
+        "heading": "[Configuration Options](#configuration-options)"
+      },
+      "minUi5": "1.121",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "editors.cardGenerator from UI5 1.121 for ABAP back ends (1.149 for CAP); not on S/4HANA 2023 (1.120)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/preview-middleware/README.md:40"
+    },
+    {
+      "id": "preview-flex-virtual-endpoints",
+      "match": {
+        "file": "packages/preview-middleware/README.md",
+        "heading": "[Limitations](#limitations)"
+      },
+      "minUi5": "1.84",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "flex changes for virtual endpoints with UI5 from npm only from 1.84",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/preview-middleware/README.md:268"
+    },
+    {
+      "id": "create-add-cards-editor",
+      "match": {
+        "file": "packages/create/README.md",
+        "heading": "[`add cards-editor`](#add-cards-editor)"
+      },
+      "minUi5": "1.121",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "adds the card generator config; card generation needs UI5 1.121+ for ABAP back ends (see preview-middleware editors.cardGenerator)",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/preview-middleware/README.md:40"
+    },
+    {
+      "id": "create-generate-opa5-tests",
+      "match": {
+        "file": "packages/create/README.md",
+        "heading": "[`generate opa5-tests`](#generate-opa5-tests)"
+      },
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "only for SAP Fiori elements OData V4 apps (doc gives no UI5 minimum) - [check on the system] that sap.fe / sap.fe.test exist in the system's UI5",
+      "evidence": "SAP/open-ux-tools@6c49046 packages/create/README.md:95 | [check on the system]"
+    }
+  ]
+}
