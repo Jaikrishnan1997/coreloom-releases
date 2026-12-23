@@ -1,0 +1,80 @@
+{
+  "entry": "sap:styleguides/abap-code-review",
+  "default": {
+    "minBasis": 700,
+    "langVersion": "any",
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "review process guidance is release-neutral except the tool sections listed as items",
+    "evidence": "SAP/styleguides@42dee68 abap-code-review/ABAPCodeReview.md"
+  },
+  "items": [
+    {
+      "id": "abapgit",
+      "match": {
+        "file": "abap-code-review/ABAPCodeReview.md",
+        "heading": "4.4.1. abapGit"
+      },
+      "minBasis": 702,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "abapGit installs on SAP_BASIS 702 and up (doc states it); in ABAP Cloud use the ADT abapGit plugin instead of the report",
+      "evidence": "SAP/styleguides@42dee68 abap-code-review/ABAPCodeReview.md:187"
+    },
+    {
+      "id": "gcts",
+      "match": {
+        "file": "abap-code-review/ABAPCodeReview.md",
+        "heading": "4.4.2. gCTS"
+      },
+      "minBasis": 754,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op"
+      ],
+      "reason": "gCTS first available with SAP S/4HANA 1909 (SAP_BASIS 754); not on ECC; Public Cloud manages transports itself - [check on the system] for cloud",
+      "evidence": "SAP/styleguides@42dee68 abap-code-review/ABAPCodeReview.md:193 | [check on the system]"
+    },
+    {
+      "id": "cts-request-check-badi",
+      "match": {
+        "file": "abap-code-review/ABAPCodeReview.md",
+        "heading": "4.3. CTS"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "standard",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "BAdI CTS_REQUEST_CHECK (CHECK_BEFORE_RELEASE) is classic CTS: Standard ABAP systems only, not ABAP Cloud",
+      "evidence": "SAP/styleguides@42dee68 abap-code-review/ABAPCodeReview.md:176"
+    },
+    {
+      "id": "atc-ci-rest-endpoints",
+      "match": {
+        "file": "abap-code-review/ABAPCodeReview.md",
+        "heading": "4.5.1. Code Inspector (ATC)"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "ATC/ABAP Unit REST endpoints for CI pipelines exist only in SAP BTP ABAP Environment and 'newer SAP S/4HANA releases' (doc gives no release) - [check on the system]",
+      "evidence": "SAP/styleguides@42dee68 abap-code-review/ABAPCodeReview.md:221 | [check on the system]"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "entry": "sap:abap-atc-cr-cv-s4hc/readme-format",
+  "default": {
+    "minBasis": 700,
+    "langVersion": "any",
+    "products": [
+      "s4op",
+      "cloud"
+    ],
+    "reason": "Cloudification Repository files and the ATC clean-core / cloud-readiness checks target S/4HANA (Cloud ERP Private / on-prem) and Cloud ERP; ECC code is only checked remotely from such a system",
+    "evidence": "SAP/abap-atc-cr-cv-s4hc@b59b7b9 README.md:1"
+  },
+  "items": [
+    {
+      "id": "target-cloud-erp",
+      "match": {
+        "file": "README.md",
+        "heading": "Target product SAP Cloud ERP"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "cloud",
+      "products": [
+        "cloud"
+      ],
+      "reason": "objectReleaseInfoLatest.json with ATC check 'Usage of Released APIs (Cloudification Repository)' is for SAP Cloud ERP (Public Cloud) only",
+      "evidence": "SAP/abap-atc-cr-cv-s4hc@b59b7b9 README.md:40"
+    },
+    {
+      "id": "target-cloud-erp-private",
+      "match": {
+        "file": "README.md",
+        "heading": "Target product SAP Cloud ERP Private"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op"
+      ],
+      "reason": "objectReleaseInfo_PCE*.json with ATC check 'Usage of APIs' is for SAP Cloud ERP Private / on-premise; pick the file of the system's own release (FPS files only, e.g. PCE2025)",
+      "evidence": "SAP/abap-atc-cr-cv-s4hc@b59b7b9 README.md:51"
+    },
+    {
+      "id": "requirements-notes",
+      "match": {
+        "file": "README.md",
+        "heading": "Requirements"
+      },
+      "minBasis": 700,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "the ATC checks need the listed SAP notes (3284711, 3377462, 3507814, 3449860, 3565942 ...); whether each note is valid/implemented depends on the system's SAP_BASIS and SP - [check on the system] (SNOTE)",
+      "evidence": "SAP/abap-atc-cr-cv-s4hc@b59b7b9 README.md:7 | [check on the system]"
+    }
+  ]
+}
