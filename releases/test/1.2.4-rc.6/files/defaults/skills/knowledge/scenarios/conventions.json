@@ -1,0 +1,5 @@
+{
+ "format": "coreloom-scenario-hints-v1",
+ "dateFields": ["AEDAT", "ERDAT", "BUDAT", "BLDAT", "CPUDT", "FKDAT", "AUDAT", "ERSDA"],
+ "skipDomainsAsControl": ["DATUM", "UZEIT", "USNAM", "TEXT"]
+}

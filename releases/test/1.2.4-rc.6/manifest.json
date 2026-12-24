@@ -1,0 +1,2425 @@
+{
+  "schema": 1,
+  "version": "1.2.4-rc.6",
+  "channel": "test",
+  "notes": "Coreloom 1.2.4 (contains everything of 1.2.3)\n\nBuilt from e6e0c614. 1.2.3 with 28 more reviewed changes. Every masking change was read by a separate reviewer and tested against 1.2.2: nothing that 1.2.2 hides is readable now, with three intended exceptions (see Known limits).\n\nNew since 1.2.4-rc.5\n- A system can be connected like SAP GUI and Eclipse (RFC). Choose it at Edit connection > How to connect. It needs SAP's RFC library on the PC: run SETUP-RFC.bat once.\n- Without SNC this way is not encrypted, the same as SAP GUI without SNC. The Fiori preview, OData calls and the helper programs still need the web way (HTTPS).\n- An expired certificate of the SAP server is now named as such, with the way out.\n- A password that SAP refuses is sent only once.\n\nNew since 1.2.4-rc.4 (found by the end-to-end test)\n- A table that is read again answers much faster: Coreloom remembers the masking result of each row. The first read is as before.\n- Column names of SAP's own tables are no longer hidden in the head of a table answer. Column names of customer tables stay protected.\n- Code Mode: changing an object starts with one script instead of many single reads.\n- Several skills come in one answer. They still go to Claude directly.\n- The card, the message and the report name a test that was not run, with the reason.\n- An order \"New ... objects\" goes straight to the build way, also when it mentions unit tests.\n\nNew since 1.2.4-rc.3 (found by the end-to-end test)\n- Coreloom's own skills go to Claude unchanged. The masking check no longer stops them.\n- Code Mode: when it is on, Claude is told clearly to use it for work with many steps.\n- \"Tests passed\" is shown only when tests really ran and passed. A deleted object is reported as \"Deleted\", no longer as \"Changed\".\n- A description of an error or a symptom is no longer held back like an order to change something.\n- The host name inside a certificate is hidden completely, no longer only half of it.\n- The model names are up to date: Opus 5.6, Sonnet 5.6, Fable 5.2.\n\nNew since 1.2.4-rc.2\n- Program code: ordinary words such as \"cell\" or \"style\" are no longer hidden inside technical names (zexcel_cell_row) because a company has that word as its name. Brands and customer names inside object names stay hidden.\n\nNew since 1.2.4-rc.1\n- Many loaded company values (tested with 98,000): ordinary words such as \"hardware\" or \"made\" and Coreloom's own texts are no longer hidden because they are a part of some company's name. The whole name of a company always stays hidden.\n- One changed value no longer stops Coreloom for several seconds.\n- \"Where used\" answered \"no usages\" for classes, programs and CDS views that are used. Now SAP's list and the knowledge graph are both asked. A delete is blocked when a user is known, and the card says clearly when it cannot be proven.\n\nNew in 1.2.4, against 1.2.3-rc.1\n- The IDE no longer hangs while Home or the Masking page is open: the longest pause in the same measurement went from 3.4 s to 0.02 s.\n- \"Load company values now\" reads past the first 200 rows of a table.\n- Plans: an own SAP session, a slow activation is waited for, and the report says honestly what was done.\n- A notice shows only its own buttons.\n- Identity, tax and bank numbers are found by the word in front of them; names in longer texts of a program are found too, and ordinary words are no longer learned as names.\n- One name keeps one stand-in when the setup proves that it is the same.\n- The masking audit gives way to your own work, runs faster and counts proven keys apart from leaks.\n- The check of the security log runs in slices and notices when the last entries are removed meanwhile.\n\nPlease do this once after the update\n1. Name the customer of your systems (Edit system). Until then each system counts as another customer, and some AI calls between two systems of one customer are refused, each with the way on.\n2. Check the role of each development and test client in Edit system > Rules and save it. Until then its protected values are not refreshed automatically.\n3. Clear the history of the API client once.\n4. If you entered a value yourself before this version and Coreloom already knew it from SAP, enter it once again, so that your own entry counts.\n\nProtection of client data\n- What you paste into the chat is protected first: passwords, keys, tokens, certificates and connection strings (for example CPI service keys) are replaced before anything goes to the AI, also in tables, code and command lines.\n- Several customers: a chat never reaches a client of another customer, and a name that only another customer's data knows is asked about before it is sent. Both switches are on.\n- Your own loaded values, phone numbers and addresses are found more reliably in texts, programs and logs.\n- \"Not client data\": only a person can take a value back, and only for that customer. \"Retire\" is something else: the value stays protected.\n- Production stays strict: no automatic refresh, scan or look-up; a prepared API request that names another client than its target is refused.\n- \"Connect Claude Code to this folder\" asks before a folder moves to another client.\n- Development clients can check their own programs for client data once a day, after your yes.\n\nSafer changes\n- Coreloom refuses a plan that would cut off the rest of a long form text or program code.\n- Transports with more than 200 entries are checked completely before a release.\n- Signing out can no longer undo itself or release the locks of a plan that is still writing.\n\nFaster (first answer, compared with 1.2.2 on the same PC)\n- Table with 200 rows and new names: 27 s to 2.5 s. Long text of 400 KB: about a minute to 5 s. Short dump of 460 KB: 15 s to 4 s. ABAP with 5,000 lines: 4.6 s to 3 s.\n\nKnown limits\n- Intended, from 1,000 loaded company names on: 93 fixed technical words (cell, style, font ...) stay readable as a part of a technical name in program code, also when a company has that word as its name. In texts, prompts, data rows and file names they stay hidden.\n- Intended, from 1,000 loaded company names on: an ordinary word that is only a part of a company name (its first word in small letters, or its initials when they are not all capitals) stays readable when no word such as vendor, customer or paid to stands near it.\n- Addresses beyond the first 100,000 loaded values are found by their form only.\n- The first text after the company values were loaded waits a few seconds; Coreloom stays usable meanwhile.\n- \"Where used\" for a function group asks each module, so it takes longer than for other objects.\n- Intended: an ordinary word in small letters that is also part of a company name stays readable where it is the name of a field in a data structure.\n- Follow-up answers with table rows take a little longer than in 1.2.2: about 0.1 s with 200 rows, up to 0.4 s with 1,000 rows.\n- Level Light: a user name, host or address beside a password can be readable, as Light means.\n- Passwords in a plain sentence (\"login with U and X\") and a few rare forms are not always recognised.\n- \"Customer X of Y\": the place Y can stay readable after an unknown name X.\n- A shared store can be used only by the PC that refreshes it.\n- A damaged policy file loses the setting \"hide from the user too\" until it is repaired.\n- A name known only from a log text, and known for another customer too, is sent after you confirmed it once.\n- The small model for names and places is the same as in 1.2.2; the better one comes with a later version.\n",
+  "files": [
+    {
+      "path": "defaults/skills/LICENSES/Apache-2.0.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "path": "defaults/skills/LICENSES/NOTICE-abap-offstack-testing.txt",
+      "sha256": "5518507409150d3998ec74e00281c367fbe01dc89446f499b6db1f9d790482a5",
+      "size": 2615
+    },
+    {
+      "path": "defaults/skills/THIRD-PARTY-NOTICES.md",
+      "sha256": "26ec598037a6e0f6ebb6566a50254cd8fa818cc173d74d735e822e3661cc6a72",
+      "size": 3894
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-architect.md",
+      "sha256": "6c32f4df21a302d00135f8567d8488192b33d0eeb657665840bb74ac04ce4a52",
+      "size": 2159
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-auditor.md",
+      "sha256": "98b7422b986cb50310c3050f7653bf3beabd1f2d7d1f5127c3f98fe7e2f8cbd8",
+      "size": 1879
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-consultant.md",
+      "sha256": "bdaa953de61236746aff75163399ed344f3600e627d9d3d4132ce68c16b24ed0",
+      "size": 1541
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-developer.md",
+      "sha256": "fd0cfc6dd0c17f323b71b24305de5c1755fbdcc4004cb4440a2ee403dc4865cc",
+      "size": 2450
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-incident-analyst.md",
+      "sha256": "f031b59e609fa258a943991c0f2dcc88c5618de3671437288e8d5562dd2fc0a1",
+      "size": 2291
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-pm-triage.md",
+      "sha256": "efe8495bd51e41a61495c07ec6433353b8c4e297b50418e942172be94b782799",
+      "size": 965
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-release-qa.md",
+      "sha256": "f23ee8a56726dd900bce77c2a22af8687faf7194eef996a44356692b3191a8b7",
+      "size": 1078
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-reviewer.md",
+      "sha256": "1e8b04f9733bb1ca959fafbb23401df7b8357125574844625910d4642bea34cd",
+      "size": 1153
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-scout.md",
+      "sha256": "784b12b67b46e5d32e3127c78d092127da3e512b92aaf5e74835b8cca062734e",
+      "size": 1881
+    },
+    {
+      "path": "defaults/skills/agents/coreloom-writer.md",
+      "sha256": "80ac10f72a158eb05f5cf5c2a25b75f9fcbe2c8a55868da16257fda65556c2fc",
+      "size": 1355
+    },
+    {
+      "path": "defaults/skills/codex/AGENTS-section.md",
+      "sha256": "cffc1c714c0b549a3adece2c17050c102bb0807804afcb9e724ccb5274eba461",
+      "size": 3560
+    },
+    {
+      "path": "defaults/skills/knowledge/kind-map.json",
+      "sha256": "c91bdeedaa46a9a338d93643173a4d2aaee4d426ea7546f3f6b16a824f1343d5",
+      "size": 22131
+    },
+    {
+      "path": "defaults/skills/knowledge/probes/ds4_probes.md",
+      "sha256": "d455babdffe2d93b624749661e993d6aadaac2f4937cb6b778938a362df945bc",
+      "size": 3805
+    },
+    {
+      "path": "defaults/skills/knowledge/recipes/error_fix_recipes.json",
+      "sha256": "71ffdaecb9085dcb588ecc30af8cd17dc75d5354349f59afb5a1787c0ed19b62",
+      "size": 27019
+    },
+    {
+      "path": "defaults/skills/knowledge/scenarios/components/mm-pur.json",
+      "sha256": "a420c4ad2af563bda851249cba641b9dc2903f3270a6ff73292d69cc84b32eb2",
+      "size": 1016
+    },
+    {
+      "path": "defaults/skills/knowledge/scenarios/conventions.json",
+      "sha256": "74f6494fe1ef6d5f5d37279e19195aa91bd033ca6d861b5ea6f89c65783fccd9",
+      "size": 195
+    },
+    {
+      "path": "defaults/skills/knowledge/scenarios/techniques/condition-technique.json",
+      "sha256": "413a66b0fb804d6e3b4f2ba49374bbb72c4af382542677e255d3038ffda01ec6",
+      "size": 839
+    },
+    {
+      "path": "defaults/skills/pack.json",
+      "sha256": "b00dccb0ca75ca13f24ddfa91d6ad2d5751f71fdd2a561dfddea0ec61ca149f2",
+      "size": 441
+    },
+    {
+      "path": "defaults/skills/sap/abap-atc-cr-cv-s4hc/README.md",
+      "sha256": "e778137a991bc479984c93ab6a06ec156d85d4bc5e75e84feeb7990149299cd5",
+      "size": 8672
+    },
+    {
+      "path": "defaults/skills/sap/abap-atc-cr-cv-s4hc/schema/classicAPI-schema.json",
+      "sha256": "8612736bc2701297ab9f051558d99f955e9c8373cd8185c5b0c2a657233af87e",
+      "size": 5273
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/profiles.md",
+      "sha256": "3fdec1c4b6245c74eaa76abb2a4471fcd6bf8664fbdccc17a5be12cd243abda1",
+      "size": 11506
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules.md",
+      "sha256": "03423c4cb094d3d1f30b46efb4e75ff81bf083e5fa8d2ca56bfed6b6c3c95686",
+      "size": 7377
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AbapDocLangRule.md",
+      "sha256": "f43a34850b8667670d9bb54da4ecf139f46e41a9965c4b3b164bab17a7b058e0",
+      "size": 4323
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AbapDocParametersRule.md",
+      "sha256": "133a76ecc59141d069e59b2a337b378ceb87110181b8a5ab89e3e5c4f88980d3",
+      "size": 4690
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AddToEtcRule.md",
+      "sha256": "1f19e457232faf042ec5e058fda404ffcf6654ef99d81c78811ed24279825dc8",
+      "size": 3531
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignAbapDocRule.md",
+      "sha256": "c1a420654f174804c4502ac474a14bee59eccdcb283895b2523228642951a7d8",
+      "size": 5137
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignAliasesForRule.md",
+      "sha256": "92de51cf5aaa9f3b305782f46d738f82bc65a597406688965d4de4023b66758d",
+      "size": 2227
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignAssignmentsRule.md",
+      "sha256": "b313ae09fb14f9ff2fde0f6c724b82a5a583c223a62c1337238ff8018bdc1965",
+      "size": 2435
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignClearFreeAndSortRule.md",
+      "sha256": "8fb854f0723dc6ddc1172bdc58ce56b96e32580ae1329608c8ff7ebb9b24a110",
+      "size": 3416
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignCondExpressionsRule.md",
+      "sha256": "c1268fcb395adb1fb384ae1d9517c3f5f66b43f43cea98d24adbe39837720bc5",
+      "size": 5729
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignDeclarationsRule.md",
+      "sha256": "c9446f7e2133af67e7b361d4666646a6b8c73d9f06b1c0c96e1d76c4752d01e0",
+      "size": 8427
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignFormDeclarationRule.md",
+      "sha256": "17c8fc69aba9b266f5003cd36ae845634b1df647c9ef5f5f9d06f432ec3120b3",
+      "size": 2686
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignLogicalExpressionsRule.md",
+      "sha256": "6e73ed2b6d06b27baabed2f3aa16af95fe55fcadd41a1914323b8aa827c4b79f",
+      "size": 7804
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignMethodsDeclarationRule.md",
+      "sha256": "a04d468654b8b1ba65a5fa059f7f7ead482dc3b38c07bdcb85ec379965e65d03",
+      "size": 4898
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignMethodsForTestingRule.md",
+      "sha256": "2e526e0df53af61c7b66719ec98da86011b722f0c7b2a7860ee3e64216af3834",
+      "size": 2105
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignMethodsRedefinitionRule.md",
+      "sha256": "bdd7caf9e688a83d1879af2fb482718da401fbbfec9e35841a9e5e4c27459fbc",
+      "size": 2355
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignParametersRule.md",
+      "sha256": "16b5b0926fdfe3f5fb6a6936ebb7340fa55e2290c7c77acf9fe65cb841b41419",
+      "size": 9057
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignPerformRule.md",
+      "sha256": "26e196803ed452888ad0fffe7fbff44c0865e0af88f6ada61bb48e4bdb4849d3",
+      "size": 3836
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignSelectClausesRule.md",
+      "sha256": "b330bc652f1ce0defd640fdb8fa02657f28e5227e70ee0d2a917f4761278fdba",
+      "size": 6278
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignSelectFromRule.md",
+      "sha256": "abdd0e1738d5b2bb582f4a35c084600331bde5a68964f31b9e04ad48fcec56c7",
+      "size": 4740
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignSelectListsRule.md",
+      "sha256": "9ebf8b1ceccb2f807ed1736fd9c2795ad7d70e38e73ee04cc2b445bb486b34b0",
+      "size": 5277
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AlignWithSecondWordRule.md",
+      "sha256": "da93ad0640262cb66a60293b2e8e6987200e866d827e3e77c9976feb49fb41a8",
+      "size": 3207
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AssertClassRule.md",
+      "sha256": "9b8c3a4da1b71bd2d4737b0e2fcb0d4d638bcff160062718f95242ed311e75a3",
+      "size": 9030
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AssertEqualsBooleanRule.md",
+      "sha256": "9c4f20f28113228fced29879a0818ad597ef04b48f3434f216f385312dc8cee5",
+      "size": 1966
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AssertEqualsSubrcRule.md",
+      "sha256": "1ec6aaba3e8031c38193ee8b1ab2ef5003196b7d041ad10a6d76444b0393827f",
+      "size": 1780
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/AssertParameterOrderRule.md",
+      "sha256": "e81f08bffc09863a8472abc3c719e3ee962d6bc082f62cffa7e51ef12961cf24",
+      "size": 6648
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CalculationAssignmentRule.md",
+      "sha256": "da750180a3de2f51ebd745b59aab3b1a60941a778bbb347ad318fa588d0b45d7",
+      "size": 3330
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CallMethodRule.md",
+      "sha256": "f5fe494941d3f57c0eaf28a2e0c0e3fb159548240699005787f3a7b407504e3a",
+      "size": 4038
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CamelCaseInCdsTestRule.md",
+      "sha256": "46120a9580728a3ac11c2fe55eca559ff4d0b13c055ed59bd8b53a5944b3b304",
+      "size": 6923
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CamelCaseNameRule.md",
+      "sha256": "066d734c69a9cdb529911458b4eddd9536b6e35639c7a6797d24465aa428b2fe",
+      "size": 10251
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CdsTestClassLinesRule.md",
+      "sha256": "cff297877ad4d2c8d9b47bf039cb6ad47bc7edf5b8328ce48011eefb0cf82828",
+      "size": 5430
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ChainOfOneRule.md",
+      "sha256": "b6945cb979056c081d72bfa259bb257e21dabc2a993d273523bb45c76c7b5114",
+      "size": 2162
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ChainRule.md",
+      "sha256": "c7c11af6bf84e69f6cff7bb083b0708e09d3992f733d22db6a67d7b7ad465b30",
+      "size": 6727
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CheckInLoopRule.md",
+      "sha256": "e4e964fae646dd8d282172e2c4ac34d334c278b2a0b3829752e1a5ab0ccdf218",
+      "size": 3743
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CheckOutsideLoopRule.md",
+      "sha256": "2ec45727555287d1cbd5a9c64a09863bf745bb2e440e8adf73b3942d7f2f9db9",
+      "size": 4444
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ClassDefinitionRule.md",
+      "sha256": "1ece2e41da56d5b5ae5a862f890e3dd8c438eea334fe15d680d55bee83158df7",
+      "size": 4565
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ClosingBracketsPositionRule.md",
+      "sha256": "f14d66a6d964f28ab2f53a92569db8dd9f575135859e4f8a6b9a058f030a7dc1",
+      "size": 2088
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CommentTypeRule.md",
+      "sha256": "596120510c910bb710d68b9cf3bd3331adc73043ca18282a185dc2cc19a65c3e",
+      "size": 4382
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ComparisonOperatorRule.md",
+      "sha256": "abd1d80b18d460aa7ae6cf42cb5467dc3cb4965d65a5edf7ea101ab013c81bca",
+      "size": 2187
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CondenseRule.md",
+      "sha256": "3dfb0cda15772ee8640735c1c5607ed17262facafa1697cdd3b0e1969829bf13",
+      "size": 5021
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/CreateObjectRule.md",
+      "sha256": "0eefe6c959a38f287fc8ffd1b68460b572658384214dba0f40c9aaeac35641dd",
+      "size": 3435
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignDataSourcesRule.md",
+      "sha256": "80767bbd440f5b9b879d4fdecd8718e8cba4d531d11b90f5bc4c9502669f5d95",
+      "size": 5963
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignEntityParametersRule.md",
+      "sha256": "b66a30bad8a54daf5c019cf077cc3e9d21efba23fdf7f095a1875f61414fe4b9",
+      "size": 2172
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignFieldListsRule.md",
+      "sha256": "f8e8bef22a8bf99cf1b7ebe0636f2ce017d42a8b24c4c20a7cd8186c9ad4baf8",
+      "size": 2524
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignFunctionParametersRule.md",
+      "sha256": "71abd0abee996c91a02e8d78a8912d92f1ead1ae7a34d5854918c9013d3ad8cc",
+      "size": 4920
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignLogicalExpressionsRule.md",
+      "sha256": "ee357062b975d8218e78d3324f9aee5545b0424ffb53ec228deb12f253e4c81a",
+      "size": 4193
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignSelectListRule.md",
+      "sha256": "4543ff76ebe9d6f5a9a43f9df20af7d64378c383261fa553183cbca83eb94146",
+      "size": 7394
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAlignSourceParametersRule.md",
+      "sha256": "0c7a417633db734a8d8d4ca4f0c5c8dcfa97b2d899ec80dd10842e9b4ecb89b9",
+      "size": 3472
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAnnotationLayoutRule.md",
+      "sha256": "d5d57f0ef0fab8e14eb49dba2d49757a5ab02a7f9335b9d2e582111f9759f0db",
+      "size": 3881
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlAnnotationNestingRule.md",
+      "sha256": "bb119957119a4c837ddcbbb03fbe5bd251474f4a36c05ab6acfa2341571076c2",
+      "size": 3786
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlCamelCaseNameRule.md",
+      "sha256": "27f172e918cc7bc5598bd592f4f26810a6a451343387c587183485f8339dff10",
+      "size": 3967
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlEmptyLinesBetweenSectionsRule.md",
+      "sha256": "31fe0b91b2996fc2f06ff61792c0ab1c3763959a87e00377ebbf6501cdb4ffbf",
+      "size": 3874
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlEmptyLinesWithinSectionsRule.md",
+      "sha256": "7073cf68569600d9383dcf12eb21afa5df3a1c445b4cb3cd1bd4aa3fdcef4358",
+      "size": 6270
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionAssociationRule.md",
+      "sha256": "03a79733cc950f7e3bed264d99667c53fb00495cbe663eddf9eb8fca82b36f09",
+      "size": 2163
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionBracesRule.md",
+      "sha256": "01b7d6ee881ccb2e76c340e074d7095207d8ffc1d5b5172297db3d25d7c56af0",
+      "size": 1598
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionClausesRule.md",
+      "sha256": "c868a401a62b699380738cb19de285c0e79161437c862c6cbdf244a295a59476",
+      "size": 2546
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionDefineRule.md",
+      "sha256": "babda8a28b8414a47d870a5afffe999980288f4554212a62324fe6b959e99ab6",
+      "size": 1647
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionJoinRule.md",
+      "sha256": "b113714e082642b63db0ed54e99d9fb36351661cd4ad1e48091bc619fec43289",
+      "size": 1976
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlPositionSelectRule.md",
+      "sha256": "7c9ab3d07e30cafc5075cb65b6fbdaf640f37e4d41965891c1051d969a0b744c",
+      "size": 1889
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlSpacesAroundBracketsRule.md",
+      "sha256": "ab64838a27efd5cce4c569fb77b906c92e8d85d48c17dabf26835865e082fc5c",
+      "size": 3479
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlSpacesAroundSignsRule.md",
+      "sha256": "f1b986f43750272a49ed589f9c93519f84ee31a717749f5407e0fb6adf8e3a41",
+      "size": 3668
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DdlTypoRule.md",
+      "sha256": "fcb943e027a28d6f756ef3ebbc2d2a22b55a47477384d6b0f84650e41b8fe1e1",
+      "size": 3022
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/DescribeTableRule.md",
+      "sha256": "13bd90916656c12c1177f683df8b84bbb8e157f4fb053041ee7da0a41f08d879",
+      "size": 3329
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EmptyCommandRule.md",
+      "sha256": "fd6c805f7371c6a51dfd4deb6c2f4c78edb5816d18fb4bb4b3b3158d537c08db",
+      "size": 1689
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EmptyLinesInClassDefinitionRule.md",
+      "sha256": "faf412a081b964b77bff20e057d94677e49810531c4a75cae5ef44aa08094f02",
+      "size": 3545
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EmptyLinesOutsideMethodsRule.md",
+      "sha256": "9d8260fe453ebcc8f76593f6ea2981ba57073a1211c66d70a251abf80fe08c40",
+      "size": 2215
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EmptyLinesWithinMethodsRule.md",
+      "sha256": "f02224ab3f96098a3cb48acd98820fe81a5e2915a8feee32c849d4cdbe628218",
+      "size": 2409
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EmptySectionsInClassDefRule.md",
+      "sha256": "53304b293c1496eea0289891182392d99a4c01807d46e6bbf17e9829e6af5686",
+      "size": 2841
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EndOfCommentRule.md",
+      "sha256": "9b6b776a44b6a1e6919bd710f7098f649cff9141ca957adf399539c6fa544edd",
+      "size": 3569
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EqualsSignChainRule.md",
+      "sha256": "d05ba92403cb214abe5673a9b1a41f309818b10b1709b1f301cdb858e19f0fe2",
+      "size": 3034
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/EscapeCharForParametersRule.md",
+      "sha256": "5bf4fdc72f3dbfe76ed8dae4c4af63088327859ee2856df9d0aa33fdf0150856",
+      "size": 3954
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ExitOutsideLoopRule.md",
+      "sha256": "ba26d9b4c08b4f15d34583e4f9e947863f69d4d12423f3decbc6fda9193e1032",
+      "size": 2137
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ExportingKeywordRule.md",
+      "sha256": "71ca064855bcd779ce17a962f236a582893daabe292b6e235865b57a7e9710df",
+      "size": 2367
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/FinalVariableRule.md",
+      "sha256": "23efebb1877b0792f10080bbeac1ba89cab84f0d0216ac9eea1ea637aca8a199",
+      "size": 3663
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/IfBlockAtLoopEndRule.md",
+      "sha256": "a01de37906130b6b322609205ffa435c8c32ea2f15e0617ba6fe832632c3a317",
+      "size": 4220
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/IfBlockAtMethodEndRule.md",
+      "sha256": "f05eccd3da601aae66de2b90ad1d65195f1c92c3582caba5ba2a14edaa2a396d",
+      "size": 2999
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ImplicitTypeRule.md",
+      "sha256": "c15b51cb9689e85633c7f008e2dd58cebd8e321f6c18c31ba4212d0c8e96171b",
+      "size": 5713
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/IndentRule.md",
+      "sha256": "56e128cb99d75a3ca7c675516f4652b6c0274888f882fbf91115a50e6754f85a",
+      "size": 3528
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/LocalDeclarationOrderRule.md",
+      "sha256": "2894daadb712cbd9ad349ce3cf55297d98d26a609c620c0475a4dddfe6ac3337",
+      "size": 5168
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/LogicalOperatorPositionRule.md",
+      "sha256": "4d4cc42940cfb49192b57384d26e72f950770aefea64b09442a83ee6f3c57bfd",
+      "size": 3915
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/MoveToRule.md",
+      "sha256": "4cbbfee4f4a665ff56e7ff902c5dd7947771775e0c96d7a6d96a92df7fb7e58d",
+      "size": 2761
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/NeedlessClearRule.md",
+      "sha256": "250c6c7be8499f3a2e2e7c95e8f9f6d1ff4a807bf0b82e92e4d7424516f13a19",
+      "size": 3203
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/NeedlessParenthesesRule.md",
+      "sha256": "a6929048fc5bb0f76abaaa45ff3c5a299a88717acc5d1d3195e20e3942ab5c7e",
+      "size": 7218
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/NeedlessSpacesRule.md",
+      "sha256": "40b2f3486962b920cff05e36cedec1d04df7ce89588836fcf8fcf41a576c37c6",
+      "size": 4068
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/NotIsRule.md",
+      "sha256": "54a8ff5b56a22e8a4069926b08990f882d2c9c0597178194ed98fcc4011da6e3",
+      "size": 2623
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/OneCommandPerLineRule.md",
+      "sha256": "6da1dcb5339070915ca5e6923633cd994c547cb1e1200a7766215d10fca338bd",
+      "size": 2940
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/PragmaPositionRule.md",
+      "sha256": "cdb12539243188a80059abcfce22f4700e87e52a36ad8ff636ea47c671b3c771",
+      "size": 3075
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/PseudoCommentRule.md",
+      "sha256": "fa52570090604db163dc6282ed1a20f94abd3bb3444b825a4993d6b8b475c4b2",
+      "size": 2912
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/RaiseTypeRule.md",
+      "sha256": "f6950975718c723635db0736abd19bcb94e4bc9af5e17d15026eab64133b804c",
+      "size": 2254
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ReadTableRule.md",
+      "sha256": "bc06618b1e3d68a7fd3e1a12c05f8a099c2a2e106def139d3107aa2dca347c98",
+      "size": 8283
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ReceivingKeywordRule.md",
+      "sha256": "d4fcaa4cdc667bfa3e4b4588b72bbfa621c261bd39c6b4497ef66406a96b988a",
+      "size": 1933
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/SelfReferenceMeRule.md",
+      "sha256": "3ba3916c4cb37bcf82f638da5f636eaaea7ccc47aba3c284588a6818860bbe9e",
+      "size": 3221
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/SpaceAroundCommentSignRule.md",
+      "sha256": "22b7f95e2e0f2260beebf55b4a9c04927d2f43e3548e34b92dd6742d3bfe7541",
+      "size": 1594
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/SpaceAroundTextLiteralRule.md",
+      "sha256": "d5acbd3ae7d522300b8c6d1dab2fbc6baeafe36054405b4ce3dd8d99397ffaf3",
+      "size": 4384
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/SpaceBeforePeriodRule.md",
+      "sha256": "808c9d6b05fe6fc8b7de3bd15ac76c5efbbbf14099059e43295cf7e0f6082f45",
+      "size": 2453
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/StringTemplateRule.md",
+      "sha256": "a7cbabfc219e40d827b48cde69c0fa2be7a705e740e59a4f59f61ac005583292",
+      "size": 5180
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/TranslateRule.md",
+      "sha256": "7a7023631d8111eff73d87875bc53b9861259d0c9b3ea348ac7d17d1917af6ae",
+      "size": 6999
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/TypoRule.md",
+      "sha256": "1b3bce8b2c9d0585bbefa8298a017d3e97492c0b9f33e65fdf634a2a844fb599",
+      "size": 8754
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/UnusedParametersRule.md",
+      "sha256": "83c4c21940af2e57362329dac414991548903de28309891727f448ebf97e480c",
+      "size": 5319
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/UnusedVariablesRule.md",
+      "sha256": "d5bbc08a38a904bf94eddcf58496be6d49dcb5ede3b17605f4727ba0f87abcad",
+      "size": 5631
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/UpperAndLowerCaseRule.md",
+      "sha256": "8decc330b4459ad72f6dd1e34ebd361d26c59eae8eb154f7d0e290581758c8f6",
+      "size": 3354
+    },
+    {
+      "path": "defaults/skills/sap/abap-cleaner/docs/rules/ValueStatementRule.md",
+      "sha256": "b2962be768c3edb513b32cde4160963e675bd600528e4892613292f6197bf11f",
+      "size": 5752
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/check_documentation.md",
+      "sha256": "ce86f99df4034e3e35b4c8d465b3088b3030b1d34ca59de69420663c5323c6b9",
+      "size": 3404
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/avoid-default-key.md",
+      "sha256": "2540786c8b7eeeb5575170cea28865fcf8c5171f14207acb9a286ef70deb37d6",
+      "size": 2391
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/boolean-input-parameter.md",
+      "sha256": "b9a44816ea7207d267fca9123a6ab6ebb137bf7f87f12d8b6867d51f68676dd2",
+      "size": 1384
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/call-method-usage.md",
+      "sha256": "6a7eed0d8210b27df747cb52e8ee74901e3535ed446f9fe22a3a836fa60a634b",
+      "size": 1488
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/chain-declaration-usage.md",
+      "sha256": "6699d7a09dba680c1243bdddbbaf9e80e0b5bec8bb1538040d0e4c5a88ae14e3",
+      "size": 1854
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/check-in-loop.md",
+      "sha256": "2a267058def2420a41561c2768bd5e7c474413170f08e3f6191ffa59ac62ba1a",
+      "size": 2227
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/check-statement-position.md",
+      "sha256": "ac5fe0b551c0f4ad088a9846017b80a2242ae93c7e6090799121be5c5419a5b0",
+      "size": 2437
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/collect.md",
+      "sha256": "832be4a45e51f8300cec53f1744c094ae52b70d694d29dbc1f67384788f0277b",
+      "size": 2435
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/comment-position.md",
+      "sha256": "7c18bb5b84c83b7a881d965dd4dbde426119ff101bd30c03c2a4e7bf1200ce0c",
+      "size": 1528
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/comment-type.md",
+      "sha256": "7b5233fa389f48aec624498d90074fff72d3c5f93091091de862a3a5eed0627f",
+      "size": 1165
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/comment-usage.md",
+      "sha256": "16bdcec34c435a05b54449854d3860f14d8ce3dbcae10fb93f40e20b254751d2",
+      "size": 1710
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/constants-interface.md",
+      "sha256": "f1f2e29be353caae6c2439cb70ec201708349cd677572bfb3eb76d5e44f5b284",
+      "size": 2027
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/cx-root-usage.md",
+      "sha256": "82192893485bdcefddece187b29553c85dd17ec40be9d2d109977cc3ebaa3445",
+      "size": 1742
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/cyclomatic-complexity.md",
+      "sha256": "7cac3a280d5f29ea68391d10b08d4f87981d47ccdecba1e93950df15b486b011",
+      "size": 1787
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/db-access-in-ut.md",
+      "sha256": "40f9136f5ec765c9d8fd6924451805be786e75b053a1542f71a7007fb166052d",
+      "size": 2197
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/deprecated-classes.md",
+      "sha256": "0528d3c957ec8b314e5bd114bb9b3c4dcb6eaabc6b061e863ef342c50bfce730",
+      "size": 928
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/deprecated-key-word.md",
+      "sha256": "1d214b3c246cf692e2710c1731218e40a3c06999797d82ce696cd56262e8fd63",
+      "size": 1170
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/empty-catch.md",
+      "sha256": "a8f87d207b7032fe1cea4f14651bab3f1b8193703c3bffa88e412a5e95400f69",
+      "size": 1246
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/empty-if-branches.md",
+      "sha256": "0488b41db9503c49a3a897dd2896041935a8d1775b0b5737c0a1280a78e55bf5",
+      "size": 1532
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/empty-procedure.md",
+      "sha256": "7a7b168c47c264f51950297a8d46da7861f26890507f7ea2e59c502b33fce838",
+      "size": 1493
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/equals-sign-chaining.md",
+      "sha256": "3ffea2891814306fd714da2d6665949b7475f7405589d8aca0736732a21a7f20",
+      "size": 840
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/external-call-in-ut.md",
+      "sha256": "5a32d51635a2668d0a152755f16439f4ab2876b94d66aa5cd6ba3a0d40d1e6be",
+      "size": 1193
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/form-routine.md",
+      "sha256": "7d6e26c76d0875121b93e0f3693912de93356d510b3366b2e598e5c96eb6ffa2",
+      "size": 1021
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/function-routine.md",
+      "sha256": "79820db14b565b23212b7e2d33eb34f403f585eff2877151d6c57618dc689f58",
+      "size": 1093
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/interface-in-class.md",
+      "sha256": "700c6f4a5f7bb58f6a1bdc3a5c066760da7caf0982d7ce4e04f3bf3d15a40815",
+      "size": 1276
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/magic-number.md",
+      "sha256": "ae86de729380edd10464a424bc0cc109c55248b3ed8cf52718be9e7cf8d02286",
+      "size": 1948
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/maximum-nesting-depth.md",
+      "sha256": "012e13f6fd29f47ee512ea36bef4e8e6167228d55ffeef2ade3d75026049bba8",
+      "size": 1635
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/message-easy-to-find.md",
+      "sha256": "1a7c868149aba23a6c6f94dfa5d53797beef5475f30930c24bca9a45974b1eab",
+      "size": 1300
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/message-translation.md",
+      "sha256": "cdf9195e152f6971d14655b55c2a3997b13c1458ac920032240d218f3dc95260",
+      "size": 1498
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/method-output-parameter.md",
+      "sha256": "d8e2146fab5f5520c0ea0a2357f4ae60c40b4c7db167e67670668278f022f1f5",
+      "size": 1077
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/method-return-bool.md",
+      "sha256": "8b0139e949c1448a8d0ff0b68e3e6690c439bb17ef77c3580adbd1d3b09885e8",
+      "size": 1310
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/non-class-exception.md",
+      "sha256": "d31a967af87a60e194ed346fc335f4339cf6669a11c0cfce11418b98100058ed",
+      "size": 1871
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-attributes.md",
+      "sha256": "cfb8693f9fc86e54dc8294578e7d72324fe7b523346d695d3c29e4cb5f52347a",
+      "size": 1864
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-events.md",
+      "sha256": "28d5fca07b7cb10951700de610d1457ffec729b6d795132605d6075245315779",
+      "size": 1480
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-executable-statements.md",
+      "sha256": "139cdbf8a8e230dbb79c7c43ab390df78b4dea249c1cda17cfbf75cd822d32b2",
+      "size": 1961
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-interfaces.md",
+      "sha256": "f7ff3ba92d006e20fee7795ade24f50aaffb313d674cbe6223df178136b3212c",
+      "size": 1731
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-methods.md",
+      "sha256": "0f775649c1c831f8773c9ee849bf998ffea5763b27fa2eedb9ebdabe00636930",
+      "size": 1611
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-output-parameter.md",
+      "sha256": "8e021766980365261630ebce3e8e22543f5630b94645b7d76bfffb1bf394b52c",
+      "size": 1884
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/number-public-attributes.md",
+      "sha256": "ca424d4941f1f1530954061cbb38d6eea1c4d0056ba56bff5c23c281fb95cf04",
+      "size": 2376
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/omit-optional-exporting.md",
+      "sha256": "c9a825d5bae29e0e88b85ecd8fff605654de2654b6e54b3e9d679790bea7592f",
+      "size": 1434
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/optional-parameters.md",
+      "sha256": "11d6848ec3b30b1806ef14292e6f8986bf073d1da8271fd319d948a1ff8f8b9a",
+      "size": 1789
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-case-to-elseif.md",
+      "sha256": "6df17cc9793cdaeca07f1db16461d860361c320272483c29820118691f04e7d0",
+      "size": 1721
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-insert-into-to-append.md",
+      "sha256": "ea343eaa860349c3bddfc1b7f455dd7383053b1f0c0195a34fbfe198f8c2d613",
+      "size": 1324
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-is-not-to-not-is.md",
+      "sha256": "ab26df2f0ab6f4a33b65d9c352c6ab73a3763adf37dd98506675dbe2eeb69013",
+      "size": 1518
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-line-exists.md",
+      "sha256": "50ff40eaba92a0ec8f59c004d78c022c231fe33af22e4a8fee30cce0736a4655",
+      "size": 1632
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-new-to-create-object.md",
+      "sha256": "ff27acabf3c705b3695b523ca560919837a3cf234e85b52f4b046efdd52200fd",
+      "size": 1444
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-pragmas-to-pseudo-comments.md",
+      "sha256": "22d45c9f32496e9c8ad4a9086e7b3d012b0ecdf15c5cc2dae4120a306399dc65",
+      "size": 1449
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/prefer-returning-to-exporting.md",
+      "sha256": "3de5ef51bc961e166ce3cef3794ca8b945b89f3d777e440088e97d1e9a20abbc",
+      "size": 1197
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/pseudo-comment-usage.md",
+      "sha256": "c0c60f6eab98756fa607f08184f4dcc23ca9979bf5c076ff14e32bf2cb9cb48f",
+      "size": 847
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/receiving-usage.md",
+      "sha256": "e4be0bb91606f010cbd815fcd6806a32f0bfa31155a3a617bcd9a31630ed2775",
+      "size": 1155
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/returning-name.md",
+      "sha256": "d774b92305c63608f21c740ec5e18e503c3a02d2a6f297a1ca8751e6c4776b89",
+      "size": 1251
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/scope-of-variable.md",
+      "sha256": "3f82064f679bccbc93c3540e74cff21aa64a65cccb76ed8887fc5b3ebb721ac0",
+      "size": 1785
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/self-reference.md",
+      "sha256": "b8a04031ede498e938793ceb3f99927dae3ddd51369c7e5dde3dbec8a9e0e3a7",
+      "size": 1093
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/sub-assign-read-table.md",
+      "sha256": "d82b9890789a2517ecd16fc29cac56ed029d70e00e68d3b042951d2aa8e0eea9",
+      "size": 1148
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/test-seam-usage.md",
+      "sha256": "35eadcf06e723f0aff62da4a4a1430f0cf16465b3c203cdb3ab2d9a7cf24367c",
+      "size": 1273
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/text-assembly.md",
+      "sha256": "0fe7655670c929094434be51669ab3430791c45b90751aff1d4f523f6e2b9a6a",
+      "size": 1207
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/unit-test-coverages.md",
+      "sha256": "26f93dc8fb8008163b5787a02988f9c13a4d7894e37d20882cc9d338920c0533",
+      "size": 1041
+    },
+    {
+      "path": "defaults/skills/sap/code-pal-for-abap/docs/checks/unit_test_assert.md",
+      "sha256": "48655d0c745a0846b0a4c0a80103919b710061c9ec6121b7d97833062a6c46d9",
+      "size": 1823
+    },
+    {
+      "path": "defaults/skills/sap/guard-lines.json",
+      "sha256": "cdccb5414481883ca903398c62ffc70cf3331102d5670c9c2a00f0399c738989",
+      "size": 28655
+    },
+    {
+      "path": "defaults/skills/sap/index.json",
+      "sha256": "49cca90e5147eea328206c6fc4e09fb77f510aade3564f8ee4d9dd30ea946558",
+      "size": 19991
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/backend-proxy-middleware/README.md",
+      "sha256": "2a1a7c48f7e712d33eb4a37d363e44f651034933731387eea7892453472c5809",
+      "size": 9633
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/create/README.md",
+      "sha256": "c360d97ff66f23a8cfedc02675e1c5966186dec349c5377323884b563136fec9",
+      "size": 24389
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/README.md",
+      "sha256": "911358341d592460216fcaee25c9041cce39d5b8d2d465fb935ba700230cf485",
+      "size": 17980
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-anchor-bar-visible.md",
+      "sha256": "0a894f72acf26d3eced1b26c7b902990f6d41148d40010df5c8f383f7671d49b",
+      "size": 3343
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-bookmark-performance.md",
+      "sha256": "fdd10416baf8c0defca15e20eea7012b38319a175e6fc32d03def954ab032cd1",
+      "size": 1785
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-browser-api-error.md",
+      "sha256": "15129f5fa3ed76c2c77dba8907e469a017218703a9047413689c544b990e5103",
+      "size": 2962
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-browser-api-warning.md",
+      "sha256": "fce11a8f9f7c86887d8826d37ac1fbc125da9bca1c3d9937cb18597026861fd1",
+      "size": 3417
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-cloud-dev-adaptation-status.md",
+      "sha256": "019d20212df4c9a79547fefdb7f67851f6293ecd1446d3f2c2684e6b0a364ab3",
+      "size": 1608
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-concatenated-strings.md",
+      "sha256": "030044817e3a73c5edd5818041fb7e06ec67d4b9a7ef06c3e16b138afdaeff1f",
+      "size": 976
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-condensed-table-layout.md",
+      "sha256": "5e9e2c12fb83a62f7a95e502368064b1a9fd6b612e74bbb9246ff8fffa7219ee",
+      "size": 2902
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-controller-hook-bad-callback-signature.md",
+      "sha256": "369bd676d937f6faaaf1fff66866d574ca43c5452624ec40cec9412400c331f9",
+      "size": 1110
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-controller-hook-missing-callback-signature.md",
+      "sha256": "b895fcf41d89ed4ed5934dcc4a94620ad76f2409265fac1457fbf2ff956643c7",
+      "size": 1330
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-controller-hook-name-convention.md",
+      "sha256": "3cef27de3a19ca6b3c467195ce4a10dff82a674f3061fd151249c049603a3ac6",
+      "size": 1444
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-copy-to-clipboard.md",
+      "sha256": "8e32d3f249b82fab6e68979eaa7b0eb30483836f5ca26786c4c3482f6f7b1924",
+      "size": 1954
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-creation-mode-for-table.md",
+      "sha256": "052aeb389db8a78e3ae834cf6c7c3e280882ddd1ab17450f99cab7c4205a0e98",
+      "size": 9309
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-cross-application-navigation.md",
+      "sha256": "4c8eb4ae27286cbef90fbec95a5f9589021ad0ca6ce54b640a09df5602f6aad4",
+      "size": 1750
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-enable-export.md",
+      "sha256": "111e4837c01b8ae5205a85cc8a5718d856d8e31953ac721944749c51357b229d",
+      "size": 2854
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-enable-paste.md",
+      "sha256": "1c1909ce5e919472c73ebf261c6922508b91645afce2d7979fa42960b64db164",
+      "size": 2437
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-eslint-disable-count.md",
+      "sha256": "2a2578e4a83583f19961ada9c061aa73a5f9683634010b679f36fee1843a7fe4",
+      "size": 287
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-field-group-in-table-type-restriction.md",
+      "sha256": "b99df18f48cdd563f1c5c992fc3be0c8142ba86aedfb7c61f4183b7bf2acb007",
+      "size": 5606
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-flex-enabled.md",
+      "sha256": "fd1033105bba15eed69f2a36c151803dc649e0f30ce3b97d597a27b095bdac38",
+      "size": 2034
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-forbidden-window-property.md",
+      "sha256": "4a65b4afc678df99e5a2cd6f1c8c83bc3147174cf2274d3d027b34624e0be06c",
+      "size": 741
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-message-toast.md",
+      "sha256": "3571c9d6e78eb55cdfced336aa718bb9cf3743dab2b90fe576d027009d498ef5",
+      "size": 824
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-micro-chart-requires-navigation-entity.md",
+      "sha256": "bd3aa577f90cdb18eb2945e6511bff12047802e26acb5b31be5b7d6a40934485",
+      "size": 15257
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-absolute-component-path.md",
+      "sha256": "24bdcd0af508c28f0477a8052046c16d9a8dfb03fd57f1be175045fb27b6036e",
+      "size": 1108
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-br-on-return.md",
+      "sha256": "dfe1171c774b0095f9aae040654df3e29a6de7bacd3829423fb58070569cc289",
+      "size": 656
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-comma-in-section-title.md",
+      "sha256": "739f27e2fcc32483c10edfd8ada09ed57d8778d64a454e63c32ac603c6cfac12",
+      "size": 2134
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-commons-usage.md",
+      "sha256": "c2791026b7ae91429c8a9691fce45b0047b25d125a768d32266573ffa938e0cd",
+      "size": 688
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-console-log.md",
+      "sha256": "42356280bf81d8dca2ec031f0b40ad2a5df75ea0e0492366ae75d1f45448276f",
+      "size": 352
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-core-model-usage.md",
+      "sha256": "bd78c3bf0028ac4e9ff445688ea64f7cc8ba1f6030fd9a3c8f94ee170aa27950",
+      "size": 721
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-deep-collection-facets.md",
+      "sha256": "dddf28fc43d94e770e338c260b94047e70340eff7f0b4159bcda7b65e35603d2",
+      "size": 8157
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-dom-access.md",
+      "sha256": "b137597df92225bd1596621ba25d4585756a96a15ec2ffa41ac47b6c54aac17e",
+      "size": 633
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-dom-insertion.md",
+      "sha256": "71ef9fa2bea91a856eaf808da491de8ebfb78ff87e97cf3f74b8bf2c6581a524",
+      "size": 1246
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-dynamic-style-insertion.md",
+      "sha256": "ebb79ccf39f6e8cbe26bb01a5ed0bcb71e4bb5b834fd057fc423fdc0aba16037",
+      "size": 505
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-element-creation.md",
+      "sha256": "492411e2f3c44f6accbd4c7d9b8440fd7fc633b0a29ffa547cbf2b5e5f762afd",
+      "size": 678
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-encode-file-service.md",
+      "sha256": "def219d35da4eba88a6d1f2e2a9f141644d636a8822c423e6f12baef0bf533df",
+      "size": 654
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-exec-command.md",
+      "sha256": "dcb9dc8106eea980e104d1876cf211c9e65eb798eb5b81eb172fb29c2809f95a",
+      "size": 519
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-global-define.md",
+      "sha256": "4e930435ba9ad65a99bcab4329d57ac6eeadc8a0cec8886ebb8570662831df97",
+      "size": 597
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-global-event.md",
+      "sha256": "20d8ec63a7dc02b975ddc649fcb0ada16297bf4cf1405083da87f93b5ef8abb2",
+      "size": 886
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-global-selection.md",
+      "sha256": "0702fc0b606002d4afda3d8148360f0b0afb3555c67b75c195a91543d48fa02e",
+      "size": 425
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-global-variable.md",
+      "sha256": "cdd14bbd14f60998ce5f952378dc08f536351994c8b81e740c0d8d0629be4d51",
+      "size": 476
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-hardcoded-color.md",
+      "sha256": "e558eacd8a2b99a6e2455ab520166bf8a48a5e5c81eba4e744e7e43ddcb0fce6",
+      "size": 618
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-hardcoded-url.md",
+      "sha256": "420a3d04c47cbb6d236fc320921c4ac9d56ec7fc7b06a92eb2f614ac2978e3f1",
+      "size": 907
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-history-manipulation.md",
+      "sha256": "28e67bd15a6847e8b8933720ed63010917c16dba52af517c57bbc53fb07e47e4",
+      "size": 1036
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-inline-delete-with-multiselect.md",
+      "sha256": "a0757d93376eda12fa729b143ab6b396dfa3d92498b48bd38d8dfd6f1bd59ed2",
+      "size": 3072
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-inner-html-access.md",
+      "sha256": "13629374cee163802cf9edfc6c11490cc2f6bb570da72b815d15df231e5f0d7a",
+      "size": 586
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-inner-html-write.md",
+      "sha256": "d1af9141eee195c6af24f06df0864af0e7cdd485a0afb922699bf00d84d5abf0",
+      "size": 550
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-jquery-device-api.md",
+      "sha256": "9b33c4105ea2fca93875a60170332c9336da83d2ad32a7e422fcf4ddfc92c899",
+      "size": 726
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-live-mode.md",
+      "sha256": "6be7c90eaff834d2a74f8ae0ce4d997a01fd5501004aa17e4793aa0b1c2ae943",
+      "size": 2396
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-localhost.md",
+      "sha256": "7b516f4c9b3cd1df733c9143ab6a7ca85f600687abcfb96b53de8c2a4b72883c",
+      "size": 806
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-localstorage.md",
+      "sha256": "da5ee2d4a951063c3a69620f983879cd2f01687c81166492a3665de5815e6fcf",
+      "size": 383
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-location-reload.md",
+      "sha256": "eda3376ea2e2914c0ca06556342f884da59bd81201edc219b1fdf13bc4bddf1e",
+      "size": 498
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-location-usage.md",
+      "sha256": "05073f0b5cd623e1f2aa739974959f8f20968ec7d995dced38d1d9b3d3b5b9e2",
+      "size": 927
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-navigator.md",
+      "sha256": "a0bf00a4b085b19d23ea3b8bdf7a2cf1ad1b6c858170a8d9fbc028850a051418",
+      "size": 531
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-override-rendering.md",
+      "sha256": "4be72eb884350a3a59df1260a4f41bdaa900cda5cbb8dacf0b8fb8d53f733d21",
+      "size": 528
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-override-storage-prototype.md",
+      "sha256": "9b7b839116d195e16ae191283b26fc8bdfab86014eda53a0ce294b9a825dbf42",
+      "size": 451
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-proprietary-browser-api.md",
+      "sha256": "d2711f634efc940242863609914d94a3bc35db95c928601c20b319d735df2c17",
+      "size": 901
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-sessionstorage.md",
+      "sha256": "a89847b6cbd9226a3e5a6deb434af2799fc938ae299197a6a12a5d6aeda380b1",
+      "size": 434
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-single-facet-in-collection.md",
+      "sha256": "a9f686ccc8fa09b6057783426b1f06657567b3e627add2bc0a4024af2154753f",
+      "size": 5292
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-ui5-prop-warning.md",
+      "sha256": "246db77637d92aaf148a97fd9052bc2015ed5165b1412f5b7036291f556039f4",
+      "size": 938
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-ui5base-prop.md",
+      "sha256": "d4a0c7120fa0ee41f0e79a632c78f956957c67b4a04ad7c99b2fdf9cd6c528cf",
+      "size": 1985
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-no-upload.md",
+      "sha256": "786d9bcddcde6763da374e621ab4285bfcbd8cdc4762b68d358861ae21da2aca",
+      "size": 1440
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-not-localized.md",
+      "sha256": "d3b0c3826abcb7b95f02323c507b4e830d22574d8135d4eee5fa321d7f96f9a8",
+      "size": 865
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-opa5-autowait-true.md",
+      "sha256": "bf9ffacab937b8220123d0e803985ff534ff24b299723dfdbe03d001b3498b0f",
+      "size": 693
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-state-preservation-mode.md",
+      "sha256": "0ce4665da42ba3c049cba81c848257b8d807c80af07911b7ffa5bcb6dfee196c",
+      "size": 4697
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-strict-uom-filtering.md",
+      "sha256": "72a9b3738790200bbf76d59c8631015c28b0b72951b57b46a68fa0f0de67cd03",
+      "size": 2332
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-table-column-vertical-alignment.md",
+      "sha256": "6bc917c0648e9f5c192b21733ab1c85f7a2f82dc28f0f1ef17a566c8c65ec000",
+      "size": 1493
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-table-personalization.md",
+      "sha256": "5b0751a7e3fc51dc19ebf3d30be98517eed546b2933e12478d12620d9d43b0bb",
+      "size": 2724
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-timeout-usage.md",
+      "sha256": "29769399ee98dfeb5c5954a23f6f2cd05bbfb69f0a30f75a9f227c7b5227c925",
+      "size": 894
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-ui5-forms.md",
+      "sha256": "21e25d49873069c0919637023b91678fa848ee754cb70639277d2548913d1736",
+      "size": 7666
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-ui5-global-eval.md",
+      "sha256": "c639b32e0ecfd8d06c0e80f41a7eea64aec6036e868768498c0b293ed85b6e46",
+      "size": 967
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-ui5-legacy-factories.md",
+      "sha256": "3bf79c2042b159f3d431b5b0da3a807892c65b62ebf444c43cdefe8bab28dbb7",
+      "size": 2637
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-ui5-legacy-jquerysap-usage.md",
+      "sha256": "d61d9ee19dd7a34706c66956a53b73773ff75d6f12a71157b0bed86dc9af50f5",
+      "size": 968
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-ui5-no-private-prop.md",
+      "sha256": "0d236a111e2abf548064d4d54b6db2e8053caf94efa9254c4d3f4df5760aa09b",
+      "size": 3347
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-usage-basemastercontroller.md",
+      "sha256": "08daa0d7df799e33ec68ed773b8e8cf8868bc252b1461fd20692de32fc28183d",
+      "size": 891
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/eslint-plugin-fiori-tools/docs/rules/sap-width-including-column-header.md",
+      "sha256": "1459b74d437edc8ffae57ea2e2f69df7c76117e53432198ff8461bc9419672ba",
+      "size": 3825
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/preview-middleware/README.md",
+      "sha256": "763bebd2dd7b0a24bb79dcac4af169acd9af089aa3ffc2ec84091da50e8de62c",
+      "size": 28626
+    },
+    {
+      "path": "defaults/skills/sap/open-ux-tools/packages/ui5-proxy-middleware/README.md",
+      "sha256": "3760760a48574088fe06e5184476a72f17c297afbc2afa9a7d18081f8bf9d26a",
+      "size": 6674
+    },
+    {
+      "path": "defaults/skills/sap/overlays/README.md",
+      "sha256": "7e008c56261ee81774860e4203b9ada019a693de427ec8d35ad9366091fdf59b",
+      "size": 2439
+    },
+    {
+      "path": "defaults/skills/sap/overlays/abap-atc-cr-cv-s4hc__readme-format.json",
+      "sha256": "fb8163cdab74410ce5af9ddbc827a60f1631d01bdd95a87a204bb93cbeb87fad",
+      "size": 2085
+    },
+    {
+      "path": "defaults/skills/sap/overlays/abap-cleaner__abap-rules.json",
+      "sha256": "96acea95003cd38589f5a851434c0dfa6d7cc0516e90f122bd9d0376b03f3a28",
+      "size": 46050
+    },
+    {
+      "path": "defaults/skills/sap/overlays/abap-cleaner__cds-ddl-rules.json",
+      "sha256": "8e8f0062e1451f8db68c197228c40c2227f067e1c9251081555f3cf53fda59e6",
+      "size": 14282
+    },
+    {
+      "path": "defaults/skills/sap/overlays/code-pal-for-abap__checks.json",
+      "sha256": "ee59483ce257c77da817dd859f2780548493e6f658fc89354e8cf91057616eaf",
+      "size": 2156
+    },
+    {
+      "path": "defaults/skills/sap/overlays/open-ux-tools__fiori-eslint-rules.json",
+      "sha256": "3e7dfb847bef52996fea55987fd3ce686c61fb1d8daeec3be8b831db8db47597",
+      "size": 3464
+    },
+    {
+      "path": "defaults/skills/sap/overlays/open-ux-tools__fiori-tools-docs.json",
+      "sha256": "86ace2f4b148c9453690206773a3d40f392523b91db16d5258bb4c765bfc1169",
+      "size": 3361
+    },
+    {
+      "path": "defaults/skills/sap/overlays/styleguides__abap-code-review.json",
+      "sha256": "5e891b71a49aef4b671605e34fadee33a4f0e7a8bd57df04760856785874b90c",
+      "size": 2553
+    },
+    {
+      "path": "defaults/skills/sap/overlays/styleguides__clean-abap.json",
+      "sha256": "4c4074cb15b9a058b0804610e7cc627fd0b722afe6df8335c56070c4f1c7aae5",
+      "size": 20796
+    },
+    {
+      "path": "defaults/skills/sap/overlays/ui5-linter__rules.json",
+      "sha256": "a1748f0d1d3b95ebe6f475d1630d2b84cd3d5db43383abe10ba988c32c81a4e0",
+      "size": 11046
+    },
+    {
+      "path": "defaults/skills/sap/overlays/ui5-linter__usage-config.json",
+      "sha256": "95c03cadcffdf5e5dcaae4cdcfcf940dc37a6060db931a614ea87b4ac86dbf0d",
+      "size": 1217
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/abap-code-review/ABAPCodeReview.md",
+      "sha256": "001b972476cef2831537d80098bd3c02d6bcac5452d009956e83ada518ed08c9",
+      "size": 26333
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/CleanABAP.md",
+      "sha256": "aba2b825ca6676c5879bb2f01610d5b741442576fe90b7d03c76e66006a27f32",
+      "size": 192078
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/AvoidEncodings.md",
+      "sha256": "3254c0d5406c9296f6530f4e551002d8db8b372c77f20f760d12c85e477c4547",
+      "size": 7100
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/Enumerations.md",
+      "sha256": "6da6b77cfe8936492cb32f2acc2c6719f930cf3869b0f7962d672d5c56b89800",
+      "size": 13989
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/Exceptions.md",
+      "sha256": "701bfc04870580d85e42bbdd81111863aa0c37a26c853f6ca454cfa8757686d0",
+      "size": 4031
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/FunctionGroupsVsClasses.md",
+      "sha256": "ea3fbb338bd5c98304a3c056d69ebf5f1c5883e1c095fb97c36ebf727a465000",
+      "size": 3159
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/InterfacesVsAbstractClasses.md",
+      "sha256": "4665394a3940821156ca352918b96015223c3027623ef274ebe3dc0bfb2c3cd6",
+      "size": 6004
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/ModernABAPLanguageElements.md",
+      "sha256": "c398829677e8b3c86e8d6949dc34e36476dba9693372b53c86c50019f10f3fe1",
+      "size": 15139
+    },
+    {
+      "path": "defaults/skills/sap/styleguides/clean-abap/sub-sections/UpperVsLowerCase.md",
+      "sha256": "75f2a5221dc5de089258f04253ae9bf9d775ebef6bfa69e8f3475a648590f87a",
+      "size": 2048
+    },
+    {
+      "path": "defaults/skills/sap/ui5-linter/README.md",
+      "sha256": "3cae4b4e11f928340252e6eea9dd087efe55b686b65f82643fdb1128e52ec084",
+      "size": 19120
+    },
+    {
+      "path": "defaults/skills/sap/ui5-linter/docs/Rules.md",
+      "sha256": "ab6293b02f3452e36c9b051d247df5e0f38da7d65c546040b698f83b82c74984",
+      "size": 6072
+    },
+    {
+      "path": "defaults/skills/sap/ui5-linter/docs/Scope-of-Autofix.md",
+      "sha256": "fb7e6d2700bab4e8c4bda588b80dbe6b6a935133e2633558c8a4dc2ac11069be",
+      "size": 17372
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/SKILL.md",
+      "sha256": "0c0a6364f750a42d184381d121d04ee05937b6db3bcdfb22786566289add3a35",
+      "size": 9995
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/abap-cloud.md",
+      "sha256": "d1a9eba8c5561de2e449b6de16d79b6b40f99e3bd28fc9c04fce26f05fb1a671",
+      "size": 6767
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/amdp-dcl-rules.md",
+      "sha256": "040eb04fe37a413dd5674791bd23a97f90c98234313c414c01d7f2b97956a27d",
+      "size": 10844
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/api-luw.md",
+      "sha256": "3c4831f916ce719bc8a72028cae32a0a5900bb74bc3312fa891e96fb7bda8828",
+      "size": 10935
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/atc-slin-abaplint.md",
+      "sha256": "f934837bac43d358f38fa01a9195c8671a7a676de62e831feae4f1e93559d99f",
+      "size": 11185
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-dcl-amdp.md",
+      "sha256": "8f3c5720ce37de84f3820c0c14964b5aae4226371cb2e366dc58f9ce11086d7a",
+      "size": 8891
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/cds-syntax-annotations.md",
+      "sha256": "526b32413289b96458ef7d62027a94a00d750106950a809450edb4a11eb3941c",
+      "size": 12673
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/classic-patterns.md",
+      "sha256": "93f640721134891de0e39f98bb5037dcd806ce436a808f070fd0f1814d1d0933",
+      "size": 7800
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/clean-design.md",
+      "sha256": "26c5065fb463a119b29ca92c5a8c5a63e0949d706e6654c76e5ab4de74f28f85",
+      "size": 11053
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/data-itab-strings.md",
+      "sha256": "ae639f949886499d333e0e1983a51c9087759b355c53eda3889cc049a876c8aa",
+      "size": 10314
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/json-xml.md",
+      "sha256": "5325f790007bda279d6542094af54985967f383c73433af9414b4831cb0309d5",
+      "size": 9888
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/object-name-limits.md",
+      "sha256": "05ec1d33554258a8d1eb945053b3264828c938b6527a39df94d1a81515707676",
+      "size": 4363
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-behaviour-rules.md",
+      "sha256": "bc404c5ee958313571476cb41a01abdffef14a8997c0a925baa1ef66bffe6690",
+      "size": 13608
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-eml.md",
+      "sha256": "bc1bdbb76cad3bcfde1b120debbd9d265778a0793c0fba1fa69865ef7355896f",
+      "size": 13693
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rap-services-errors.md",
+      "sha256": "2469f9151ce2d61a29fb94c05331a2ef048e6b3f63d138f169593a73d316d54a",
+      "size": 11760
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/reuse-modularization.md",
+      "sha256": "5b7805763eb13420b34f83b64aee270c87c77915a19a429f59944e16b0edfb8a",
+      "size": 5808
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/rule-check-map.md",
+      "sha256": "c2f6702f5ff5f018f5e1b5206435fbd93585b71b217b1ca9fc13e5ea8989f610",
+      "size": 3415
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/selfcheck-bdef-dcl.md",
+      "sha256": "476f986136e15eaed7a768d539578f942249af9ea962ba5709df272ac6556189",
+      "size": 7168
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/sql-exact-rules.md",
+      "sha256": "2e3b5856a72322590f48e92b2a610cf14c616d619ae76121372576424e512e8b",
+      "size": 12827
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/sql-for-all-entries.md",
+      "sha256": "bc959d8acdadf8b80b9c5864d41665f1fb48331447945de414ef32475e0540ca",
+      "size": 6591
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/sql-itab-performance.md",
+      "sha256": "ec4260bbc84b44cdc4188b8f38fc6e0d6d022d6db7f9ae2e778e0c9df2455208",
+      "size": 5653
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/syntax-by-release.md",
+      "sha256": "24cb4c956792207459ab40035865a828c8349b109bd17e41482fe76824da164d",
+      "size": 7925
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-cds-stack.md",
+      "sha256": "d1942990bd3d7dfc7c47784ec19084e6d44e9755e7e6a5435a1feafed5598232",
+      "size": 12457
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-class-test.md",
+      "sha256": "a49d107a739f7b6d903e6665b3a28c06983225aa5952140176d2b3422458ccac",
+      "size": 10180
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-bdef.md",
+      "sha256": "3fd2daed026cfe5b5909f4195138660f2cf746c471445694f445f981468a188b",
+      "size": 6227
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-bo.md",
+      "sha256": "656bb13db18ed3cbf1c51cdb5d17c33016d4c94f30456dc74d966f7c840d230d",
+      "size": 11765
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-messages.md",
+      "sha256": "52a01f2ca8bdd0033a67a05c4eb42d1d4322f5478c528274eeeb32e7969fba25",
+      "size": 6278
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-pool.md",
+      "sha256": "59e2d5e78bb61cd9643050ce211a5c1b4fdb73a6c820b0ed432ff8616392e22a",
+      "size": 15993
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-rap-test.md",
+      "sha256": "c9316c42528c4579d2fccc7288c995596e5354f9e0bcc168816abdf2b4c7bd8a",
+      "size": 10059
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report-740.md",
+      "sha256": "7d8706cf41f027d6ffa8fdde2bb7261451ca4c062216cc4b9bb33f32f66b91cf",
+      "size": 10792
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/template-report.md",
+      "sha256": "14f135ca226457ed54e9edb3e0eb5566c64e51c692a39304f046da921d5c2522",
+      "size": 11878
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-coding/references/unit-tests.md",
+      "sha256": "d5b8c55123194077e5ce58bc04c9e8e20321597d48e4e16e1ad7bca1f6689df1",
+      "size": 11183
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/SKILL.md",
+      "sha256": "43c15c5fcf4b8f9ad4e79f0c81bf8f5035cefc5c9e7d610d6177a0381ef6106c",
+      "size": 7304
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/cds-rap-758.md",
+      "sha256": "715b926fa994f4ea914d7937536941a7e852aebc944c86e86507de962f558c7f",
+      "size": 2252
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/dynamic-758.md",
+      "sha256": "a1606a12b50b4ffb227ea1a22f7c888bc3dacbf17fb440b9ccdfe1b9e56a0551",
+      "size": 971
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/enhancements-classic.md",
+      "sha256": "0ce3f95770cc6634ab279c2c90566cbb87c63d9024c0b39bbf22fe414d7c2152",
+      "size": 13753
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/language-lessons.md",
+      "sha256": "c151af9ceefdc942148a7f1ed56493d75bf7e81557d4a609f739e92e352d1a11",
+      "size": 11107
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/sql-itab-758.md",
+      "sha256": "4e210063b185d348a83c991d0c7bb97ebed1d5c4cef3e95d524b4091315987dd",
+      "size": 2315
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abap-onprem/references/workflow-abap-oo.md",
+      "sha256": "d97f879a527f3cffa38d609f6ab6fb9bdace1328a29441fcf5170caa94a8ad3b",
+      "size": 11028
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abapgit-offstack/SKILL.md",
+      "sha256": "f05a41f240975b8e718c4dba6c8a98e8ba7db5caa69bab27ef1c21254fbb39f3",
+      "size": 4224
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abapgit-offstack/references/abapgit-format.md",
+      "sha256": "e075a19c76d82df27335107b2103802cd9b79298f5501d00b47ccfdbf2938d84",
+      "size": 4781
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-abapgit-offstack/references/offstack-aunit.md",
+      "sha256": "f69c7f49182b4d1575f8bd5acde2a487b1c073b2d170128810a88ad50c7a9fa5",
+      "size": 5243
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-activation/SKILL.md",
+      "sha256": "ef0b75477f27e53de7b8f8b4e1e00babf56f755b35b45f50a7971f62bca854a1",
+      "size": 3362
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-activation/references/activation-quirks.md",
+      "sha256": "e05561d3ab91fa37743ad091f191d126c0a0b4b296beec92171491db9c612116",
+      "size": 2504
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-activation/references/ddic-change-planner.md",
+      "sha256": "2ff283c2b8195b5e0e089117a5e91b38ffbdf9f05a0e7092453f4b9742d7af1a",
+      "size": 3722
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ams-orchestrator/SKILL.md",
+      "sha256": "4c5e21cbdfa9939757e2962f1e5c3c0c2c880b30ba2fe54c6f86fda8a1b62545",
+      "size": 4461
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/SKILL.md",
+      "sha256": "28a94272f51dc1c14b249a16273277ead2237e62a2ee7a1b2251a123561b120e",
+      "size": 5612
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-architect/references/design-method.md",
+      "sha256": "94b9038a9c5900997842a6172d923c89db7ae9a4609a5b033b7344290e12ad23",
+      "size": 9759
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-atc-repair-loop/SKILL.md",
+      "sha256": "412cf6a15c952e0f4fcd1a77edb50ea57319cfac759824188e6be0e580691466",
+      "size": 5428
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-atc-repair-loop/references/clean-core-findings.md",
+      "sha256": "7deafcf6f2dfa8c4c1f4ee62242dec50befe42f81373f2b84d1dc53e94f4fd55",
+      "size": 1616
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/SKILL.md",
+      "sha256": "1778d97d1ec78444cf49ec06ab2dffb38b471a8a24a1eb26a45c8cb2dd8f5e2f",
+      "size": 5646
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/btp-platform-guide.md",
+      "sha256": "9629767d9ad8a0e743aa3361474267ccead98ae0a40d3b243bfa4646c1eaef29",
+      "size": 13300
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/cds-model-services.md",
+      "sha256": "d43efbd013cfbc728fb65bdc151ee468ba7445e9dca8742d3ff43f0ec8066145",
+      "size": 11999
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/data-security.md",
+      "sha256": "4d965fe4f2ec56f85a59faf93960ec02fb0baf739f8db2458be9324921f7d227",
+      "size": 12924
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/deploy-mtx-tools.md",
+      "sha256": "ae9dd80f479c1aa516f96deb14abd8a08e770ecb5d177c0c383d83ff2767fa25",
+      "size": 14220
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/java-services.md",
+      "sha256": "a99e1c6f7c09285ba9e015052b899fb3f6664a137231b5f1e57a77778efda5a1",
+      "size": 8994
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cap-btp/references/s4-integration-events.md",
+      "sha256": "430f55d9d8fd53105ada3fa79e822ffc98f5d68adc603a549938a64601e88f30",
+      "size": 13201
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/SKILL.md",
+      "sha256": "03379e6df9688c0a957110022df425b2203bf7907c8f668a61b706c6e0f29d27",
+      "size": 6617
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-classic-ui/references/alv-screens.md",
+      "sha256": "38065f6cb843d81f9c9e1b416f85127264b1bfe0850fb0652ee84feebe9e114c",
+      "size": 10910
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-assessment/SKILL.md",
+      "sha256": "55b2351af56b84f112e35252a835b8eb81f5142722a0b11b1d0b32bd556406f8",
+      "size": 4054
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-assessment/references/atc-clean-core-checks.md",
+      "sha256": "a00c2780eb825163eae66782dc7ec06dec748ef656cd376a67ecb8a59c3e4ab1",
+      "size": 8576
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-assessment/references/scoring-method.md",
+      "sha256": "38909d9b26018cc9f1a5db08cc0450809404d48dcc1dbc46a6c53c54f1623ce6",
+      "size": 8240
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/SKILL.md",
+      "sha256": "e1c540fc104c02ba3827021ec75158a33c5245156183ebd7e626bfffd4c9bd76",
+      "size": 5980
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/contracts-repository-extensions.md",
+      "sha256": "378f2514124da0f8ecddd806c5ff2e131e0daedfe04c546d87884b9c4459bc23",
+      "size": 12426
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/levels-from-sap-notes.md",
+      "sha256": "2b83bf9ffdcbab4158f440c3d57daf64dca85ae9a79fe94bd088fe3a30131eea",
+      "size": 12864
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/levels-more-rows.md",
+      "sha256": "cdf6edf95be208e49cba7d5a93efeb7e0f1982e65594e27e368c5a1bd33275b0",
+      "size": 5578
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/note-rules-plan-cards.md",
+      "sha256": "6ab91b6e18c047b7dfba37ff5e72973725f469291e0b85a87f9067a28cda2064",
+      "size": 6213
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-core-verdict/references/rap-extensibility.md",
+      "sha256": "debc4d8ccabe345be3e071b0e6f1983dc14fab8cfbf27ff3bd8f4330bca52a5f",
+      "size": 10467
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-clean-refactor/SKILL.md",
+      "sha256": "a977fe6ee945d0f2492982e81736f9b59abe553c13bc3a933c50043bad0bcfad",
+      "size": 2813
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cloud-migration/SKILL.md",
+      "sha256": "e39e834e9792d06ad0e65e0c35bbe6caedea58be9e725e19240ede42b94ba1a6",
+      "size": 5188
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cloud-migration/references/remediation-workflow.md",
+      "sha256": "ae1210116b3a0b294c1b7ff8ef01fe1055f7d268e648105cf68d28239a61e57b",
+      "size": 6327
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cloud-migration/references/wrappers-language-version.md",
+      "sha256": "ad2d3d1abeecba0aa290164896ed2dc0a47cae7dea7e94adc8b4e5a73c7dc3e2",
+      "size": 4558
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-code-audit/SKILL.md",
+      "sha256": "8fce461a3fe61a60f84671679e7255ac41275e53b33c0281be006e6e32ed5d98",
+      "size": 6559
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-code-audit/references/analysis-tools.md",
+      "sha256": "2d83ef7780d4fbed107f8705bdf9372adac2b85697db89e0e9ee80ccef889b9b",
+      "size": 9229
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/SKILL.md",
+      "sha256": "c3f5a360e9a256401c925270ecc7ecb839ec6136c97101b4a1bc7147cc05a2bd",
+      "size": 3775
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/deliverables.md",
+      "sha256": "541609886afa2d8c2bce5944328c0f9e3ece435c6321ab2619b9b1ecaa3064f5",
+      "size": 3524
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/explain-and-enhancement-timing.md",
+      "sha256": "b695a9c7fc3524a1d50d8d55fcdb877b643e263770d9053b74d7346c1cffe7b6",
+      "size": 4577
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/module-data-maps.md",
+      "sha256": "6cfb30837d7b0c59ca604f4ef028c9ac68251eea8fb0776956686f7d67d0e4b0",
+      "size": 10664
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/basis-security.md",
+      "sha256": "a4daee47e26850a6b5d340fbc323cc9c42739a79d7a472ac958989796d1d4af1",
+      "size": 586
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/co.md",
+      "sha256": "66047fd261ce130930c9b57e3101a3e68c6f3e0bb57bfc15039af370e0b6efcf",
+      "size": 939
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/data-migration.md",
+      "sha256": "be053ad19758121f2278714f60e582fc1f00b8520b53b7bed01e1269936634bd",
+      "size": 381
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/fi.md",
+      "sha256": "3e75b17eb4086dec1a6366f9ca5f0b66c7dbdad74877cdfa30897b85977dbb3d",
+      "size": 1411
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/fiori.md",
+      "sha256": "ace5d9cd4c36fa08eec643769be14644ddac18a5db01e041c9375d696c418733",
+      "size": 602
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/hcm.md",
+      "sha256": "e7ec76d79eb109ef9c771421391499307673f5b5fc62538acece89b9ef149215",
+      "size": 817
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/integration.md",
+      "sha256": "a1f20f1e10cc90e54480fe93ad042d3079cb101c8f37a3520825345bc44ebec4",
+      "size": 874
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/mm.md",
+      "sha256": "f3cc8f91b2792df9b597b7bae2129e44ec48f39ca49946b13af730fcd0846285",
+      "size": 1483
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/pm-eam.md",
+      "sha256": "4e3b5b36929e49fa0b42aa33cb901d93384a1a6880d1f828ecd15ba94d99936a",
+      "size": 799
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/pp.md",
+      "sha256": "21c897b20a17ab681b77a651d3db6dcd334d52a0fc2e31e8b8e9655573b69478",
+      "size": 864
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/ps.md",
+      "sha256": "b26e14ba6d8d26ed8fc71cc4c40e4521170892a0ffd2f18ee4ca08df6eef6620",
+      "size": 568
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/qm.md",
+      "sha256": "3c5f8618e7baeea58d8f25dd73d638d2904e08ba03df59be6dffa67aecb40a77",
+      "size": 614
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/sd.md",
+      "sha256": "addb9ca80647d80cee126507ce924eac77a429847e45740aa0b01890d4cd46bb",
+      "size": 1173
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-consultant/references/modules/wm-ewm.md",
+      "sha256": "a32f23bf4fef3ab9d9544c032d16da6b9a9fcc3588e2535e3caab33770788059",
+      "size": 820
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cpi-pipeline/SKILL.md",
+      "sha256": "139d8176701b569c0a90e36d353df21d7377c41d24347bc846ff67d759ecc56c",
+      "size": 5936
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cpi-pipeline/references/partner-directory.md",
+      "sha256": "504f0743f6db3d179da22fbe9fb3d199ec5fd91ee891b64e68248792539b0444",
+      "size": 12171
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-cpi-pipeline/references/pipeline-runtime.md",
+      "sha256": "0079fdde401bda986ac2c3ae958b854021ec52f033f151f9b853117a384a62ca",
+      "size": 14698
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-data-read-policy/SKILL.md",
+      "sha256": "41ecbb64684e3927583d6c1a4398ae32ae385f376e16a25f425b928e9f906e07",
+      "size": 4051
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/SKILL.md",
+      "sha256": "bb203b1d2581dfd3659b37fd79200abf849e080abdebd2f8ae6cdb78f09a4a7a",
+      "size": 5715
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/references/ddic-reference.md",
+      "sha256": "1b6f732b7716b87a79886b56dac9f3c7ba907602efcd311066cad60dc2dbc512",
+      "size": 9247
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ddic-build/references/maintenance-dialogs.md",
+      "sha256": "84334126df987b0685a38855c24228144ec57ea5a72cc60f0655057f4709d267",
+      "size": 9952
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/SKILL.md",
+      "sha256": "70789412e16309ac241b7739485f026326cd3b9a0089361be6adda0b23276a11",
+      "size": 9588
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/references/delivery-lessons.md",
+      "sha256": "7ea6199e895a7f94d6e4fe6848ee326577801a334248875bea9dcd6d17071db4",
+      "size": 3412
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-dependency-build/references/layer-checks.md",
+      "sha256": "2500c2ff3ccf8610a6b052c0eab13c2a0f7606bc3dee9a64d70907662da0b1bd",
+      "size": 1573
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-documents/SKILL.md",
+      "sha256": "055d021bef33a07c087aff52769b4290fc41e92ea2b640c0dec4d3632d9eacb4",
+      "size": 4494
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-documents/references/outlines.md",
+      "sha256": "15c4220392751099ff9f2fd17a7ab8eac81eefb0547c175ccafbc459fcd99692",
+      "size": 4430
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-evidence-first/SKILL.md",
+      "sha256": "a8288a2efe41e7ca776e69406514cb43b539d28e87e7a1e33242b0224832b8be",
+      "size": 7322
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-evidence-report/SKILL.md",
+      "sha256": "ade104bce508eae39fbdf3d82081bb65b8a935ca54e80a4185fb9aa4bc28544b",
+      "size": 4044
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/SKILL.md",
+      "sha256": "5846e97c364be5f980681bbfceb506498467142f21c18b9895bce003be43a89d",
+      "size": 9140
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/adobe-conversion.md",
+      "sha256": "3244cf3e8eb8302286fa63dbfaee6451254aadb5c495aaf8e1acfb4e94b164ad",
+      "size": 6129
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/adobe-forms-service.md",
+      "sha256": "ec2987f2b8c9f1b759fc299da20888a932cb80aa6bba91c79a583960a9a7c806",
+      "size": 11963
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/calls-and-output.md",
+      "sha256": "c6e44abc4b660c678366f3e2b368105b9c1597dc3968231a4e6de40299c77133",
+      "size": 10523
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/forms-legacy-lessons.md",
+      "sha256": "701e3ce05a7501a3796600725893955132dc785115c58c66d763cfd0dcd1d411",
+      "size": 8634
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-forms/references/print-spool-smartforms.md",
+      "sha256": "f7e18de5f098e46a448b6977b3d4e6c77a86c9a4f50c43b00da4650d719166b3",
+      "size": 11990
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-incident-triage/SKILL.md",
+      "sha256": "6b2210dc763205f51dd04f77563202295a1ce236f6e27ffe8684eb1eaa30373e",
+      "size": 6562
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-integration/SKILL.md",
+      "sha256": "e00e9ff55c42351f6b080ed3f6dc93359ffb6f8428cf77a66d31c6b153bf9c02",
+      "size": 6712
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-integration/references/idoc-bapi-load.md",
+      "sha256": "37a126e5f4adf41eb336fbf407dcbf7412f53863b915d7c7e4c559c1e5f801a1",
+      "size": 10799
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-integration/references/partner-lessons.md",
+      "sha256": "f71042d37da9e8f10ab603ca7716316f90d613f1a4405c1b6229baef04bf7beb",
+      "size": 5658
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-integration/references/technologies.md",
+      "sha256": "40e22f2d030e627bca005fc6430740394a0c3b75a32a612351bbefc943b0edd9",
+      "size": 9602
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-knowledge-graph/SKILL.md",
+      "sha256": "ed268cf2ace7b2b6d776234b558e8de52f6f5d10e31a3a91165aef1d7079d94c",
+      "size": 4209
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-knowledge-graph/references/configuration-knowledge.md",
+      "sha256": "47dfab0abd8a62d59600a196b37446b4f61c0221fc2f99a507a0f9c864173fee",
+      "size": 1891
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-lean-change/SKILL.md",
+      "sha256": "cf46d365e8266510cff6cee11ee5cd8ee467513c2170ba8299d81fd6a4d2daad",
+      "size": 4378
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/SKILL.md",
+      "sha256": "7d78cd86f8b2a599b75e9a9ce8e157662ceb56ab7903c9ce589c7717b60964ad",
+      "size": 5305
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/name-budget.md",
+      "sha256": "41cca6948d2a67918eec7648ae3310d05bc4dd37384d2f39a64df0664ed272a0",
+      "size": 2983
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-abstract-entity.md",
+      "sha256": "749fdff3d6e5257f05ab599a1318b6098803cb8a28ec159f382c79f43b08fe90",
+      "size": 4224
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-append-structure.md",
+      "sha256": "0dc37d09c61cefc470096282ee25b912a21bfa1108caf326882ebdcb6085c146",
+      "size": 3083
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-badi-implementation.md",
+      "sha256": "744b40cca3db0a72babf5269d41b88f9c4c7fd8fc03f348fdada490ee1a29599",
+      "size": 4220
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-custom-entity.md",
+      "sha256": "3855905aba537c8a65029911a0ba7d44fff40135733d41986a4f436dccace089",
+      "size": 6614
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-ddic-view.md",
+      "sha256": "ff66be5a6d9ce04d9fb432708869b4d9950bc793b36d7e62df6fdd8f74101827",
+      "size": 3418
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-function-module.md",
+      "sha256": "6e62e25a73ff25b40265164e9dfada291e124727911f78c5bdc4ba81d0e4d17e",
+      "size": 4865
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-interactive-report.md",
+      "sha256": "d0080c6b15ac588610ec5e8cda9f78eb3ac590c775036e5eb31b278da4812fad",
+      "size": 6283
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-interface.md",
+      "sha256": "d92ed4a396db59fe2aae5d1157a359b197dad36fcdd24639b8aa0aac918b6ba6",
+      "size": 3203
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-lock-object.md",
+      "sha256": "c375d70184a36a71b4f68d40a91d6a7ba4df0f0e1551b8b051fffc65f0f6c066",
+      "size": 4520
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-number-range-object.md",
+      "sha256": "4bd1f90689470f6d51339238351ead684045b7779068e642d2afbacd6c436681",
+      "size": 3975
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-rap-excel-upload.md",
+      "sha256": "d8ef61532033d44135126cd8f56d3fc396132e8a69fbbae1ef493842be63e002",
+      "size": 4698
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-search-help.md",
+      "sha256": "df6c8bee296465643ec5df4497483177e01d62616d81daa2838698334a43b5cd",
+      "size": 3620
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-structure.md",
+      "sha256": "1d7fceefb610e20baea6fb66b1f21f9a23642e6c0b0928b32bbadc5de040c721",
+      "size": 3779
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-table-function.md",
+      "sha256": "f2423948aff0e7d380a947f2bd9d2c03394b10804a214906aa72ba6f2dcf8965",
+      "size": 4749
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-table-type.md",
+      "sha256": "f9d409d73c5632086288562861fb98d53eec54d1c4607dfb5249a7cf187a85b5",
+      "size": 2411
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-text-elements.md",
+      "sha256": "dcfc35771ae17ba205b15961c7aa5c930d3dd4bea72e15e87f0ab8d9580290a4",
+      "size": 2895
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-object-templates/references/template-transaction.md",
+      "sha256": "52a23cfdb7f31a3d8260b637fe2bcb634161106e66b4836c72f6bc52fcb3e237",
+      "size": 3188
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-pm/SKILL.md",
+      "sha256": "7882fc25f89b320ab2673d453518d8effb4d8f4a6d466d89371037da89801699",
+      "size": 5702
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-pm/references/templates.md",
+      "sha256": "5dd4d7b856b45c95d63140ccc9083418110e4d18ec0ff84aea03408b0d8db49c",
+      "size": 2858
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-rap-business-events/SKILL.md",
+      "sha256": "4f5e11e8fd598bb975d9c334a0383984ff0fed7c92335a45da189abb5896a802",
+      "size": 4809
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-rap-business-events/references/event-binding-consumption.md",
+      "sha256": "cbda0e62e80e16a1bdcbbb0ceac2972fd7251d4c18bfdc2e08f928cccb3e4389",
+      "size": 8395
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-release-gate/SKILL.md",
+      "sha256": "b9b33a369b866bca294e44364f21b56b7c0173cd25ba15ef52794f0f787ab0c6",
+      "size": 6873
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-release-gate/references/ecc-rules.md",
+      "sha256": "1e68798cb53100b26a984e6625da4f73a5602b848d819400d3ec0b5f07c81fc2",
+      "size": 6898
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-release-gate/references/release-matrix.md",
+      "sha256": "9ee9088d019a4a75b8b35bd40d62ff1474242e5b983e2d913605c8d712404a45",
+      "size": 5529
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-reuse-first/SKILL.md",
+      "sha256": "16f3110ee200f855061d5895dddea904aa45a41872922c088efdb9dd2a251a11",
+      "size": 4830
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-reviewer/SKILL.md",
+      "sha256": "cb7547bc0be510a92e9043ab6562306d48e21274b1b460d989909463ed71d307",
+      "size": 3994
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-roles-sod/SKILL.md",
+      "sha256": "9498f47899d9d80aa8396c0c1bfc034c62f2798da1b4eeea9e25a1ba1be58383",
+      "size": 7506
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-router/SKILL.md",
+      "sha256": "772a83f95b686cc2dff952a1d148783ce3f4de87ea71359edeb0f248e6c6c43c",
+      "size": 9996
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-router/references/skills-by-task.md",
+      "sha256": "d96549397e7fe8e7779a834233aa36822b49ebe612d9091b1166c00ecd0f9630",
+      "size": 2493
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-s4-readiness-remediation/SKILL.md",
+      "sha256": "453f9a735e599b79a9b4e89d4cb16ebdba26806eab8acb6a3a95a1cfd88ad0cb",
+      "size": 4704
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-s4-readiness-remediation/references/simplification-patterns.md",
+      "sha256": "4147c544bd635f5c3c65603bfda201c22180c5aebf0bf516222da79a145a9686",
+      "size": 7627
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-safety-rules/SKILL.md",
+      "sha256": "d7a376b4cb771ea53897eef01efdd565898f8ce2823ac0d4a7507aa10e3e7a7a",
+      "size": 2705
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-test-run/SKILL.md",
+      "sha256": "47310acaedabc46b2d641cdf77f203f236f52950ce3f70b6270ae8307836db00",
+      "size": 5466
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-transport-risk/SKILL.md",
+      "sha256": "dd0c7ac062056efde0d6910ac0142784d8c76555bdfaa64b98518c5a3da44604",
+      "size": 4608
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-transport-risk/references/checklist.md",
+      "sha256": "692fccd352caf593ddf9db49f486c937c8b32ae8cfa1e392cc094057aa20b7c8",
+      "size": 4780
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/SKILL.md",
+      "sha256": "c4dd46db50e7eb436b30221799cbad803709a8be61c33c5a51954c976dcedc15",
+      "size": 4836
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/references/accessibility.md",
+      "sha256": "590bf46c34eab5271919fea108fb4d424c70d3846a179bd23d88f1eb528a0306",
+      "size": 3912
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/references/fiori-design-review.md",
+      "sha256": "252293fb1acee6e64c1282dd802761c6faa2ab39ee8ed9c40e8c95699274c321",
+      "size": 4713
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/references/mdc-v4.md",
+      "sha256": "5bf8e10416815ee509484b41dc77500494a02e421ac4c0eddd660c4934251dd4",
+      "size": 4814
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/references/smart-controls-v2.md",
+      "sha256": "a8582fcfd8b147eb3a42912f8f7e9acb971af9fb90413d6054aa9e754ff71844",
+      "size": 4853
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-controls/references/tables.md",
+      "sha256": "ffc6b3931f98a7008951dc17df05f955481fa7d192c21d6c3a07623f6fac7d5f",
+      "size": 5081
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/SKILL.md",
+      "sha256": "7a7d7dabc832612300771d8e7b2d15794f3d48e84e36214221438e9bb2bfb432",
+      "size": 6000
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/bootstrap-component-manifest.md",
+      "sha256": "a463ee28a489c2c1c63da28d7fa44e94bc73c6f2478fc48732ced61e2e91ea70",
+      "size": 5743
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/deprecated-apis.md",
+      "sha256": "5d5fcad1a5fae5070af23d73bea6335ea8980a94f98c2759da5ab9b40ad13f94",
+      "size": 9351
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/modules-globals.md",
+      "sha256": "fbc65bf2aa54ebb47401e7fdee7b34982443861bb9da8590d73d7b07650a569a",
+      "size": 9666
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/release-bands.md",
+      "sha256": "db6d3da545e70cb223b8230a60de98379e79b5b4d261d042d396315405496af1",
+      "size": 4822
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/tests-modernization.md",
+      "sha256": "71e72400e5328c0897469bee1bfa37b273dd8166e3bc2b0652bd463175a61d8e",
+      "size": 5692
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5-fix-review/references/typescript-conversion.md",
+      "sha256": "328dfd6b97fd9e66c674c0cd4dc6194731f6258771cda861fed7f382605a7c3c",
+      "size": 4091
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/SKILL.md",
+      "sha256": "bfa1b58438ce4bb961a0190b653af72fbfc4a1c743f4b0bde7769fd6b16e1185",
+      "size": 7242
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/annotations-manifest.md",
+      "sha256": "0c016be0f7a9a038e1e41d05d56f9ae3e47c725c117a1edbac834d6e0ceb3cfc",
+      "size": 4057
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/fe-recipes.md",
+      "sha256": "9031673f126e02dc4177f946d5e2381a2c8729cc4e56658c450aac5240d63745",
+      "size": 14054
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/freestyle-ui5.md",
+      "sha256": "0e12c8ec87e037fb28ac73676efff65654529b7270ffffa1d5aae02257dcbf84",
+      "size": 9977
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/spa-as-bsp.md",
+      "sha256": "e9e8dc23f7a9c1a41199a886c7838e38e51290329b622d0bf2c3a0e541fbe9fb",
+      "size": 5526
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-ui5/references/template-metadata-extension.md",
+      "sha256": "f2dcec73a8bdd20bb11efea53b5bd1667f7472b97b31a6249269db9b58db442b",
+      "size": 6991
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/SKILL.md",
+      "sha256": "284deee75353f2daefa1ef901fbfb992620eeb9fa8970c3bf934db9f89c78e6a",
+      "size": 7755
+    },
+    {
+      "path": "defaults/skills/skills/coreloom-zero-error/references/gates.md",
+      "sha256": "0559b9966131b9aa458a71672eb4980340569055ac38abf62aa2374069368dda",
+      "size": 9256
+    },
+    {
+      "path": "defaults/skills/units/kinds.json",
+      "sha256": "7d17e9d9286cd82ee9798d631373189945a51ac92e6238438fe711e1c3d3af72",
+      "size": 24140
+    },
+    {
+      "path": "dist/abaplint.worker.js",
+      "sha256": "6ed479639781b383b3f04eaa66bb0583581ff3f94ebf672fd5e2e1ec20858e74",
+      "size": 2422598
+    },
+    {
+      "path": "dist/chat.css",
+      "sha256": "c901b43247bbef20ca85d85de36b4924b7e476343a3245d16bf75bba4d4e1ab7",
+      "size": 90193
+    },
+    {
+      "path": "dist/chat.js",
+      "sha256": "c40e86123c4eee3f6fe093d08b765f8125b9aa3ea42bec006a868cd39b51c763",
+      "size": 300957
+    },
+    {
+      "path": "dist/coreloom-mcp.cjs",
+      "sha256": "827672fb112b0b2512d7023d55bbc80cebbd143d0266dd2f257d5df61d25f210",
+      "size": 30733
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "1c4c99ca890db7c238e1d0dbd1fac8738c58628db94d884a081c6187c16986ab",
+      "size": 28631631
+    },
+    {
+      "path": "dist/extension.js",
+      "sha256": "70176396c1464f84b1cadc354b225d71f4d5a8926a7aeb030424f9c6d39248a4",
+      "size": 3356669
+    },
+    {
+      "path": "dist/extension.js.map",
+      "sha256": "05eb07376ead221fd3db55ed135d2fe9d207e4ca28842e204a74a5780ff9a5dc",
+      "size": 6642663
+    },
+    {
+      "path": "dist/graph-layout.js",
+      "sha256": "b11dd825bb21014a3fb214a089868306fadf9c8e8c04298c5c0810ca7bf56cf3",
+      "size": 1457652
+    },
+    {
+      "path": "dist/pdf.js",
+      "sha256": "d2aa191b5dff2889a80bb725a7ccf611e209f6d6b15c2fb3a9f7a42448f195d0",
+      "size": 1655538
+    },
+    {
+      "path": "dist/version.json",
+      "sha256": "8158c3e8bf62dcdf63fe60d68de3493f71c5976ec9bf10a81b546da0584ceecb",
+      "size": 118
+    },
+    {
+      "path": "dist/webview.css",
+      "sha256": "6cf9a24250ae9215b5af72a45bec8cdaaaa7a4b583a9ac9479d2a8d0c71be174",
+      "size": 140375
+    },
+    {
+      "path": "dist/webview.js",
+      "sha256": "fbc6cce3929fcd31e3378e972c1d1af9081b488336a1c12295474947df05559c",
+      "size": 1649668
+    },
+    {
+      "path": "dist/workers/asr.worker.mjs",
+      "sha256": "159cc8f784775f211ed2f529c78e85f67b957bac3dbcde5a38ef9761db276e6b",
+      "size": 4769
+    },
+    {
+      "path": "dist/workers/embed.worker.mjs",
+      "sha256": "834be03904760795f39af75698cae9b382b5248bb6dadac4c85b465d40fb204c",
+      "size": 7125
+    },
+    {
+      "path": "dist/workers/extract.worker.mjs",
+      "sha256": "185fc7ac750a5371400b9777fff202436f3799e85557e01640ef0fcd71ccceed",
+      "size": 5713528
+    },
+    {
+      "path": "dist/workers/flow.worker.mjs",
+      "sha256": "3bcb5ccea3b7a1be910b859240444f3c352de9e8796cdec820c3d2c9647e61ab",
+      "size": 6875634
+    },
+    {
+      "path": "dist/workers/mask.worker.mjs",
+      "sha256": "c5e582a65e524416200ee2d37460b40f29d113b8ccc7e0a142fc8efeb0e09bd2",
+      "size": 1291
+    },
+    {
+      "path": "dist/workers/ort-probe.mjs",
+      "sha256": "b738eef4dc95ea0ad3264e06369332234c69afd531841c7ed4b3979fa178f921",
+      "size": 3371
+    }
+  ],
+  "createdAt": "2026-12-24T04:17:02.412Z",
+  "signature": "Ytzpq0VAvSyQxD+5vWEWu+jtN0uAOFQ8jY07V9O6jPY5WFFoLrfEB16YNlXS0SeL7DOwuCSMRxpkC8ZO/GWZBg=="
+}
