@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ABAP",
+  "scopeName": "source.abap",
+  "fileTypes": ["abap"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#pragmas" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#field-symbols" },
+    { "include": "#class-access" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#operators" },
+    { "include": "#builtin-types" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.full.abap", "match": "^\\*.*$" },
+        { "name": "comment.line.pseudo.abap", "match": "\"#EC\\s+\\w+.*$" },
+        { "name": "comment.line.double-quote.abap", "match": "\".*$" }
+      ]
+    },
+    "pragmas": {
+      "patterns": [{ "name": "keyword.other.pragma.abap", "match": "##[A-Za-z_]+(\\[[^\\]]*\\])*" }]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.single.abap", "begin": "'", "end": "'(?!')|$", "patterns": [{ "name": "constant.character.escape.abap", "match": "''" }] },
+        { "name": "string.quoted.backtick.abap", "begin": "`", "end": "`(?!`)|$", "patterns": [{ "name": "constant.character.escape.abap", "match": "``" }] },
+        {
+          "name": "string.template.abap",
+          "begin": "\\|",
+          "end": "\\|",
+          "patterns": [
+            { "name": "constant.character.escape.abap", "match": "\\\\[|{}\\\\nrt]" },
+            {
+              "name": "meta.embedded.expression.abap",
+              "begin": "\\{",
+              "end": "\\}",
+              "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.abap" } },
+              "endCaptures": { "0": { "name": "punctuation.section.embedded.end.abap" } },
+              "patterns": [
+                { "name": "keyword.other.format.abap", "match": "(?i)\\b(WIDTH|ALIGN|PAD|CASE|SIGN|DECIMALS|NUMBER|DATE|TIME|TIMESTAMP|TIMEZONE|ALPHA|STYLE|CURRENCY|COUNTRY|XSD|EXPONENT|ZERO)\\b" },
+                { "include": "$self" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [{ "name": "constant.numeric.abap", "match": "(?<![\\w-])\\d+(?![\\w-])" }]
+    },
+    "field-symbols": {
+      "patterns": [{ "name": "variable.other.field-symbol.abap", "match": "<[A-Za-z_/][\\w/]*>" }]
+    },
+    "class-access": {
+      "patterns": [
+        {
+          "match": "(?i)\\b((?:/\\w+/)?\\w+)(=>)(\\w+)",
+          "captures": { "1": { "name": "entity.name.type.class.abap" }, "2": { "name": "punctuation.accessor.static.abap" }, "3": { "name": "entity.name.function.abap" } }
+        },
+        {
+          "match": "(->)(\\w+)",
+          "captures": { "1": { "name": "punctuation.accessor.instance.abap" }, "2": { "name": "entity.name.function.abap" } }
+        },
+        { "match": "(?i)\\b(me|super)(?=->)", "name": "variable.language.abap" }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "(?i)^\\s*(CLASS|INTERFACE)\\s+((?:/\\w+/)?\\w+)",
+          "captures": { "1": { "name": "storage.type.class.abap" }, "2": { "name": "entity.name.type.class.abap" } }
+        },
+        {
+          "match": "(?i)^\\s*(METHOD|FORM|FUNCTION|MODULE)\\s+((?:/\\w+/)?[\\w~]+)",
+          "captures": { "1": { "name": "keyword.control.block.abap" }, "2": { "name": "entity.name.function.abap" } }
+        },
+        {
+          "match": "(?i)\\b(DATA|FINAL|FIELD-SYMBOL)\\(",
+          "captures": { "1": { "name": "storage.type.inline.abap" } }
+        },
+        {
+          "match": "(?i)\\b(TYPE|LIKE)\\s+(REF\\s+TO\\s+|TABLE\\s+OF\\s+|STANDARD\\s+TABLE\\s+OF\\s+|SORTED\\s+TABLE\\s+OF\\s+|HASHED\\s+TABLE\\s+OF\\s+|RANGE\\s+OF\\s+|LINE\\s+OF\\s+)?((?:/\\w+/)?[\\w-]+)",
+          "captures": { "1": { "name": "keyword.other.type.abap" }, "2": { "name": "keyword.other.type.abap" }, "3": { "name": "support.type.abap" } }
+        }
+      ]
+    },
+    "builtin-types": {
+      "patterns": [{ "name": "support.type.builtin.abap", "match": "(?i)\\b(abap_bool|abap_true|abap_false|xsdboolean|string|xstring|int8|decfloat16|decfloat34|utclong)\\b" }]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.abap",
+          "match": "(?i)(?<![\\w-])(IF|ELSEIF|ELSE|ENDIF|CASE|WHEN|OTHERS|ENDCASE|DO|ENDDO|WHILE|ENDWHILE|LOOP|ENDLOOP|AT|ENDAT|TRY|CATCH|CLEANUP|ENDTRY|RETURN|EXIT|CONTINUE|CHECK|RAISE|RESUMABLE|RETRY|SELECT|ENDSELECT|PROVIDE|ENDPROVIDE|ENDMETHOD|ENDFORM|ENDFUNCTION|ENDMODULE|ENDCLASS|ENDINTERFACE|STOP|LEAVE|SWITCH|COND|THEN)(?![\\w-])"
+        },
+        {
+          "name": "keyword.other.abap",
+          "match": "(?i)(?<![\\w-])(REPORT|PROGRAM|FUNCTION-POOL|CLASS-POOL|INCLUDE|TYPE-POOLS|TABLES|DATA|CLASS-DATA|CONSTANTS|STATICS|TYPES|PARAMETERS|SELECT-OPTIONS|SELECTION-SCREEN|FIELD-SYMBOLS|METHODS|CLASS-METHODS|EVENTS|CLASS-EVENTS|ALIASES|INTERFACES|DEFINITION|IMPLEMENTATION|DEFERRED|LOAD|PUBLIC|PROTECTED|PRIVATE|SECTION|INHERITING|FROM|FINAL|ABSTRACT|CREATE|FRIENDS|FOR|TESTING|RISK|LEVEL|DURATION|SHORT|MEDIUM|LONG|HARMLESS|DANGEROUS|CRITICAL|IMPORTING|EXPORTING|CHANGING|RETURNING|RAISING|EXCEPTIONS|EXCEPTION|VALUE|REFERENCE|OPTIONAL|DEFAULT|REDEFINITION|BEGIN|END|OF|OCCURS|WITH|KEY|UNIQUE|NON-UNIQUE|EMPTY|COMPONENTS|PRIMARY_KEY|INITIAL|SIZE|LENGTH|DECIMALS|READ-ONLY|BOXED|NEW|CAST|CONV|CORRESPONDING|EXACT|REF|REDUCE|FILTER|INIT|NEXT|BASE|LET|IN|INTO|APPENDING|CORRESPONDING|FIELDS|WHERE|GROUP|BY|HAVING|ORDER|ASCENDING|DESCENDING|UP|TO|ROWS|SINGLE|DISTINCT|JOIN|INNER|LEFT|RIGHT|OUTER|CROSS|ON|UNION|ALL|AS|FIELD|APPEND|INSERT|MODIFY|UPDATE|DELETE|COMMIT|ROLLBACK|WORK|ENQUEUE|DEQUEUE|SORT|STABLE|COLLECT|CLEAR|FREE|REFRESH|MOVE|MOVE-CORRESPONDING|WRITE|NEW-LINE|SKIP|ULINE|FORMAT|MESSAGE|DISPLAY|LIKE|TYPE|TABLE|STANDARD|SORTED|HASHED|ANY|INDEX|LINE|LINES|ASSIGN|ASSIGNING|UNASSIGN|CASTING|GET|SET|TIME|STAMP|PARAMETER|ID|CALL|METHOD|FUNCTION|DESTINATION|TRANSACTION|SCREEN|SUBMIT|AND|RETURN|PERFORM|USING|CHANGING|TRANSPORTING|COMPARING|DUPLICATES|ADJACENT|BINARY|SEARCH|READ|DESCRIBE|CONCATENATE|SEPARATED|SPLIT|CONDENSE|REPLACE|FIND|OCCURRENCES|FIRST|REGEX|PCRE|SUBSTRING|TRANSLATE|SHIFT|OVERLAY|EXPORT|IMPORT|MEMORY|DATABASE|BUFFER|SHARED|OBJECT|AUTHORITY-CHECK|START-OF-SELECTION|END-OF-SELECTION|INITIALIZATION|AT SELECTION-SCREEN|TOP-OF-PAGE|END-OF-PAGE|LOAD-OF-PROGRAM|CLASS|INTERFACE|FORM|MODULE|OUTPUT|INPUT|BREAK-POINT|LOG-POINT|ASSERT|ENDEXEC|EXEC|SQL|TEST-SEAM|END-TEST-SEAM|TEST-INJECTION|END-TEST-INJECTION|ENHANCEMENT-POINT|ENHANCEMENT-SECTION|END-ENHANCEMENT-SECTION|DEFINE|END-OF-DEFINITION|EXIT|UNDER|STRUCTURE|OPEN|CLOSE|CURSOR|FETCH|PACKAGE|ENTITY|ENTITIES|MAPPED|FAILED|REPORTED|RESULT|RESPONSE|IN LOCAL MODE|EXECUTE|ACTION|OPTIONS|PRIVILEGED)(?![\\w-])"
+        },
+        {
+          "name": "keyword.operator.logical.abap",
+          "match": "(?i)(?<![\\w-])(EQ|NE|LT|GT|LE|GE|CO|CN|CA|NA|CS|NS|CP|NP|BYTE-CO|BYTE-CN|BYTE-CA|BYTE-NA|BYTE-CS|BYTE-NS|O|Z|M|BETWEEN|AND|OR|NOT|EQUIV|IS|BOUND|ASSIGNED|SUPPLIED|REQUESTED|INSTANCE|MOD|DIV|BIT-AND|BIT-OR|BIT-XOR|BIT-NOT)(?![\\w-])"
+        },
+        { "name": "constant.language.abap", "match": "(?i)(?<![\\w-])(space|sy|syst|abap_true|abap_false|abap_undefined)(?![\\w])" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.assignment.abap", "match": "\\?=|\\+=|-=|\\*=|/=|&&=|=" },
+        { "name": "keyword.operator.comparison.abap", "match": "<>|<=|>=|<|>" },
+        { "name": "keyword.operator.string.abap", "match": "&&|&" },
+        { "name": "keyword.operator.arithmetic.abap", "match": "(?<=\\s)(\\+|-|\\*\\*|\\*|/)(?=\\s)" }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.terminator.statement.abap", "match": "\\." },
+        { "name": "punctuation.separator.chain.abap", "match": ":" },
+        { "name": "punctuation.separator.comma.abap", "match": "," }
+      ]
+    }
+  }
+}

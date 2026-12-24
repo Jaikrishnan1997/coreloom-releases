@@ -1,0 +1,3388 @@
+{
+  "name": "studio",
+  "displayName": "Coreloom Studio",
+  "description": "ABAP, UI5 and AI in one place: ABAP editing, change plans and AI wiring for SAP S/4HANA developers",
+  "version": "0.1.0",
+  "publisher": "coreloom",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished",
+    "onFileSystem:adt"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "coreloom.signIn",
+        "title": "Sign in",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.signOut",
+        "title": "Sign out",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.users",
+        "title": "Users",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.changePassword",
+        "title": "Change password",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.signInMode",
+        "title": "Sign-in service (switch on or off)...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.releaseFile",
+        "title": "Use a release file (owner)...",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.closeApp",
+        "title": "Close",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.autoSignIn",
+        "title": "Auto sign-in on this PC (development)...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.autoSignInOff",
+        "title": "Switch off auto sign-in",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.togglePrivacyMode",
+        "title": "Privacy mode: show stand-ins instead of real values (on / off)",
+        "category": "Coreloom",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "coreloom.openHome",
+        "title": "Open Home",
+        "category": "Coreloom",
+        "icon": "$(home)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.warningsRead",
+        "title": "Mark the warnings as read",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.warningsClear",
+        "title": "Clear the list of warnings",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.addSystem",
+        "title": "Add system",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.dataRefresh",
+        "title": "Data & refresh",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openWizard",
+        "title": "Open setup",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.removeSystem",
+        "title": "Remove system...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.editSystem",
+        "title": "Edit system",
+        "category": "Coreloom",
+        "icon": "$(edit)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.landscapeSetup",
+        "title": "Set up client landscape...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.addClient",
+        "title": "Add client",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.editClient",
+        "title": "Edit client",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.removeClient",
+        "title": "Remove client...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openChanges",
+        "title": "Open Changes",
+        "category": "Coreloom",
+        "icon": "$(git-pull-request)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.work",
+        "title": "Go to running work",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.workStop",
+        "title": "Stop running work",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.editPlan",
+        "title": "Edit plan",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.compareEdit",
+        "title": "Compare your edit with the new AI version",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.resolveEdit",
+        "title": "Keep your edit or use the AI version",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.undoEdit",
+        "title": "Undo your edit of a plan object",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.rememberChangesTab",
+        "title": "Remember the Changes tab",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.refreshSystems",
+        "title": "Refresh systems",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.setActiveSystem",
+        "title": "Use this system",
+        "category": "Coreloom",
+        "icon": "$(pass)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.aiProductionData",
+        "title": "AI may read production data (landscape setting)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.clientFeatures",
+        "title": "Client features (delete plans, key-user extensibility, test run records)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.repositories",
+        "title": "Repositories & keys",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.systemHealth",
+        "title": "Check health",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.toggleAdvanced",
+        "title": "Switch between simple and advanced mode",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.menu",
+        "title": "Menu",
+        "category": "Coreloom",
+        "icon": "$(menu)"
+      },
+      {
+        "command": "coreloom.showSidebar",
+        "title": "Show the side bar",
+        "category": "Coreloom",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "coreloom.sidebar",
+        "title": "Coreloom sidebar",
+        "category": "Coreloom",
+        "icon": {
+          "light": "media/sidebar-light.svg",
+          "dark": "media/sidebar-dark.svg"
+        }
+      },
+      {
+        "command": "coreloom.chooseTheme",
+        "title": "Color theme",
+        "category": "Coreloom",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "coreloom.toggleFollowSystemTheme",
+        "title": "Follow Windows light/dark",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.connectClaudeDesktop",
+        "title": "Connect a desktop assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.disconnectClaudeDesktop",
+        "title": "Disconnect the desktop assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.connectCodex",
+        "title": "Connect Codex",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.disconnectCodex",
+        "title": "Disconnect Codex",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.codexSignIn",
+        "title": "Sign in Codex for Coreloom",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.connectClaudeCode",
+        "title": "Connect Claude Code to this folder",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openAssistant",
+        "title": "Open the AI assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.switchAssistant",
+        "title": "Switch AI assistant (Claude / Codex)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.installAssistants",
+        "title": "AI assistant setup: find an installed assistant or see how to install one",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.askAssistant",
+        "title": "Ask the assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.toggleFable",
+        "title": "Model mode: use Fable when available",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.toggleOpusForEverything",
+        "title": "Model mode: Opus for everything",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.codeModeToggle",
+        "title": "Code Mode on/off",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.newTask",
+        "title": "New task (new Claude Code chat with the active system and object)",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.showLessons",
+        "title": "Lessons: review what Coreloom learned from its own fixes",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.lessonAccept",
+        "title": "Accept lesson",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.lessonDismiss",
+        "title": "Dismiss lesson",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.skillsDailyRun",
+        "title": "Update skills now (daily skills update)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.skillsDailyDryRun",
+        "title": "Run daily review now (dry run, no merge)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.lessonUndo",
+        "title": "Undo lesson",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.checkUpdates",
+        "title": "Check for updates",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.settings",
+        "title": "Settings",
+        "category": "Coreloom",
+        "icon": "$(settings-gear)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.settingsSave",
+        "title": "Save settings of this PC",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.closeWindow",
+        "title": "Close Coreloom",
+        "category": "Coreloom",
+        "icon": "$(close)"
+      },
+      {
+        "command": "coreloom.closeAnswer",
+        "title": "Answer the question before closing",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.tokens",
+        "title": "Tokens: what the AI used",
+        "category": "Coreloom",
+        "icon": "$(graph)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.tokensExport",
+        "title": "Save the token figures",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.guide",
+        "title": "How to build with Coreloom (guide)",
+        "category": "Coreloom",
+        "icon": "$(book)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.installUpdate",
+        "title": "Install update",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.showLog",
+        "title": "Show log",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.copyErrorDetails",
+        "title": "Copy details of the last error",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.reconnectEngine",
+        "title": "Reconnect to the background service",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.copyToClipboard",
+        "title": "Copy to clipboard",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.openObject",
+        "title": "Open object",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.searchObjects",
+        "title": "Open object (Ctrl+Shift+A)",
+        "category": "Coreloom",
+        "icon": "$(search)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openObjectDisplay",
+        "title": "Open (display)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openObjectChange",
+        "title": "Open in change mode",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.objectPicker.display",
+        "title": "Open in display mode",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.objectPicker.create",
+        "title": "Create new object",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.createObject",
+        "title": "Create object...",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.packageCheck",
+        "title": "Package check...",
+        "category": "Coreloom",
+        "icon": "$(checklist)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.refreshObjects",
+        "title": "Refresh objects",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.addFavorite",
+        "title": "Add to favorites",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.removeFavorite",
+        "title": "Remove from favorites",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.copyName",
+        "title": "Copy name",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.askAboutObject",
+        "title": "Ask the assistant about this object",
+        "category": "Coreloom",
+        "icon": "$(sparkle)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.whereUsed",
+        "title": "Where-used (Ctrl+Shift+F3)",
+        "category": "Coreloom",
+        "icon": "$(references)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.checkCleanCoreObject",
+        "title": "Check clean-core feasibility of object",
+        "category": "Coreloom",
+        "icon": "$(search)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.convertCleanCoreObject",
+        "title": "Convert object to clean core",
+        "category": "Coreloom",
+        "icon": "$(wand)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.technicalDocument",
+        "title": "Technical document for object...",
+        "category": "Coreloom",
+        "icon": "$(book)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.linkedObjects",
+        "title": "Linked objects (object hierarchy)",
+        "category": "Coreloom",
+        "icon": "$(type-hierarchy)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.impactOfChange",
+        "title": "Impact of changing this",
+        "category": "Coreloom",
+        "icon": "$(pulse)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.traceValue",
+        "title": "Trace a value",
+        "category": "Coreloom",
+        "icon": "$(debug-step-over)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.traceAskChat",
+        "title": "Ask in chat about a trace",
+        "category": "Coreloom",
+        "icon": "$(sparkle)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.linked.refreshLive",
+        "title": "Refresh from SAP",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openForm",
+        "title": "Open print form (Smart Form / Adobe form / SAPscript)...",
+        "category": "Coreloom",
+        "icon": "$(file-pdf)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.open",
+        "title": "Open this print form",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.openPdf",
+        "title": "Open the preview in the PDF viewer",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.openText",
+        "title": "Open in an editor tab",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.preview",
+        "title": "Preview print form",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.source",
+        "title": "Open print form source",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.save",
+        "title": "Save the form design",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.form.fromTemplate",
+        "title": "Design a Smart Form from a template (Excel or screenshot)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.ddic.edit",
+        "title": "Edit in the Dictionary editor (form)",
+        "category": "Coreloom",
+        "icon": "$(edit)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.ddic.create",
+        "title": "Create a domain or data element",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.ddic.save",
+        "title": "Propose the dictionary change",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.odata.open",
+        "title": "Publish OData service...",
+        "category": "Coreloom",
+        "icon": "$(plug)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.odata.publish",
+        "title": "Propose the OData publish plan",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.open",
+        "title": "API client...",
+        "category": "Coreloom",
+        "icon": "$(globe)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.sendRequest",
+        "title": "Send request (API client)",
+        "category": "Coreloom",
+        "icon": "$(globe)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.hosts",
+        "title": "API client: allowed external hosts...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.download",
+        "title": "Save the response to a file",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.importCollection",
+        "title": "API client: import a collection (Postman v2.1)...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.api.exportCollection",
+        "title": "Export the API collection",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.launchpad.open",
+        "title": "Fiori launchpad: catalogs, tiles and target mappings...",
+        "category": "Coreloom",
+        "icon": "$(layout)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.launchpad.save",
+        "title": "Propose the launchpad change",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.fmodule.open",
+        "title": "Create function module (form)...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.fmodule.create",
+        "title": "Propose the function module plan",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.enhance.open",
+        "title": "Classic BAdI, CMOD project, screen or GUI status (form)...",
+        "category": "Coreloom",
+        "icon": "$(extensions)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.enhance.save",
+        "title": "Propose the enhancement change",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cpi.open",
+        "title": "Cloud Integration (CPI)...",
+        "category": "Coreloom",
+        "icon": "$(cloud)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cpi.openFile",
+        "title": "Open Cloud Integration file",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.logs.gateway",
+        "title": "Gateway error log (/IWFND/ERROR_LOG)...",
+        "category": "Coreloom",
+        "icon": "$(debug-alt)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.logs.appLog",
+        "title": "Application log (SLG1)...",
+        "category": "Coreloom",
+        "icon": "$(output)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.logs.jobs",
+        "title": "Background jobs (SM37)...",
+        "category": "Coreloom",
+        "icon": "$(history)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.objectDetails.refresh",
+        "title": "Refresh transports and versions",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.atcObject",
+        "title": "Run ATC on this object",
+        "category": "Coreloom",
+        "icon": "$(checklist)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.compareVersion",
+        "title": "Compare version",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.applyQuickFix",
+        "title": "Fix it",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.check",
+        "title": "Check (Ctrl+F2)",
+        "category": "Coreloom",
+        "icon": "$(check)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.activate",
+        "title": "Activate (Ctrl+F3)",
+        "category": "Coreloom",
+        "icon": "$(zap)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.toggleMode",
+        "title": "Display ⇄ Change (Ctrl+F1)",
+        "category": "Coreloom",
+        "icon": "$(edit)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.save",
+        "title": "Save (Ctrl+S)",
+        "category": "Coreloom",
+        "icon": "$(save)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.execute",
+        "title": "Execute (F8)",
+        "category": "Coreloom",
+        "icon": "$(play)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.prettyPrint",
+        "title": "Pretty Printer (Shift+F1)",
+        "category": "Coreloom",
+        "icon": "$(list-flat)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.changeTransport",
+        "title": "Change transport request",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.activateObject",
+        "title": "Activate",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openErrorList",
+        "title": "Open Error list",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.navigator.show",
+        "title": "Show in the Object Navigator",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.navigator.refresh",
+        "title": "Refresh the Object Navigator",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.discardInactive",
+        "title": "Discard inactive version",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.relockAndSave",
+        "title": "Re-lock and save",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.saveToFile",
+        "title": "Save a copy to a file",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.compareWithSap",
+        "title": "Compare with the version in SAP",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openProblems",
+        "title": "Open Problems",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openTransports",
+        "title": "Open Transports",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.transports.refresh",
+        "title": "Refresh transports",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.access.refresh",
+        "title": "Refresh my access",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.menu",
+        "title": "Masking...",
+        "category": "Coreloom",
+        "icon": "$(shield)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.openVault",
+        "title": "Open masking vault",
+        "category": "Coreloom",
+        "icon": "$(shield)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.toggleLog",
+        "title": "AI data log: enable / disable",
+        "category": "Coreloom",
+        "icon": "$(record)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.verify",
+        "title": "Verify AI data log",
+        "category": "Coreloom",
+        "icon": "$(eye)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.report",
+        "title": "AI data log: leak report (today)",
+        "category": "Coreloom",
+        "icon": "$(graph)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.mask.exportDocument",
+        "title": "Save a document with real values...",
+        "category": "Coreloom",
+        "icon": "$(save)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.docs.attach",
+        "title": "Attach documents to the chat (masked)...",
+        "category": "Coreloom",
+        "icon": "$(attach)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.prompts.open",
+        "title": "Prompt library...",
+        "category": "Coreloom",
+        "icon": "$(book)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.check",
+        "title": "Clean-core lists: check for an update",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.review",
+        "title": "Clean-core lists: review and switch",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.rollback",
+        "title": "Clean-core lists: roll back",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.import",
+        "title": "Clean-core lists: import from files",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.settings",
+        "title": "Clean-core lists: settings",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.cleancore.overrides",
+        "title": "Clean-core lists: customer overrides",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.jobs.details",
+        "title": "Job details",
+        "category": "Coreloom",
+        "icon": "$(sync)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.engine.restart",
+        "title": "Restart engine",
+        "category": "Coreloom",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "coreloom.data.open",
+        "title": "Data viewer (real values, only you see them)",
+        "category": "Coreloom",
+        "icon": "$(table)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.transports.create",
+        "title": "Create transport request",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.transports.setDefault",
+        "title": "Set as default request",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.transports.copyNumber",
+        "title": "Copy request number",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.transports.release",
+        "title": "Release request...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openPreview",
+        "title": "Preview service binding",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.preview.openExternal",
+        "title": "Open preview in the built-in browser",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.browser.open",
+        "title": "Open in built-in browser...",
+        "category": "Coreloom",
+        "icon": "$(globe)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.browser.openLaunchpad",
+        "title": "Open Fiori launchpad in built-in browser",
+        "category": "Coreloom",
+        "icon": "$(globe)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.reportProblem",
+        "title": "Report a problem",
+        "category": "Coreloom"
+      },
+      {
+        "command": "coreloom.diagnosticBundle",
+        "title": "Create diagnostic bundle",
+        "category": "Coreloom",
+        "icon": "$(package)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.openFioriApp",
+        "title": "Open Fiori app...",
+        "category": "Coreloom",
+        "icon": "$(globe)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.fiori.preview",
+        "title": "Preview Fiori app",
+        "category": "Coreloom",
+        "icon": "$(open-preview)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.fiori.deploy",
+        "title": "Deploy Fiori app to SAP...",
+        "category": "Coreloom",
+        "icon": "$(cloud-upload)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.refresh",
+        "title": "Refresh local projects",
+        "category": "Coreloom",
+        "icon": "$(refresh)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.open",
+        "title": "Open files",
+        "category": "Coreloom",
+        "icon": "$(folder-opened)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.ask",
+        "title": "Ask the assistant about this app",
+        "category": "Coreloom",
+        "icon": "$(sparkle)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.reveal",
+        "title": "Reveal in File Explorer",
+        "category": "Coreloom",
+        "icon": "$(folder)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.redownload",
+        "title": "Download again",
+        "category": "Coreloom",
+        "icon": "$(cloud-download)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.localProjects.openFile",
+        "title": "Open file",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.landscape.link",
+        "title": "Link DEV / QA / PRD...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.landscape.compare",
+        "title": "Compare with production...",
+        "category": "Coreloom",
+        "icon": "$(git-compare)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.landscape.preImport",
+        "title": "Pre-import check...",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.open",
+        "title": "Open Coreloom Assistant",
+        "category": "Coreloom",
+        "icon": "$(comment-discussion)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.new",
+        "title": "New Coreloom Assistant chat",
+        "category": "Coreloom",
+        "icon": "$(add)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.send",
+        "title": "Send to the assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.stop",
+        "title": "Stop the assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.queue",
+        "title": "Queue a follow-up",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.permission",
+        "title": "Answer the assistant's permission request",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.setAgent",
+        "title": "Assistant: switch agent",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.agentView",
+        "title": "Open the chat in the agent's own view",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.switchAssistant",
+        "title": "Assistant: switch to Coreloom, Codex or Claude Code",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.toCoreloom",
+        "title": "Switch to Coreloom",
+        "category": "Coreloom",
+        "icon": "$(home)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.toCodex",
+        "title": "Switch to Codex",
+        "category": "Coreloom",
+        "icon": "$(code)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.toClaude",
+        "title": "Switch to Claude Code",
+        "category": "Coreloom",
+        "icon": "$(sparkle)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.pickAssistant",
+        "title": "Assistant: switch Coreloom / Codex / Claude Code...",
+        "category": "Coreloom",
+        "icon": "$(comment-discussion)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.cycleAssistant",
+        "title": "Assistant: next assistant (Ctrl+K Ctrl+A)",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.openDoc",
+        "title": "Open the produced document",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.planAction",
+        "title": "Act on a change result",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.planRetry",
+        "title": "Retry a stopped change plan",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.exportTable",
+        "title": "Export the table as CSV",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.rename",
+        "title": "Rename chat",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.routeSwitch",
+        "title": "Switch the chat's route",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.delete",
+        "title": "Delete chat",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.openChat",
+        "title": "Open chat",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.askSelection",
+        "title": "Ask Coreloom Assistant about this",
+        "category": "Coreloom",
+        "icon": "$(sparkle)",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.rawLog",
+        "title": "Coreloom Assistant: show the raw log",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.noticeReply",
+        "title": "Answer a notice of the assistant",
+        "category": "Coreloom",
+        "enablement": "coreloom.signedIn"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "coreloom.signIn",
+          "when": "!coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.signOut",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.users",
+          "when": "coreloom.signedIn && coreloom.signInService"
+        },
+        {
+          "command": "coreloom.changePassword",
+          "when": "coreloom.signedIn && coreloom.signInService"
+        },
+        {
+          "command": "coreloom.signInMode",
+          "when": "coreloom.signedIn && coreloom.isAdmin"
+        },
+        {
+          "command": "coreloom.releaseFile",
+          "when": "coreloom.signInService && !coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.closeApp",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.autoSignIn",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.autoSignInOff",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.togglePrivacyMode",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.openHome",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.warningsRead",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.warningsClear",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.addSystem",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.dataRefresh",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.openWizard",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.removeSystem",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.editSystem",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.landscapeSetup",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.addClient",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.editClient",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.removeClient",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openChanges",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.work",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.workStop",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.editPlan",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.compareEdit",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.resolveEdit",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.undoEdit",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.rememberChangesTab",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.refreshSystems",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.setActiveSystem",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.aiProductionData",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.clientFeatures",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.repositories",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.systemHealth",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.toggleAdvanced",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.menu",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.showSidebar",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.sidebar",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.chooseTheme",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.toggleFollowSystemTheme",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.connectClaudeDesktop",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.disconnectClaudeDesktop",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.connectCodex",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.disconnectCodex",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.codexSignIn",
+          "when": "coreloom.signedIn && config.coreloom.chat.codexLockedProfile"
+        },
+        {
+          "command": "coreloom.connectClaudeCode",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.openAssistant",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.switchAssistant",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.installAssistants",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.askAssistant",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.toggleFable",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.toggleOpusForEverything",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.codeModeToggle",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.newTask",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.showLessons",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.lessonAccept",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.lessonDismiss",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.skillsDailyRun",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.skillsDailyDryRun",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.lessonUndo",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.checkUpdates",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.settings",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.settingsSave",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.closeWindow",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.closeAnswer",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.tokens",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.tokensExport",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.guide",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.installUpdate",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.showLog",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.copyErrorDetails",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.reconnectEngine",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.copyToClipboard",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openObject",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.searchObjects",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.openObjectDisplay",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openObjectChange",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.objectPicker.display",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.objectPicker.create",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.createObject",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.packageCheck",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.refreshObjects",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.addFavorite",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.removeFavorite",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.copyName",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.askAboutObject",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.whereUsed",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.checkCleanCoreObject",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.convertCleanCoreObject",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.technicalDocument",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.linkedObjects",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.impactOfChange",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.traceValue",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.traceAskChat",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.linked.refreshLive",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openForm",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.form.open",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.openPdf",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.openText",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.preview",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.source",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.save",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.form.fromTemplate",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.ddic.edit",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.ddic.create",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.ddic.save",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.odata.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.odata.publish",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.api.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.api.sendRequest",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.api.hosts",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.api.download",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.api.importCollection",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.api.exportCollection",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.launchpad.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.launchpad.save",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.fmodule.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.fmodule.create",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.enhance.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.enhance.save",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.cpi.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.cpi.openFile",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.logs.gateway",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.logs.appLog",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.logs.jobs",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.objectDetails.refresh",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.atcObject",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.compareVersion",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.applyQuickFix",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.check",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.activate",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.toggleMode",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.save",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.execute",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.prettyPrint",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.changeTransport",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.activateObject",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openErrorList",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.navigator.show",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.navigator.refresh",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.discardInactive",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.relockAndSave",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.saveToFile",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.compareWithSap",
+          "when": "coreloom.signedIn && resourceScheme == adt"
+        },
+        {
+          "command": "coreloom.openProblems",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.openTransports",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.transports.refresh",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.access.refresh",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.mask.menu",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.mask.openVault",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.mask.toggleLog",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.mask.verify",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.mask.report",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.mask.exportDocument",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.docs.attach",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.prompts.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.cleancore.check",
+          "when": "coreloom.signedIn && coreloom.signedIn && coreloom.cleanCoreListsOn"
+        },
+        {
+          "command": "coreloom.cleancore.review",
+          "when": "coreloom.signedIn && coreloom.signedIn && coreloom.cleanCoreListsOn"
+        },
+        {
+          "command": "coreloom.cleancore.rollback",
+          "when": "coreloom.signedIn && coreloom.signedIn && coreloom.cleanCoreListsOn"
+        },
+        {
+          "command": "coreloom.cleancore.import",
+          "when": "coreloom.signedIn && coreloom.signedIn && coreloom.cleanCoreListsOn"
+        },
+        {
+          "command": "coreloom.cleancore.settings",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.cleancore.overrides",
+          "when": "coreloom.signedIn && coreloom.signedIn && coreloom.cleanCoreListsOn"
+        },
+        {
+          "command": "coreloom.jobs.details",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.engine.restart",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.data.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.transports.create",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.transports.setDefault",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.transports.copyNumber",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.transports.release",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.openPreview",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.preview.openExternal",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.browser.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.browser.openLaunchpad",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.reportProblem",
+          "when": "true"
+        },
+        {
+          "command": "coreloom.diagnosticBundle",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.openFioriApp",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.fiori.preview",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.fiori.deploy",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.localProjects.refresh",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.localProjects.open",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.localProjects.ask",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.localProjects.reveal",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.localProjects.redownload",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.localProjects.openFile",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.landscape.link",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.landscape.compare",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.landscape.preImport",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.open",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.new",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.send",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.stop",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.queue",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.permission",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.setAgent",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.agentView",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.switchAssistant",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.toCoreloom",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.toCodex",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.toClaude",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.pickAssistant",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.cycleAssistant",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.openDoc",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.planAction",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.planRetry",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.exportTable",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.rename",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.routeSwitch",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.delete",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.openChat",
+          "when": "false"
+        },
+        {
+          "command": "coreloom.chat.askSelection",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.rawLog",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "command": "coreloom.chat.noticeReply",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "coreloom.addSystem",
+          "when": "view == coreloom.systems",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.refreshSystems",
+          "when": "view == coreloom.systems",
+          "group": "navigation@2"
+        },
+        {
+          "command": "coreloom.menu",
+          "when": "view == coreloom.systems",
+          "group": "navigation@9"
+        },
+        {
+          "command": "coreloom.menu",
+          "when": "view == coreloom.signInPrompt",
+          "group": "navigation@9"
+        },
+        {
+          "command": "coreloom.searchObjects",
+          "when": "view == coreloom.navigatorTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.navigator.refresh",
+          "when": "view == coreloom.navigatorTree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "coreloom.openForm",
+          "when": "view == coreloom.navigatorTree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "coreloom.searchObjects",
+          "when": "view == coreloom.objects",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.refreshObjects",
+          "when": "view == coreloom.objects",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.transports.create",
+          "when": "view == coreloom.transports",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.transports.refresh",
+          "when": "view == coreloom.transports",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.access.refresh",
+          "when": "view == coreloom.access",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.landscape.compare",
+          "when": "view == coreloom.transports",
+          "group": "navigation"
+        },
+        {
+          "command": "coreloom.linked.refreshLive",
+          "when": "view == coreloom.linked",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.openFioriApp",
+          "when": "view == coreloom.localProjects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.localProjects.refresh",
+          "when": "view == coreloom.localProjects",
+          "group": "navigation@2"
+        },
+        {
+          "command": "coreloom.sidebar",
+          "when": "view == workbench.explorer.fileView",
+          "group": "navigation@0"
+        },
+        {
+          "command": "coreloom.chat.toCoreloom",
+          "when": "view =~ /^chatgpt\\./",
+          "group": "navigation@90"
+        },
+        {
+          "command": "coreloom.chat.toClaude",
+          "when": "view =~ /^chatgpt\\./ && !coreloom.assistantOnly",
+          "group": "navigation@91"
+        },
+        {
+          "command": "coreloom.chat.toCoreloom",
+          "when": "view =~ /^claudeVSCode/",
+          "group": "navigation@90"
+        },
+        {
+          "command": "coreloom.chat.toCodex",
+          "when": "view =~ /^claudeVSCode/ && !coreloom.assistantOnly",
+          "group": "navigation@91"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "coreloom.addClient",
+          "when": "view == coreloom.systems && viewItem =~ /^sapSystem$/ && coreloom.canEdit",
+          "group": "inline@1"
+        },
+        {
+          "command": "coreloom.addClient",
+          "when": "view == coreloom.systems && viewItem =~ /^sapSystem$/ && coreloom.canEdit",
+          "group": "1_setup@0"
+        },
+        {
+          "command": "coreloom.setActiveSystem",
+          "when": "view == coreloom.systems && viewItem =~ /^system\\.ready/",
+          "group": "inline@1"
+        },
+        {
+          "command": "coreloom.editSystem",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "inline@2"
+        },
+        {
+          "command": "coreloom.editSystem",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "1_setup@0"
+        },
+        {
+          "command": "coreloom.editClient",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "1_setup@1"
+        },
+        {
+          "command": "coreloom.openWizard",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "1_setup"
+        },
+        {
+          "command": "coreloom.systemHealth",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "1_setup"
+        },
+        {
+          "command": "coreloom.landscapeSetup",
+          "when": "view == coreloom.systems && viewItem =~ /^system/",
+          "group": "1_setup@8"
+        },
+        {
+          "command": "coreloom.landscape.link",
+          "when": "view == coreloom.systems && viewItem =~ /^system\\.[a-z-]+\\.dev(\\.|$)/",
+          "group": "1_setup@9"
+        },
+        {
+          "command": "coreloom.removeClient",
+          "when": "view == coreloom.systems && viewItem =~ /^system\\..*\\.rm$/",
+          "group": "9_remove"
+        },
+        {
+          "command": "coreloom.openObjectDisplay",
+          "when": "view == coreloom.objects && viewItem =~ /^object/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "coreloom.openObjectChange",
+          "when": "view == coreloom.objects && viewItem =~ /^object\\.editable/ && coreloom.canEdit",
+          "group": "1_open@2"
+        },
+        {
+          "command": "coreloom.activateObject",
+          "when": "view == coreloom.objects && viewItem =~ /^object\\.editable/ && coreloom.canEdit",
+          "group": "2_sap"
+        },
+        {
+          "command": "coreloom.whereUsed",
+          "when": "view == coreloom.objects && viewItem =~ /^object/",
+          "group": "2_nav"
+        },
+        {
+          "command": "coreloom.addFavorite",
+          "when": "view == coreloom.objects && viewItem =~ /^object/",
+          "group": "3_fav"
+        },
+        {
+          "command": "coreloom.removeFavorite",
+          "when": "view == coreloom.objects && viewItem =~ /favorite/",
+          "group": "3_fav"
+        },
+        {
+          "command": "coreloom.copyName",
+          "when": "view == coreloom.objects && viewItem =~ /^object/",
+          "group": "4_copy"
+        },
+        {
+          "command": "coreloom.askAboutObject",
+          "when": "view == coreloom.objects && viewItem =~ /^object/",
+          "group": "5_ai"
+        },
+        {
+          "command": "coreloom.openPreview",
+          "when": "view == coreloom.objects && viewItem =~ /SRVB|binding/",
+          "group": "1_open"
+        },
+        {
+          "command": "coreloom.api.sendRequest",
+          "when": "view == coreloom.objects && viewItem =~ /SRVB|binding|FUNC/",
+          "group": "1_open@9"
+        },
+        {
+          "command": "coreloom.openObjectDisplay",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "coreloom.openObjectChange",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\.editable/ && coreloom.canEdit",
+          "group": "1_open@2"
+        },
+        {
+          "command": "coreloom.execute",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\..*\\.(PROG|CLAS|TRAN|TABL)$/",
+          "group": "1_open@3"
+        },
+        {
+          "command": "coreloom.whereUsed",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object/",
+          "group": "2_nav@1"
+        },
+        {
+          "command": "coreloom.activateObject",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\.editable/ && coreloom.canEdit",
+          "group": "3_sap@1"
+        },
+        {
+          "command": "coreloom.addFavorite",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object/",
+          "group": "4_fav@1"
+        },
+        {
+          "command": "coreloom.copyName",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object/",
+          "group": "4_fav@2"
+        },
+        {
+          "command": "coreloom.askAboutObject",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object|^package/",
+          "group": "5_ai@1"
+        },
+        {
+          "command": "coreloom.checkCleanCoreObject",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\..*\\.(PROG|CLAS|INTF|FUGR|FUNC|DDLS)$/",
+          "group": "5_ai@2"
+        },
+        {
+          "command": "coreloom.convertCleanCoreObject",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\..*\\.(PROG|CLAS|INTF|FUGR|FUNC|DDLS)$/ && coreloom.canEdit",
+          "group": "5_ai@3"
+        },
+        {
+          "command": "coreloom.technicalDocument",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\..*\\.(PROG|CLAS|INTF|FUGR|FUNC|DDLS|BDEF|ENHO)$/",
+          "group": "5_ai@4"
+        },
+        {
+          "command": "coreloom.api.sendRequest",
+          "when": "view == coreloom.navigatorTree && viewItem =~ /^object\\..*\\.(SRVB|FUNC)$/",
+          "group": "1_open@9"
+        },
+        {
+          "command": "coreloom.transports.setDefault",
+          "when": "view == coreloom.transports && viewItem =~ /^transport\\.modifiable(?!\\.prod)/",
+          "group": "1_default"
+        },
+        {
+          "command": "coreloom.transports.copyNumber",
+          "when": "view == coreloom.transports && viewItem =~ /^transport\\./",
+          "group": "2_copy"
+        },
+        {
+          "command": "coreloom.transports.release",
+          "when": "view == coreloom.transports && viewItem =~ /^transport\\.modifiable(?!\\.prod)/",
+          "group": "9_release"
+        },
+        {
+          "command": "coreloom.landscape.compare",
+          "when": "view == coreloom.transports && viewItem =~ /^transport\\.(?!task)/",
+          "group": "3_compare@1"
+        },
+        {
+          "command": "coreloom.landscape.preImport",
+          "when": "view == coreloom.transports && viewItem =~ /^transport\\.(?!task)/",
+          "group": "3_compare@2"
+        },
+        {
+          "command": "coreloom.localProjects.open",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "inline@1"
+        },
+        {
+          "command": "coreloom.localProjects.open",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "coreloom.fiori.preview",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "inline@2"
+        },
+        {
+          "command": "coreloom.fiori.preview",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "coreloom.fiori.deploy",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/ && viewItem != fioriApp.standard && coreloom.canEdit",
+          "group": "inline@3"
+        },
+        {
+          "command": "coreloom.fiori.deploy",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/ && viewItem != fioriApp.standard && coreloom.canEdit",
+          "group": "2_sap@1"
+        },
+        {
+          "command": "coreloom.localProjects.ask",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "inline@4"
+        },
+        {
+          "command": "coreloom.localProjects.ask",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "3_ai@1"
+        },
+        {
+          "command": "coreloom.localProjects.reveal",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "4_os@1"
+        },
+        {
+          "command": "coreloom.localProjects.redownload",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriApp/",
+          "group": "5_download@1"
+        },
+        {
+          "command": "coreloom.localProjects.openFile",
+          "when": "view == coreloom.localProjects && viewItem =~ /^fioriFile/",
+          "group": "1_open@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "coreloom.chat.toCoreloom",
+          "when": "activeWebviewPanelId =~ /^chatgpt\\./",
+          "group": "navigation@90"
+        },
+        {
+          "command": "coreloom.chat.toClaude",
+          "when": "activeWebviewPanelId =~ /^chatgpt\\./ && !coreloom.assistantOnly",
+          "group": "navigation@91"
+        },
+        {
+          "command": "coreloom.chat.toCoreloom",
+          "when": "activeWebviewPanelId =~ /^claudeVSCode/",
+          "group": "navigation@90"
+        },
+        {
+          "command": "coreloom.chat.toCodex",
+          "when": "activeWebviewPanelId =~ /^claudeVSCode/ && !coreloom.assistantOnly",
+          "group": "navigation@91"
+        },
+        {
+          "command": "coreloom.toggleMode",
+          "when": "resourceScheme == adt && coreloom.canEdit && coreloom.editorLock != readonly",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.check",
+          "when": "resourceScheme == adt",
+          "group": "navigation@2"
+        },
+        {
+          "command": "coreloom.activate",
+          "when": "resourceScheme == adt && coreloom.canEdit",
+          "group": "navigation@3"
+        },
+        {
+          "command": "coreloom.save",
+          "when": "resourceScheme == adt && coreloom.editorMode == change",
+          "group": "navigation@4"
+        },
+        {
+          "command": "coreloom.execute",
+          "when": "resourceScheme == adt && coreloom.editorExecutable",
+          "group": "navigation@5"
+        },
+        {
+          "command": "coreloom.whereUsed",
+          "when": "resourceScheme == adt",
+          "group": "navigation@6"
+        },
+        {
+          "command": "coreloom.linkedObjects",
+          "when": "resourceScheme == adt",
+          "group": "navigation@7"
+        },
+        {
+          "command": "coreloom.traceValue",
+          "when": "resourceScheme == adt",
+          "group": "navigation@7"
+        },
+        {
+          "command": "coreloom.askAboutObject",
+          "when": "resourceScheme == adt",
+          "group": "navigation@7"
+        },
+        {
+          "command": "coreloom.ddic.edit",
+          "when": "resourceScheme == adt && resourceExtname == .json",
+          "group": "navigation@1"
+        },
+        {
+          "command": "coreloom.fiori.preview",
+          "when": "resourceScheme == file && resourcePath =~ /[\\\\/]workspace[\\\\/]ui5[\\\\/][A-Z0-9]+-\\d{3}[\\\\/]/",
+          "group": "navigation@8"
+        },
+        {
+          "command": "coreloom.fiori.deploy",
+          "when": "resourceScheme == file && resourcePath =~ /[\\\\/]workspace[\\\\/]ui5[\\\\/][A-Z0-9]+-\\d{3}[\\\\/]/ && coreloom.canEdit && !coreloom.fioriStandardFile",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "coreloom.toggleMode",
+          "when": "resourceScheme == adt && coreloom.canEdit",
+          "group": "1_sap@0"
+        },
+        {
+          "command": "coreloom.check",
+          "when": "resourceScheme == adt",
+          "group": "1_sap@1"
+        },
+        {
+          "command": "coreloom.activate",
+          "when": "resourceScheme == adt && coreloom.canEdit",
+          "group": "1_sap@2"
+        },
+        {
+          "command": "coreloom.execute",
+          "when": "resourceScheme == adt && coreloom.editorExecutable",
+          "group": "1_sap@3"
+        },
+        {
+          "command": "coreloom.prettyPrint",
+          "when": "resourceScheme == adt && coreloom.editorMode == change",
+          "group": "1_sap@4"
+        },
+        {
+          "command": "coreloom.compareWithSap",
+          "when": "resourceScheme == adt",
+          "group": "1_sap@5"
+        },
+        {
+          "command": "coreloom.discardInactive",
+          "when": "resourceScheme == adt && coreloom.canEdit",
+          "group": "1_sap@6"
+        },
+        {
+          "command": "coreloom.whereUsed",
+          "when": "resourceScheme == adt",
+          "group": "2_nav@1"
+        },
+        {
+          "command": "coreloom.linkedObjects",
+          "when": "resourceScheme == adt",
+          "group": "2_nav@2"
+        },
+        {
+          "command": "coreloom.traceValue",
+          "when": "resourceScheme == adt",
+          "group": "2_nav@3"
+        },
+        {
+          "command": "coreloom.impactOfChange",
+          "when": "resourceScheme == adt",
+          "group": "2_nav@4"
+        },
+        {
+          "command": "coreloom.atcObject",
+          "when": "resourceScheme == adt",
+          "group": "1_sap@7"
+        },
+        {
+          "command": "coreloom.askAboutObject",
+          "when": "resourceScheme == adt",
+          "group": "3_ai@1"
+        },
+        {
+          "command": "coreloom.chat.askSelection",
+          "when": "coreloom.signedIn && editorTextFocus",
+          "group": "3_ai@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "coreloom.toggleMode",
+        "key": "ctrl+f1",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.check",
+        "key": "ctrl+f2",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.activate",
+        "key": "ctrl+f3",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.save",
+        "key": "ctrl+s",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.execute",
+        "key": "f8",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.prettyPrint",
+        "key": "shift+f1",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.whereUsed",
+        "key": "ctrl+shift+f3",
+        "when": "editorFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.searchObjects",
+        "key": "ctrl+shift+a",
+        "when": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.cycleAssistant",
+        "key": "ctrl+k ctrl+a",
+        "mac": "cmd+k cmd+a",
+        "when": "coreloom.signedIn"
+      },
+      {
+        "command": "coreloom.chat.askSelection",
+        "key": "ctrl+shift+l",
+        "when": "editorTextFocus && resourceScheme == adt"
+      },
+      {
+        "command": "coreloom.objectPicker.display",
+        "key": "alt+enter",
+        "when": "inQuickOpen && coreloom.objectPickerOpen"
+      },
+      {
+        "command": "coreloom.objectPicker.create",
+        "key": "ctrl+n",
+        "when": "inQuickOpen && coreloom.objectPickerOpen"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "coreloom",
+          "title": "Coreloom",
+          "icon": "media/activity.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "coreloom-panel",
+          "title": "Error list",
+          "icon": "media/activity.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "coreloom-assistant",
+          "title": "Coreloom Assistant",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "coreloom-panel": [
+        {
+          "type": "webview",
+          "id": "coreloom.errorList",
+          "name": "Error list",
+          "when": "coreloom.signedIn"
+        }
+      ],
+      "coreloom-assistant": [
+        {
+          "type": "webview",
+          "id": "coreloom.chat",
+          "name": "Coreloom Assistant",
+          "when": "coreloom.signedIn"
+        }
+      ],
+      "coreloom": [
+        {
+          "id": "coreloom.signInPrompt",
+          "name": "Sign in",
+          "when": "!coreloom.signedIn"
+        },
+        {
+          "type": "webview",
+          "id": "coreloom.navigator",
+          "name": "Object Navigator (SE80)",
+          "when": "coreloom.signedIn && coreloom.hasSystems"
+        },
+        {
+          "id": "coreloom.navigatorTree",
+          "name": "Navigator objects",
+          "when": "coreloom.signedIn && coreloom.hasSystems"
+        },
+        {
+          "type": "webview",
+          "id": "coreloom.home",
+          "name": "Home",
+          "when": "coreloom.signedIn && !coreloom.simpleMode"
+        },
+        {
+          "id": "coreloom.systems",
+          "name": "Systems",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "id": "coreloom.localProjects",
+          "name": "Local projects",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "id": "coreloom.recent",
+          "name": "Recent",
+          "when": "coreloom.signedIn"
+        },
+        {
+          "id": "coreloom.objects",
+          "name": "Objects",
+          "when": "coreloom.signedIn && coreloom.hasSystems",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "coreloom.transports",
+          "name": "Transports",
+          "when": "coreloom.signedIn && coreloom.hasSystems",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "coreloom.access",
+          "name": "My access",
+          "when": "coreloom.signedIn && coreloom.hasSystems",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "coreloom.linked",
+          "name": "Linked objects",
+          "when": "coreloom.signedIn && coreloom.linkedVisible"
+        },
+        {
+          "id": "coreloom.whereUsed",
+          "name": "Where-used",
+          "when": "coreloom.signedIn && coreloom.whereUsedVisible"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "coreloom.signInPrompt",
+        "contents": "Sign in to use Coreloom.\n[Sign in](command:coreloom.signIn)"
+      },
+      {
+        "view": "coreloom.systems",
+        "contents": "No SAP system yet.\n[Add system](command:coreloom.addSystem)",
+        "when": "!coreloom.hasSystems"
+      },
+      {
+        "view": "coreloom.localProjects",
+        "contents": "No local projects yet. Use Open Fiori app on Home to download one.\n[Open Fiori app...](command:coreloom.openFioriApp)"
+      },
+      {
+        "view": "coreloom.recent",
+        "contents": "Nothing yet. Objects you open and change plans from Claude show up here."
+      },
+      {
+        "view": "coreloom.access",
+        "contents": "Select a development client to see what your SAP user may read, create, change, activate and transport there."
+      },
+      {
+        "view": "coreloom.navigatorTree",
+        "contents": "Choose a type and a name above (F4 = value help), then Display - like SE80.\n[Open object (Ctrl+Shift+A)](command:coreloom.searchObjects)\n[Create object...](command:coreloom.createObject)"
+      }
+    ],
+    "configuration": {
+      "title": "Coreloom",
+      "properties": {
+        "coreloom.simpleMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Simple mode: only the tools needed for ABAP work are shown. Turn off for the full editor."
+        },
+        "coreloom.engine.dataDir": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Data folder of the background service (development only, this PC only; empty = the standard folder)."
+        },
+        "coreloom.engine.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Path of engine.mjs (development only, this PC only)."
+        },
+        "coreloom.engine.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Executable that runs the engine (development only, this PC only)."
+        },
+        "coreloom.diagnostics.abaplintDebounceMs": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "description": "Delay before the local check runs after typing (ms)."
+        },
+        "coreloom.diagnostics.syntaxDebounceMs": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 200,
+          "description": "Delay before the SAP syntax check runs after typing stops (ms)."
+        },
+        "coreloom.diagnostics.atcOnActivate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run ATC after a successful activation."
+        },
+        "coreloom.editor.lockIdleMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 0,
+          "maximum": 480,
+          "description": "Release the SAP lock of an object you have not edited or saved for this many minutes (no unsaved changes). It locks again on your next edit. 0 = keep locks until you close the editor."
+        },
+        "coreloom.completion.debounceMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 0,
+          "description": "Delay before code completion asks SAP (ms)."
+        },
+        "coreloom.ai.defaultAssistant": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex"
+          ],
+          "default": "claude",
+          "description": "Assistant used by Ask the assistant and the assistant switcher."
+        },
+        "coreloom.theme.followSystem": {
+          "type": "boolean",
+          "default": false,
+          "description": "Follow the Windows light/dark setting: Coreloom Warm when Windows is light, Coreloom Dark when it is dark (sets window.autoDetectColorScheme)."
+        },
+        "coreloom.ai.useFable": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Model mode: the Claude Code advisor and the sap-architect subagent use Fable instead of Opus (Coreloom workspace only). On some plans Fable bills to usage credits and needs a one-time `/model fable` consent in Claude Code."
+        },
+        "coreloom.ai.opusForEverything": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Model mode: the sap-reader subagent uses Opus instead of Sonnet (Coreloom workspace only)."
+        },
+        "coreloom.ai.roleModels": {
+          "type": "object",
+          "default": {},
+          "scope": "application",
+          "additionalProperties": false,
+          "properties": {
+            "advice": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            },
+            "read": {
+              "type": "string"
+            }
+          },
+          "description": "A model for each kind of work of Claude Code (Coreloom workspace only): advice (advisor, architect, consultant), code (builder), read (reader). An alias such as opus or a full model name; left out: as Model mode decides. Easier to change in Coreloom's Settings, Models."
+        },
+        "coreloom.ai.openDefaultWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the default workspace (with its .mcp.json) when no folder is open."
+        },
+        "coreloom.privacy.whileAiConnected": {
+          "type": "boolean",
+          "default": false,
+          "description": "Privacy mode while an AI client is connected: while an AI client from outside Coreloom (Claude Desktop, another IDE) is connected, every Coreloom screen shows the stand-ins the AI sees instead of the real values, and raw SAP data panes (data viewer, table data, dumps, logs, browser preview) are not shown. Display only: nothing stored or sent to an AI changes. Coreloom's own chat does not count. The manual switch is the \"Privacy mode\" command."
+        },
+        "coreloom.look.showRunningWork": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show running work at the top of pages and in the status bar."
+        },
+        "coreloom.lessons.mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "suggest",
+            "off"
+          ],
+          "enumDescriptions": [
+            "An independent reviewer (Sonnet, no tools) applies a lesson after the safety guard; Undo it on Home. A lesson that touches safety, approval, masking, deletion, transport or client rules still waits for your click.",
+            "The reviewer labels each lesson; nothing is applied before you click Accept.",
+            "No lessons are recorded or reviewed."
+          ],
+          "description": "Lessons from Coreloom's own fixes (Home > Skills and lessons). Not set: auto for the owner (an admin signed in with the password on the installation where the daily skills update is on), suggest for everyone else."
+        },
+        "coreloom.ai.autoRepair": {
+          "type": "boolean",
+          "default": true,
+          "description": "When an approved change plan ends with activation errors or ATC findings, let Claude (or Codex) fix them automatically - only the plan's own objects, at most 3 rounds, no new approval."
+        },
+        "coreloom.ai.adaptHelpers": {
+          "type": "boolean",
+          "default": true,
+          "description": "When installing or updating Coreloom's helper programs fails on a system because of its SAP release (syntax check, activation or ATC), let Claude (or Codex) adapt those helpers for that system automatically - same interface and safety checks, checked by Coreloom's guardrails and SAP's syntax check, at most 3 rounds per helper. You still approve the helper plan once."
+        },
+        "coreloom.trace.ai": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off",
+            "force"
+          ],
+          "default": "auto",
+          "description": "Trace a value (graph view): let Claude fill the gaps and explain the result - auto: only when the trace has gaps or your expectation is not met; off: never (the trace works fully without it); force: always. Claude never runs SQL itself: every extra query it proposes is checked and run read-only by the app."
+        },
+        "coreloom.trace.share": {
+          "type": "string",
+          "enum": [
+            "none",
+            "keys",
+            "masked"
+          ],
+          "default": "masked",
+          "enumDescriptions": [
+            "Claude gets counts and conditions only, no sample rows",
+            "Claude gets the key fields of the sample rows only",
+            "Claude gets up to 5 sample rows per step with personal-data fields masked"
+          ],
+          "description": "Trace a value: what Claude may see of the business data the trace read."
+        },
+        "coreloom.trace.sampleRows": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Trace a value: sample rows kept per step for the trace panel (Claude sees at most 5 of them, masked)."
+        },
+        "coreloom.trace.maskFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Trace a value: further field names (e.g. ZZ_PHONE) masked as *** for Claude, in exports and in the trace history - in addition to names, addresses, phone, e-mail, bank and tax fields."
+        },
+        "coreloom.chat.agent": {
+          "type": "string",
+          "enum": [
+            "",
+            "claude",
+            "codex",
+            "gemini"
+          ],
+          "default": "",
+          "description": "Coreloom Assistant: the agent of new chats (empty = the AI assistant setting). Gemini CLI is a preview."
+        },
+        "coreloom.chat.defaultMode": {
+          "type": "string",
+          "enum": [
+            "clean",
+            "agent"
+          ],
+          "default": "clean",
+          "description": "What Ask the assistant opens: the clean Coreloom Assistant chat, or the agent's own panel."
+        },
+        "coreloom.chat.model": {
+          "type": "string",
+          "default": "",
+          "description": "Coreloom Assistant: model for chat turns (empty = the agent's default and the workspace model mode)."
+        },
+        "coreloom.chat.codexLockedProfile": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "restricted": true,
+          "description": "Coreloom Assistant: run Codex in Coreloom's own locked profile (only Coreloom's tools, no shell, no web search; its own sign-in and its own threads). Off = Codex runs with your own Codex settings. Needed to use Codex on a client whose data is masked."
+        },
+        "coreloom.chat.claudePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Agent paths: claude executable for the assistant (empty = the one inside the Claude Code extension, then PATH)."
+        },
+        "coreloom.chat.codexPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Agent paths: codex executable for the assistant (empty = the one inside the Codex extension, then PATH)."
+        },
+        "coreloom.chat.geminiPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Agent paths: gemini executable for the assistant (empty = PATH)."
+        },
+        "coreloom.cpi.javaPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Cloud Integration: java executable for the local Groovy runner (empty = JAVA_HOME, PATH, registry or Eclipse's bundled JRE)."
+        },
+        "coreloom.rfc.sdkFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Optional SAP GUI (RFC) route: the folder of an SAP NetWeaver RFC SDK your company installed on this PC (with lib\\sapnwrfc.dll); the route also needs node-rfc and a plain Node.js installed by your company. Coreloom does not ship or download them. Empty = SAPNWRFC_HOME, %LOCALAPPDATA%\\Coreloom\\nwrfcsdk\\lib, PATH. Takes effect when the engine starts."
+        },
+        "coreloom.rfc.bindingFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Optional SAP GUI (RFC) route: the folder of the node-rfc package your company installed (the package folder or a folder with node_modules\\node-rfc). Coreloom does not ship or download it. Empty = next to the RFC SDK folder. Takes effect when the engine starts."
+        },
+        "coreloom.masking.localModel": {
+          "type": "string",
+          "enum": [
+            "off",
+            "auto"
+          ],
+          "default": "off",
+          "scope": "machine",
+          "restricted": true,
+          "enumDescriptions": [
+            "Rules and the vault only (default).",
+            "Use the local masking model as a backup layer when a validated, hash-verified release is installed and the PC is a Standard / Plus profile (health shows why it is not used)."
+          ],
+          "description": "Local masking model (Coreloom SAP-Mask): a backup layer that finds names, addresses and keys the rules miss in free text going to the AI. Runs fully on this PC, on the CPU only (70% of the cores; a GPU is never used by default). A one-time self-test on the first load turns it off on a PC that is too slow (health says so). Takes effect when the engine starts (Coreloom: Restart engine)."
+        },
+        "coreloom.masking.localModelFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Release folder of the local masking model (manifest.json, model.onnx, tokenizer, labels, thresholds). Empty = the models\\sapmask folder in Coreloom's data folder. Every file is checked against manifest.json before it is loaded. Takes effect when the engine starts."
+        },
+        "coreloom.rfc.nodePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Optional SAP GUI (RFC) route: the node.exe of the plain Node.js your company installed on this PC (or its folder). node-rfc runs in it as a separate process, never inside Coreloom. Coreloom does not ship or download it. Empty = PATH, then C:\\Program Files\\nodejs. Takes effect when the engine starts."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "workbench.activityBar.location": "hidden",
+      "workbench.view.alwaysShowHeaderActions": true,
+      "workbench.secondarySideBar.defaultVisibility": "visible",
+      "workbench.statusBar.visible": true,
+      "window.commandCenter": false,
+      "workbench.layoutControl.enabled": false,
+      "workbench.navigationControl.enabled": false,
+      "workbench.startupEditor": "none",
+      "workbench.tips.enabled": false,
+      "workbench.editor.empty.hint": "hidden",
+      "editor.minimap.enabled": false,
+      "breadcrumbs.enabled": false,
+      "extensions.ignoreRecommendations": true,
+      "editor.renderWhitespace": "none",
+      "editor.scrollBeyondLastLine": false,
+      "editor.smoothScrolling": true,
+      "editor.cursorBlinking": "smooth",
+      "editor.cursorSmoothCaretAnimation": "on",
+      "editor.roundedSelection": true,
+      "workbench.list.smoothScrolling": true,
+      "workbench.editor.highlightModifiedTabs": true,
+      "explorer.confirmDelete": true,
+      "git.enabled": false,
+      "workbench.colorCustomizations": {
+        "[Default Dark Modern]": {
+          "editorCodeLens.foreground": "#ff8ad8"
+        },
+        "[Default Dark+]": {
+          "editorCodeLens.foreground": "#ff8ad8"
+        },
+        "[Visual Studio Dark]": {
+          "editorCodeLens.foreground": "#ff8ad8"
+        },
+        "[Default Light Modern]": {
+          "editorCodeLens.foreground": "#c25400"
+        },
+        "[Default Light+]": {
+          "editorCodeLens.foreground": "#c25400"
+        },
+        "[Visual Studio Light]": {
+          "editorCodeLens.foreground": "#c25400"
+        },
+        "[Default High Contrast]": {
+          "editorCodeLens.foreground": "#ffff00"
+        },
+        "[Default High Contrast Light]": {
+          "editorCodeLens.foreground": "#0f4a85"
+        }
+      },
+      "editor.codeLensFontFamily": "Segoe UI, system-ui, -apple-system, sans-serif",
+      "editor.codeLensFontSize": 13,
+      "workbench.colorTheme": "coreloom-studio-light",
+      "workbench.preferredLightColorTheme": "coreloom-studio-light",
+      "workbench.preferredDarkColorTheme": "coreloom-studio-dark"
+    },
+    "themes": [
+      {
+        "id": "coreloom-warm",
+        "label": "Coreloom Warm",
+        "uiTheme": "vs",
+        "path": "./themes/coreloom-warm.json"
+      },
+      {
+        "id": "coreloom-light",
+        "label": "Coreloom Light",
+        "uiTheme": "vs",
+        "path": "./themes/coreloom-light.json"
+      },
+      {
+        "id": "coreloom-dark",
+        "label": "Coreloom Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/coreloom-dark.json"
+      },
+      {
+        "id": "coreloom-nord",
+        "label": "Coreloom Nord",
+        "uiTheme": "vs-dark",
+        "path": "./themes/coreloom-nord.json"
+      },
+      {
+        "id": "coreloom-catppuccin-mocha",
+        "label": "Coreloom Catppuccin Mocha",
+        "uiTheme": "vs-dark",
+        "path": "./themes/coreloom-catppuccin-mocha.json"
+      },
+      {
+        "id": "coreloom-studio-light",
+        "label": "Coreloom Studio Light",
+        "uiTheme": "vs",
+        "path": "./themes/coreloom-studio-light.json"
+      },
+      {
+        "id": "coreloom-studio-dark",
+        "label": "Coreloom Studio Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/coreloom-studio-dark.json"
+      }
+    ],
+    "languages": [
+      {
+        "id": "abap",
+        "aliases": [
+          "ABAP",
+          "abap"
+        ],
+        "extensions": [
+          ".abap"
+        ],
+        "configuration": "./language/abap.language-configuration.json"
+      },
+      {
+        "id": "cds",
+        "aliases": [
+          "ABAP CDS",
+          "cds"
+        ],
+        "extensions": [
+          ".asddls",
+          ".asdcls",
+          ".asddlxs",
+          ".asbdef",
+          ".assrvd",
+          ".astabl"
+        ],
+        "configuration": "./language/cds.language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "abap",
+        "scopeName": "source.abap",
+        "path": "./syntaxes/abap.tmLanguage.json"
+      },
+      {
+        "language": "cds",
+        "scopeName": "source.cds",
+        "path": "./syntaxes/cds.tmLanguage.json"
+      }
+    ],
+    "resourceLabelFormatters": [
+      {
+        "scheme": "adt",
+        "formatting": {
+          "label": "${authority}${path}",
+          "separator": "/",
+          "workspaceSuffix": "Coreloom"
+        }
+      }
+    ]
+  }
+}

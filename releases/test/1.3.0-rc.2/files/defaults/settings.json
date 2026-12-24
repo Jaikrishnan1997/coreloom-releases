@@ -1,0 +1,53 @@
+{
+  "workbench.activityBar.location": "hidden",
+  "workbench.view.alwaysShowHeaderActions": true,
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "workbench.statusBar.visible": true,
+  "window.commandCenter": false,
+  "workbench.layoutControl.enabled": false,
+  "workbench.navigationControl.enabled": false,
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.editor.empty.hint": "hidden",
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "editor.renderWhitespace": "none",
+  "editor.scrollBeyondLastLine": false,
+  "editor.smoothScrolling": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.roundedSelection": true,
+  "workbench.list.smoothScrolling": true,
+  "workbench.editor.highlightModifiedTabs": true,
+  "explorer.confirmDelete": true,
+  "git.enabled": false,
+  "workbench.colorCustomizations": {
+    "[Default Dark Modern]": {
+      "editorCodeLens.foreground": "#ff8ad8"
+    },
+    "[Default Dark+]": {
+      "editorCodeLens.foreground": "#ff8ad8"
+    },
+    "[Visual Studio Dark]": {
+      "editorCodeLens.foreground": "#ff8ad8"
+    },
+    "[Default Light Modern]": {
+      "editorCodeLens.foreground": "#c25400"
+    },
+    "[Default Light+]": {
+      "editorCodeLens.foreground": "#c25400"
+    },
+    "[Visual Studio Light]": {
+      "editorCodeLens.foreground": "#c25400"
+    },
+    "[Default High Contrast]": {
+      "editorCodeLens.foreground": "#ffff00"
+    },
+    "[Default High Contrast Light]": {
+      "editorCodeLens.foreground": "#0f4a85"
+    }
+  },
+  "editor.codeLensFontFamily": "Segoe UI, system-ui, -apple-system, sans-serif",
+  "editor.codeLensFontSize": 13
+}

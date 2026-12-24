@@ -1,0 +1,19 @@
+{
+ "name": "coreloom-skills",
+ "version": "3.0",
+ "date": "2026-12-13",
+ "onDemand": [
+  "coreloom-clean-core-assessment",
+  "coreloom-ui5-fix-review",
+  "coreloom-ui5-controls",
+  "coreloom-rap-business-events",
+  "coreloom-cloud-migration",
+  "coreloom-s4-readiness-remediation",
+  "coreloom-transport-risk",
+  "coreloom-abapgit-offstack",
+  "coreloom-cpi-pipeline",
+  "coreloom-cap-btp",
+  "coreloom-forms",
+  "coreloom-integration"
+ ]
+}
