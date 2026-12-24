@@ -1,0 +1,372 @@
+{
+  "entry": "sap:abap-cleaner/cds-ddl-rules",
+  "default": {
+    "minBasis": 740,
+    "minSp": 5,
+    "langVersion": "any",
+    "products": [
+      "ecc",
+      "s4op",
+      "cloud"
+    ],
+    "reason": "ABAP CDS DDL sources exist from 7.40 SP05 (ECC EHP7 SP05+ / EHP8 have classic define view); define view entity needs 7.55 (S/4HANA 2020); no DDL rule declares a release (all reformat)",
+    "evidence": "SAP keyword documentation 'News for ABAP 7.40 SP05' and 'News for ABAP 7.55' + SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl (no getRequiredAbapRelease)"
+  },
+  "items": [
+    {
+      "id": "DdlAlignDataSourcesRule",
+      "match": {
+        "file": "docs/rules/DdlAlignDataSourcesRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignDataSourcesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlAlignEntityParametersRule",
+      "match": {
+        "file": "docs/rules/DdlAlignEntityParametersRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "aligns parameter definitions (CDS views with parameters) already in the source; reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignEntityParametersRule.java:50"
+    },
+    {
+      "id": "DdlAlignFieldListsRule",
+      "match": {
+        "file": "docs/rules/DdlAlignFieldListsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op"
+      ],
+      "reason": "aligns name lists of DDIC-based views (define view with @AbapCatalog.sqlViewName); DDIC-based views are obsolete from 7.55 and not creatable in ABAP Cloud - relevant for ECC / older S/4 code; reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignFieldListsRule.java:46"
+    },
+    {
+      "id": "DdlAlignFunctionParametersRule",
+      "match": {
+        "file": "docs/rules/DdlAlignFunctionParametersRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "aligns parameters of currency/unit conversion and analytical scalar functions already in the source; reformat only - [check on the system] which of these functions the release supports before writing new ones",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignFunctionParametersRule.java:32 | [check on the system]"
+    },
+    {
+      "id": "DdlAlignLogicalExpressionsRule",
+      "match": {
+        "file": "docs/rules/DdlAlignLogicalExpressionsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignLogicalExpressionsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlAlignSelectListRule",
+      "match": {
+        "file": "docs/rules/DdlAlignSelectListRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignSelectListRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlAlignSourceParametersRule",
+      "match": {
+        "file": "docs/rules/DdlAlignSourceParametersRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/alignment/DdlAlignSourceParametersRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlAnnotationLayoutRule",
+      "match": {
+        "file": "docs/rules/DdlAnnotationLayoutRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/annotations/DdlAnnotationLayoutRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlAnnotationNestingRule",
+      "match": {
+        "file": "docs/rules/DdlAnnotationNestingRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/annotations/DdlAnnotationNestingRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlCamelCaseNameRule",
+      "match": {
+        "file": "docs/rules/DdlCamelCaseNameRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "s4op",
+        "cloud"
+      ],
+      "reason": "fixes case of known VDM entity/field names (S/4HANA I_/C_ views); not relevant on ECC; reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/spaces/DdlCamelCaseNameRule.java:40"
+    },
+    {
+      "id": "DdlEmptyLinesBetweenSectionsRule",
+      "match": {
+        "file": "docs/rules/DdlEmptyLinesBetweenSectionsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/emptylines/DdlEmptyLinesBetweenSectionsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlEmptyLinesWithinSectionsRule",
+      "match": {
+        "file": "docs/rules/DdlEmptyLinesWithinSectionsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/emptylines/DdlEmptyLinesWithinSectionsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlPositionAssociationRule",
+      "match": {
+        "file": "docs/rules/DdlPositionAssociationRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionAssociationRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlPositionBracesRule",
+      "match": {
+        "file": "docs/rules/DdlPositionBracesRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionBracesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlPositionClausesRule",
+      "match": {
+        "file": "docs/rules/DdlPositionClausesRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionClausesRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlPositionDefineRule",
+      "match": {
+        "file": "docs/rules/DdlPositionDefineRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "formats DEFINE / EXTEND keywords; EXTEND VIEW ENTITY needs view entities (7.55+) - [check on the system]; reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionDefineRule.java:33 | [check on the system]"
+    },
+    {
+      "id": "DdlPositionJoinRule",
+      "match": {
+        "file": "docs/rules/DdlPositionJoinRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionJoinRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlPositionSelectRule",
+      "match": {
+        "file": "docs/rules/DdlPositionSelectRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "formats [AS] SELECT and AS PROJECTION ON; projection views exist only on S/4HANA (RAP) releases - [check on the system]; reformat only",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/position/DdlPositionSelectRule.java:33 | [check on the system]"
+    },
+    {
+      "id": "DdlSpacesAroundBracketsRule",
+      "match": {
+        "file": "docs/rules/DdlSpacesAroundBracketsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/spaces/DdlSpacesAroundBracketsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlSpacesAroundSignsRule",
+      "match": {
+        "file": "docs/rules/DdlSpacesAroundSignsRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/spaces/DdlSpacesAroundSignsRule.java (no getRequiredAbapRelease)"
+    },
+    {
+      "id": "DdlTypoRule",
+      "match": {
+        "file": "docs/rules/DdlTypoRule.md"
+      },
+      "minBasis": 740,
+      "minSp": 5,
+      "maxBasis": null,
+      "langVersion": "any",
+      "products": [
+        "ecc",
+        "s4op",
+        "cloud"
+      ],
+      "reason": "reformats existing CDS DDL source only (no new syntax); applies to whatever DDL the system has: define view (7.40 SP05), define view entity (7.55 = S/4HANA 2020)",
+      "evidence": "SAP/abap-cleaner@d5d9c96 com.sap.adt.abapcleaner/src/com/sap/adt/abapcleaner/rules/ddl/spaces/DdlTypoRule.java (no getRequiredAbapRelease)"
+    }
+  ]
+}
