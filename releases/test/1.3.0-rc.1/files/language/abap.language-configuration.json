@@ -1,0 +1,89 @@
+{
+  "comments": {
+    "lineComment": "\""
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "{",
+      "close": "}"
+    },
+    {
+      "open": "'",
+      "close": "'",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "`",
+      "close": "`",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "|",
+      "close": "|",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "'",
+      "'"
+    ],
+    [
+      "`",
+      "`"
+    ],
+    [
+      "|",
+      "|"
+    ]
+  ],
+  "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\?\\s-]+)",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(IF|ELSEIF|ELSE|CASE|WHEN|DO|WHILE|LOOP|TRY|CATCH|CLEANUP|METHOD|FORM|FUNCTION|MODULE|CLASS|INTERFACE|SELECT|AT|PUBLIC SECTION|PROTECTED SECTION|PRIVATE SECTION)\\b.*\\.\\s*$",
+    "decreaseIndentPattern": "^\\s*(ENDIF|ELSEIF|ELSE|ENDCASE|WHEN|ENDDO|ENDWHILE|ENDLOOP|ENDTRY|CATCH|CLEANUP|ENDMETHOD|ENDFORM|ENDFUNCTION|ENDMODULE|ENDCLASS|ENDINTERFACE|ENDSELECT|ENDAT)\\b"
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\*.*$",
+      "action": {
+        "indent": "none",
+        "appendText": "* "
+      }
+    }
+  ]
+}

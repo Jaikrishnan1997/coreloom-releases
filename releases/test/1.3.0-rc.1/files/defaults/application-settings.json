@@ -1,0 +1,8 @@
+{
+  "window.menuBarVisibility": "toggle",
+  "window.title": "${appName}${separator}${activeEditorShort}",
+  "window.titleSeparator": " · ",
+  "security.workspace.trust.enabled": false,
+  "workbench.welcomePage.walkthroughs.openOnInstall": false,
+  "update.showReleaseNotes": false
+}

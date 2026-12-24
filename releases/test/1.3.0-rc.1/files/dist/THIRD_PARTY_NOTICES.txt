@@ -1,0 +1,442 @@
+Coreloom - third-party notices for rule sets and approaches (code dependencies: docs/third-party-licenses.md)
+
+1. Gitleaks default rules (secret formats)
+   packages/engine/src/mask/detectors/secrets.ts uses the rule ids and the public token formats of the default rule set
+   of Gitleaks (https://github.com/gitleaks/gitleaks). The expressions were re-written for ABAP sources; no Gitleaks
+   source code is included. Gitleaks is licensed under the MIT License:
+
+   MIT License
+
+   Copyright (c) 2019 Zachary Rice
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+   persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+   Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. Microsoft Presidio (approach only)
+   packages/engine/src/mask/detectors/validators.ts and checksums.ts follow the approach of Presidio's pattern
+   recognizers (a shape, a checksum and context words decide; https://github.com/microsoft/presidio, MIT License,
+   Copyright (c) Microsoft Corporation). The validators and check-digit functions were written for Coreloom; no Presidio
+   code is included and no spaCy or other model is used or downloaded.
+
+3. SAP Data Privacy Integration (category names only)
+   packages/engine/src/mask/detectors/dpi.ts lists the entity categories of SAP Data Privacy Integration for category
+   parity. Only category names are used; no SAP code, model or data.
+
+4. Models and data
+   The models Coreloom ships or runs, their licences, training data and commercial use are listed in
+   docs/licensing/model-inventory.md (machine-checked against packages/engine/scripts/model-pins.json).
+   - BAAI bge-small-en-v1.5 (ONNX conversion by Xenova), MIT License, Copyright (c) BAAI.
+   - OpenAI Whisper base / tiny (ONNX conversions by Xenova), MIT License, Copyright (c) 2022 OpenAI.
+   - Coreloom SAP-Mask: fine-tuned by Coreloom on synthetic data only; base lineage GLiNER (Apache License 2.0) and
+     mDeBERTa-v3 (MIT License, Copyright (c) Microsoft Corporation).
+   - The search reranker coreloom/lexical-v1 is Coreloom's own code (no model, no data).
+   - PaddleOCR PP-OCRv5 mobile text detection and recognition models (ONNX / ORT export by PT Perkasa Pilar Utama),
+     Apache License 2.0, Copyright (c) PaddlePaddle Authors. Downloaded only after the person presses Install.
+   - Tesseract OCR "fast" English language data (tessdata_fast) and tesseract.js-core (Tesseract 5 compiled to WASM),
+     Apache License 2.0, Copyright (c) Google Inc. / Tesseract contributors and Project Naptha.
+   - The JPEG decoder used for pictures is part of PDF.js (pdfjs-dist), Apache License 2.0, Mozilla Foundation.
+   Not included: the cross-encoder ms-marco-MiniLM-L-6-v2 and any model trained on MS MARCO (non-commercial terms) -
+   removed on 2026-11-10 and blocked in the engine. No model is trained on client data.
+
+5. SAP Cloudification Repository (data)
+   packages/cockpit-core/data/objectReleaseInfo_PCE2023_1.json and objectClassifications_SAP.json are minified copies
+   (six fields kept, order and values unchanged) of src/objectReleaseInfo_PCE2023_1.json and
+   src/objectClassifications_SAP.json of https://github.com/SAP/abap-atc-cr-cv-s4hc, commit
+   934db1ad2f5cfa587293e9dbd5008bfed2fe8d08 (2026-10-21); version stamp in packages/cockpit-core/data/bundle-stamp.json.
+   Copyright 2020-2025 SAP SE or an SAP affiliate company and abap-atc-cr-cv-s4hc contributors. Licensed under the
+   Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0); distributed on an "AS IS" BASIS, WITHOUT
+   WARRANTIES OR CONDITIONS OF ANY KIND. Files the clean-core list updater downloads or imports later (on the owner's
+   command; off by default) are minified the same way, keep the same licence and are stored on the PC with a stamp of
+   their own (<data>/cleancore/lists/<version>/stamp.json: repository, licence, copyright, commit, date and the change
+   note "minified: only tadirObject, tadirObjName, objectType, objectKey, state, successors kept").
+
+6. SuperClaude for SAP (approach only)
+   packages/skills (pack 2.0) and packages/cockpit-core/src/abap/classic were written after reading SuperClaude for
+   SAP (https://github.com/babamba2/superclaude-for-sap, MIT License, Copyright (c) 2026 paek seunghyun). Ideas were
+   taken (docs/design/SP2-skill-pack-2.md section 2, packages/skills/DESIGN.md section 10); every skill, agent and
+   ABAP source was written for Coreloom. No text or source code of that project is included.
+
+----------------------------------------------------------------------------------------------------
+
+# Third-party licenses
+
+Generated by `node tools/licenses.mjs` - do not edit by hand. Production dependencies of the workspace packages as installed, plus credited design assets.
+
+## Design assets
+
+| Work | Author | License | Source | Used for |
+|---|---|---|---|---|
+| Nord | Arctic Ice Studio & Sven Greb | MIT | https://github.com/nordtheme/nord | coreloom-nord theme palette |
+| Catppuccin | Catppuccin Org | MIT | https://github.com/catppuccin/catppuccin | coreloom-catppuccin-mocha theme palette |
+
+## Bundled models
+
+Shipped in the engine's dist/models (optional models only when bundled or downloaded with the developer's agreement); the ONNX q8 conversions carry the upstream license. The search reranker is the built-in coreloom/lexical-v1 (code, no model). Full inventory with training data and commercial use: docs/licensing/model-inventory.md.
+
+| Model | Upstream | License | Role | Shipped |
+|---|---|---|---|---|
+| Xenova/bge-small-en-v1.5 | https://huggingface.co/BAAI/bge-small-en-v1.5 | MIT | embedding | always |
+| Xenova/whisper-base | https://huggingface.co/openai/whisper-base | MIT (weights) / Apache-2.0 (model card) | asr | always |
+| Xenova/whisper-tiny | https://huggingface.co/openai/whisper-tiny | MIT (weights) / Apache-2.0 (model card) | asr | optional |
+| Xenova/whisper-small | https://huggingface.co/openai/whisper-small | MIT (weights) / Apache-2.0 (model card) | asr | optional |
+| snowfluke/ppu-paddle-ocr-models | https://github.com/PaddlePaddle/PaddleOCR (PP-OCRv5 mobile detection + recognition; ONNX/ORT export: https://github.com/PT-Perkasa-Pilar-Utama/ppu-paddle-ocr-models) | Apache-2.0 | ocr | optional |
+| tesseract-ocr/tessdata_fast-eng | https://github.com/tesseract-ocr/tessdata_fast (eng.traineddata, LSTM fast) | Apache-2.0 | ocr | optional |
+
+## npm packages (329)
+
+| Package | Version | License | Used by | Source |
+|---|---|---|---|---|
+| @abaplint/core | 2.120.90 | MIT | @coreloom/engine, @coreloom/extension | https://github.com/abaplint/abaplint.git |
+| @fast-csv/format | 4.3.5 | MIT | @coreloom/engine | https://github.com/C2FO/fast-csv.git |
+| @fast-csv/parse | 4.3.6 | MIT | @coreloom/engine | https://github.com/C2FO/fast-csv.git |
+| @hono/node-server | 2.1.5 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/honojs/node-server.git |
+| @huggingface/jinja | 0.5.11 | MIT | @coreloom/engine | https://github.com/huggingface/huggingface.js.git |
+| @huggingface/tokenizers | 0.2.0 | Apache-2.0 | @coreloom/engine | https://github.com/huggingface/tokenizers.js.git |
+| @huggingface/transformers | 4.3.2 | Apache-2.0 | @coreloom/engine | https://github.com/huggingface/transformers.js.git |
+| @img/colour | 1.1.0 | MIT | @coreloom/engine | https://github.com/lovell/colour.git |
+| @img/sharp-libvips-linux-x64 | 1.3.4 | LGPL-3.0-or-later | @coreloom/engine | https://github.com/lovell/sharp-libvips.git |
+| @img/sharp-libvips-linuxmusl-x64 | 1.3.4 | LGPL-3.0-or-later | @coreloom/engine | https://github.com/lovell/sharp-libvips.git |
+| @img/sharp-linux-x64 | 0.35.5 | Apache-2.0 | @coreloom/engine | https://github.com/lovell/sharp.git |
+| @img/sharp-linuxmusl-x64 | 0.35.5 | Apache-2.0 | @coreloom/engine | https://github.com/lovell/sharp.git |
+| @jitl/quickjs-ffi-types | 0.32.0 | MIT | @coreloom/engine | https://github.com/justjake/quickjs-emscripten |
+| @jitl/quickjs-wasmfile-release-sync | 0.32.0 | MIT | @coreloom/engine | https://github.com/justjake/quickjs-emscripten |
+| @modelcontextprotocol/sdk | 1.32.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/modelcontextprotocol/typescript-sdk.git |
+| @napi-rs/canvas | 0.1.100 | MIT | @coreloom/engine, @coreloom/webview-ui | https://github.com/Brooooooklyn/canvas.git |
+| @napi-rs/canvas-linux-x64-gnu | 0.1.100 | MIT | @coreloom/engine, @coreloom/webview-ui | https://github.com/Brooooooklyn/canvas.git |
+| @napi-rs/canvas-linux-x64-musl | 0.1.100 | MIT | @coreloom/engine, @coreloom/webview-ui | https://github.com/Brooooooklyn/canvas.git |
+| @nodable/entities | 3.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/nodable/val-parsers.git |
+| @preact/signals | 2.11.4 | MIT | @coreloom/webview-ui | https://github.com/preactjs/signals |
+| @preact/signals-core | 1.14.5 | MIT | @coreloom/webview-ui | https://github.com/preactjs/signals |
+| @protobufjs/aspromise | 1.1.2 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/base64 | 1.1.2 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/codegen | 2.0.5 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/eventemitter | 1.1.1 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/fetch | 1.1.1 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/float | 1.0.2 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/path | 1.1.2 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/pool | 1.1.0 | BSD-3-Clause | @coreloom/engine | https://github.com/dcodeIO/protobuf.js.git |
+| @protobufjs/utf8 | 1.1.2 | BSD-3-Clause | @coreloom/engine | https://github.com/protobufjs/protobuf.js.git |
+| @scarf/scarf | 1.4.0 | Apache-2.0 | @coreloom/cockpit-core, @coreloom/engine | https://github.com/scarf-sh/scarf-js.git |
+| @types/node | 14.18.63 | MIT | @coreloom/engine | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| @types/node | 22.20.5 | MIT | @coreloom/engine | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| abap-adt-api | 9.2.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/marcellourbani/abap-adt-api.git |
+| accepts | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/accepts |
+| adm-zip | 0.6.1 | MIT | @coreloom/engine | https://github.com/cthackers/adm-zip.git |
+| agent-base | 6.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/TooTallNate/node-agent-base.git |
+| ajv | 8.20.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | ajv-validator/ajv |
+| ajv-formats | 3.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ajv-validator/ajv-formats.git |
+| anynum | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/anynum |
+| archiver | 5.3.2 | MIT | @coreloom/engine | https://github.com/archiverjs/node-archiver.git |
+| archiver-utils | 2.1.0 | MIT | @coreloom/engine | https://github.com/archiverjs/archiver-utils.git |
+| archiver-utils | 3.0.4 | MIT | @coreloom/engine | https://github.com/archiverjs/archiver-utils.git |
+| array-buffer-byte-length | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/array-buffer-byte-length.git |
+| arraybuffer.prototype.slice | 1.0.4 | MIT | @coreloom/engine | https://github.com/es-shims/ArrayBuffer.prototype.slice.git |
+| async | 3.2.6 | MIT | @coreloom/engine | https://github.com/caolan/async.git |
+| async-function | 1.0.0 | MIT | @coreloom/engine | https://github.com/ljharb/async-function.git |
+| asynckit | 0.4.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/alexindigo/asynckit.git |
+| available-typed-arrays | 1.0.7 | MIT | @coreloom/engine | https://github.com/inspect-js/available-typed-arrays.git |
+| axios | 1.21.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/axios/axios.git |
+| balanced-match | 1.0.2 | MIT | @coreloom/engine | git://github.com/juliangruber/balanced-match.git |
+| base64-js | 1.5.1 | MIT | @coreloom/engine | git://github.com/beatgammit/base64-js.git |
+| big-integer | 1.6.52 | Unlicense | @coreloom/engine | git@github.com:peterolson/BigInteger.js.git |
+| binary | 0.3.0 | MIT | @coreloom/engine | http://github.com/substack/node-binary.git |
+| bl | 4.1.0 | MIT | @coreloom/engine | https://github.com/rvagg/bl.git |
+| bluebird | 3.4.7 | MIT | @coreloom/engine | git://github.com/petkaantonov/bluebird.git |
+| body-parser | 2.4.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | expressjs/body-parser |
+| brace-expansion | 1.1.21 | MIT | @coreloom/engine | git://github.com/juliangruber/brace-expansion.git |
+| brace-expansion | 2.1.7 | MIT | @coreloom/engine | git://github.com/juliangruber/brace-expansion.git |
+| buffer | 5.7.1 | MIT | @coreloom/engine | git://github.com/feross/buffer.git |
+| buffer-crc32 | 0.2.13 | MIT | @coreloom/engine | git://github.com/brianloveswords/buffer-crc32.git |
+| buffer-indexof-polyfill | 1.0.2 | MIT | @coreloom/engine | https://github.com/sarosia/buffer-indexof-polyfill.git |
+| buffers | 0.1.1 | MIT (override) | @coreloom/engine | http://github.com/substack/node-buffers.git |
+| bytes | 3.1.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | visionmedia/bytes.js |
+| call-bind | 1.0.9 | MIT | @coreloom/engine | https://github.com/ljharb/call-bind.git |
+| call-bind-apply-helpers | 1.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/call-bind-apply-helpers.git |
+| call-bound | 1.0.4 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/call-bound.git |
+| chainsaw | 0.1.0 | MIT/X11 | @coreloom/engine | http://github.com/substack/node-chainsaw.git |
+| combined-stream | 1.0.8 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/felixge/node-combined-stream.git |
+| compress-commons | 4.1.2 | MIT | @coreloom/engine | https://github.com/archiverjs/node-compress-commons.git |
+| concat-map | 0.0.1 | MIT | @coreloom/engine | git://github.com/substack/node-concat-map.git |
+| content-disposition | 2.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/content-disposition |
+| content-type | 1.0.5 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/content-type |
+| content-type | 2.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/content-type |
+| cookie | 0.7.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/cookie |
+| cookie-signature | 1.2.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/visionmedia/node-cookie-signature.git |
+| core-util-is | 1.0.3 | MIT | @coreloom/engine | git://github.com/isaacs/core-util-is |
+| cors | 2.8.6 | MIT | @coreloom/cockpit-core, @coreloom/engine | expressjs/cors |
+| crc-32 | 1.2.2 | Apache-2.0 | @coreloom/engine | git://github.com/SheetJS/js-crc32.git |
+| crc32-stream | 4.0.3 | MIT | @coreloom/engine | https://github.com/archiverjs/node-crc32-stream.git |
+| cross-spawn | 7.0.6 | MIT | @coreloom/cockpit-core, @coreloom/engine | git@github.com:moxystudio/node-cross-spawn.git |
+| data-view-buffer | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/data-view-buffer.git |
+| data-view-byte-length | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/data-view-byte-length.git |
+| data-view-byte-offset | 1.0.1 | MIT | @coreloom/engine | https://github.com/inspect-js/data-view-byte-offset.git |
+| dayjs | 1.11.23 | MIT | @coreloom/engine | https://github.com/iamkun/dayjs.git |
+| debug | 4.4.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/debug-js/debug.git |
+| define-data-property | 1.1.4 | MIT | @coreloom/engine | https://github.com/ljharb/define-data-property.git |
+| define-properties | 1.2.1 | MIT | @coreloom/engine | git://github.com/ljharb/define-properties.git |
+| delayed-stream | 1.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/felixge/node-delayed-stream.git |
+| depd | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | dougwilson/nodejs-depd |
+| detect-libc | 2.1.2 | Apache-2.0 | @coreloom/engine | git://github.com/lovell/detect-libc.git |
+| diff | 8.0.4 | BSD-3-Clause | @coreloom/cockpit-core, @coreloom/engine | https://github.com/kpdecker/jsdiff.git |
+| dunder-proto | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/es-shims/dunder-proto.git |
+| duplexer2 | 0.1.4 | BSD-3-Clause | @coreloom/engine | deoxxa/duplexer2 |
+| ee-first | 1.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | jonathanong/ee-first |
+| elkjs | 0.9.3 | EPL-2.0 | @coreloom/webview-ui | https://github.com/kieler/elkjs.git |
+| encodeurl | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | pillarjs/encodeurl |
+| end-of-stream | 1.4.5 | MIT | @coreloom/engine | git://github.com/mafintosh/end-of-stream.git |
+| es-abstract | 1.24.2 | MIT | @coreloom/engine | git://github.com/ljharb/es-abstract.git |
+| es-abstract-get | 1.0.0 | MIT | @coreloom/engine | https://github.com/ljharb/es-abstract-get.git |
+| es-define-property | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/es-define-property.git |
+| es-errors | 1.3.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/es-errors.git |
+| es-object-atoms | 1.1.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/es-object-atoms.git |
+| es-set-tostringtag | 2.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/es-shims/es-set-tostringtag.git |
+| es-to-primitive | 1.3.4 | MIT | @coreloom/engine | git://github.com/ljharb/es-to-primitive.git |
+| escape-html | 1.0.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | component/escape-html |
+| escape-string-regexp | 4.0.0 | MIT | @coreloom/engine | sindresorhus/escape-string-regexp |
+| etag | 1.8.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/etag |
+| eventsource | 3.0.7 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://git@github.com/EventSource/eventsource.git |
+| eventsource-parser | 3.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | ssh://git@github.com/rexxars/eventsource-parser.git |
+| exceljs | 4.4.0 | MIT | @coreloom/engine | https://github.com/exceljs/exceljs.git |
+| express | 5.3.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | expressjs/express |
+| express-rate-limit | 8.7.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/express-rate-limit/express-rate-limit.git |
+| fast-csv | 4.3.6 | MIT | @coreloom/engine | https://github.com/C2FO/fast-csv.git |
+| fast-deep-equal | 3.1.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/epoberezkin/fast-deep-equal.git |
+| fast-uri | 3.1.9 | BSD-3-Clause | @coreloom/cockpit-core, @coreloom/engine | https://github.com/fastify/fast-uri.git |
+| fast-xml-builder | 1.3.1 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/fast-xml-builder.git |
+| fast-xml-parser | 5.11.2 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/fast-xml-parser.git |
+| finalhandler | 2.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | pillarjs/finalhandler |
+| flatbuffers | 25.9.23 | Apache-2.0 | @coreloom/engine | https://github.com/google/flatbuffers.git |
+| follow-redirects | 1.16.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | ssh://git@github.com/follow-redirects/follow-redirects.git |
+| for-each | 0.3.5 | MIT | @coreloom/engine | https://github.com/Raynos/for-each.git |
+| form-data | 4.0.6 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/form-data/form-data.git |
+| forwarded | 0.2.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/forwarded |
+| fp-ts | 2.16.11 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/gcanti/fp-ts.git |
+| fresh | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/fresh |
+| fs-constants | 1.0.0 | MIT | @coreloom/engine | https://github.com/mafintosh/fs-constants.git |
+| fs.realpath | 1.0.0 | ISC | @coreloom/engine | https://github.com/isaacs/fs.realpath.git |
+| fstream | 1.0.12 | ISC | @coreloom/engine | https://github.com/npm/fstream.git |
+| function-bind | 1.1.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/Raynos/function-bind.git |
+| function.prototype.name | 1.2.0 | MIT | @coreloom/engine | git://github.com/es-shims/Function.prototype.name.git |
+| functions-have-names | 1.2.3 | MIT | @coreloom/engine | https://github.com/inspect-js/functions-have-names.git |
+| generator-function | 2.0.1 | MIT | @coreloom/engine | https://github.com/TimothyGu/generator-function.git |
+| get-intrinsic | 1.3.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/get-intrinsic.git |
+| get-proto | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/get-proto.git |
+| get-symbol-description | 1.1.0 | MIT | @coreloom/engine | https://github.com/inspect-js/get-symbol-description.git |
+| glob | 7.2.3 | ISC | @coreloom/engine | git://github.com/isaacs/node-glob.git |
+| global-agent | 4.1.6 | BSD-3-Clause | @coreloom/engine | https://github.com/gajus/global-agent |
+| globalthis | 1.0.4 | MIT | @coreloom/engine | git://github.com/ljharb/System.global.git |
+| gopd | 1.2.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/gopd.git |
+| graceful-fs | 4.2.11 | ISC | @coreloom/engine | https://github.com/isaacs/node-graceful-fs |
+| guid-typescript | 1.0.9 | ISC | @coreloom/engine | https://github.com/NicolasDeveloper/guid-typescript |
+| has-bigints | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/has-bigints.git |
+| has-property-descriptors | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/has-property-descriptors.git |
+| has-proto | 1.2.0 | MIT | @coreloom/engine | https://github.com/inspect-js/has-proto.git |
+| has-symbols | 1.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/inspect-js/has-symbols.git |
+| has-tostringtag | 1.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/inspect-js/has-tostringtag.git |
+| hasown | 2.0.4 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/inspect-js/hasOwn.git |
+| hono | 4.13.14 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/honojs/hono.git |
+| html-entities | 2.6.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/mdevils/html-entities.git |
+| http-errors | 2.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/http-errors |
+| https-proxy-agent | 5.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/TooTallNate/node-https-proxy-agent.git |
+| iconv-lite | 0.7.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/pillarjs/iconv-lite.git |
+| ieee754 | 1.2.1 | BSD-3-Clause | @coreloom/engine | git://github.com/feross/ieee754.git |
+| immediate | 3.0.6 | MIT | @coreloom/engine | git://github.com/calvinmetcalf/immediate.git |
+| inflight | 1.0.6 | ISC | @coreloom/engine | https://github.com/npm/inflight.git |
+| inherits | 2.0.4 | ISC | @coreloom/cockpit-core, @coreloom/engine | git://github.com/isaacs/inherits |
+| internal-slot | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/internal-slot.git |
+| io-ts | 2.2.22 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/gcanti/io-ts.git |
+| io-ts-reporters | 2.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/gillchristian/io-ts-reporters.git |
+| ip-address | 10.7.5 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/beaugunderson/ip-address.git |
+| ipaddr.js | 1.9.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/whitequark/ipaddr.js |
+| is-array-buffer | 3.0.5 | MIT | @coreloom/engine | https://github.com/inspect-js/is-array-buffer.git |
+| is-async-function | 2.1.1 | MIT | @coreloom/engine | git://github.com/inspect-js/is-async-function.git |
+| is-bigint | 1.1.0 | MIT | @coreloom/engine | https://github.com/inspect-js/is-bigint.git |
+| is-boolean-object | 1.2.2 | MIT | @coreloom/engine | git://github.com/inspect-js/is-boolean-object.git |
+| is-callable | 1.2.7 | MIT | @coreloom/engine | git://github.com/inspect-js/is-callable.git |
+| is-data-view | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/is-data-view.git |
+| is-date-object | 1.1.0 | MIT | @coreloom/engine | git://github.com/inspect-js/is-date-object.git |
+| is-document.all | 1.0.0 | MIT | @coreloom/engine | https://github.com/inspect-js/is-document.all.git |
+| is-finalizationregistry | 1.1.1 | MIT | @coreloom/engine | https://github.com/inspect-js/is-finalizationregistry.git |
+| is-generator-function | 1.1.2 | MIT | @coreloom/engine | git://github.com/inspect-js/is-generator-function.git |
+| is-map | 2.0.3 | MIT | @coreloom/engine | https://github.com/inspect-js/is-map.git |
+| is-negative-zero | 2.0.3 | MIT | @coreloom/engine | git://github.com/inspect-js/is-negative-zero.git |
+| is-number-object | 1.1.1 | MIT | @coreloom/engine | git://github.com/inspect-js/is-number-object.git |
+| is-promise | 4.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/then/is-promise.git |
+| is-regex | 1.2.1 | MIT | @coreloom/engine | git://github.com/inspect-js/is-regex.git |
+| is-set | 2.0.3 | MIT | @coreloom/engine | https://github.com/inspect-js/is-set.git |
+| is-shared-array-buffer | 1.0.4 | MIT | @coreloom/engine | https://github.com/inspect-js/is-shared-array-buffer.git |
+| is-string | 1.1.1 | MIT | @coreloom/engine | git://github.com/inspect-js/is-string.git |
+| is-symbol | 1.1.1 | MIT | @coreloom/engine | git://github.com/inspect-js/is-symbol.git |
+| is-typed-array | 1.1.15 | MIT | @coreloom/engine | git://github.com/inspect-js/is-typed-array.git |
+| is-unsafe | 2.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/is-unsafe |
+| is-weakmap | 2.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/is-weakmap.git |
+| is-weakref | 1.1.1 | MIT | @coreloom/engine | https://github.com/inspect-js/is-weakref.git |
+| is-weakset | 2.0.4 | MIT | @coreloom/engine | https://github.com/inspect-js/is-weakset.git |
+| isarray | 1.0.0 | MIT | @coreloom/engine | git://github.com/juliangruber/isarray.git |
+| isarray | 2.0.5 | MIT | @coreloom/engine | git://github.com/juliangruber/isarray.git |
+| isexe | 2.0.0 | ISC | @coreloom/cockpit-core, @coreloom/engine | https://github.com/isaacs/isexe.git |
+| jose | 6.2.13 | MIT | @coreloom/cockpit-core, @coreloom/engine | panva/jose |
+| json-schema-traverse | 1.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/epoberezkin/json-schema-traverse.git |
+| json-schema-typed | 8.0.2 | BSD-2-Clause | @coreloom/cockpit-core, @coreloom/engine | https://github.com/RemyRylan/json-schema-typed.git |
+| json5 | 2.2.3 | MIT | @coreloom/engine, @coreloom/extension | https://github.com/json5/json5.git |
+| jszip | 3.10.2 | (MIT OR GPL-3.0-or-later) | @coreloom/engine | https://github.com/Stuk/jszip.git |
+| lazystream | 1.0.1 | MIT | @coreloom/engine | https://github.com/jpommerening/node-lazystream.git |
+| lie | 3.3.0 | MIT | @coreloom/engine | https://github.com/calvinmetcalf/lie.git |
+| listenercount | 1.0.1 | ISC | @coreloom/engine | git@github.com:jden/node-listenercount.git |
+| lodash.defaults | 4.2.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.difference | 4.5.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.escaperegexp | 4.1.2 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.flatten | 4.4.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.groupby | 4.6.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isboolean | 3.0.3 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isequal | 4.5.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isfunction | 3.0.9 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isnil | 4.0.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isplainobject | 4.0.6 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.isundefined | 3.0.1 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.union | 4.6.0 | MIT | @coreloom/engine | lodash/lodash |
+| lodash.uniq | 4.5.0 | MIT | @coreloom/engine | lodash/lodash |
+| long | 5.3.2 | Apache-2.0 | @coreloom/engine | https://github.com/dcodeIO/long.js.git |
+| matcher | 4.0.0 | MIT | @coreloom/engine | sindresorhus/matcher |
+| math-intrinsics | 1.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/es-shims/math-intrinsics.git |
+| media-typer | 1.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/media-typer |
+| merge-descriptors | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | sindresorhus/merge-descriptors |
+| mime-db | 1.52.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/mime-db |
+| mime-db | 1.54.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/mime-db |
+| mime-types | 2.1.35 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/mime-types |
+| mime-types | 3.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/mime-types |
+| minimatch | 3.1.5 | ISC | @coreloom/engine | git://github.com/isaacs/minimatch.git |
+| minimatch | 5.1.9 | ISC | @coreloom/engine | git://github.com/isaacs/minimatch.git |
+| minimist | 1.2.8 | MIT | @coreloom/engine | git://github.com/minimistjs/minimist.git |
+| mkdirp | 0.5.6 | MIT | @coreloom/engine | https://github.com/substack/node-mkdirp.git |
+| ms | 2.1.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | vercel/ms |
+| negotiator | 1.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/negotiator |
+| normalize-path | 3.0.0 | MIT | @coreloom/engine | jonschlinkert/normalize-path |
+| object-assign | 4.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | sindresorhus/object-assign |
+| object-inspect | 1.13.4 | MIT | @coreloom/cockpit-core, @coreloom/engine | git://github.com/inspect-js/object-inspect.git |
+| object-keys | 1.1.1 | MIT | @coreloom/engine | git://github.com/ljharb/object-keys.git |
+| object.assign | 4.1.7 | MIT | @coreloom/engine | git://github.com/ljharb/object.assign.git |
+| on-finished | 2.4.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/on-finished |
+| once | 1.4.0 | ISC | @coreloom/cockpit-core, @coreloom/engine | git://github.com/isaacs/once |
+| onnxruntime-common | 1.30.0 | MIT | @coreloom/engine | https://github.com/Microsoft/onnxruntime.git |
+| onnxruntime-common | 1.31.0-dev.20260911-2a43ec07e | MIT | @coreloom/engine | https://github.com/Microsoft/onnxruntime.git |
+| onnxruntime-node | 1.30.0 | MIT | @coreloom/engine | https://github.com/Microsoft/onnxruntime.git |
+| onnxruntime-web | 1.31.0-dev.20260914-8d85527a0 | MIT | @coreloom/engine | https://github.com/Microsoft/onnxruntime.git |
+| own-keys | 1.0.2 | MIT | @coreloom/engine | https://github.com/ljharb/own-keys.git |
+| pako | 1.0.11 | (MIT AND Zlib) | @coreloom/engine | nodeca/pako |
+| parseurl | 1.3.3 | MIT | @coreloom/cockpit-core, @coreloom/engine | pillarjs/parseurl |
+| path-expression-matcher | 1.6.2 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/path-expression-matcher |
+| path-is-absolute | 1.0.1 | MIT | @coreloom/engine | sindresorhus/path-is-absolute |
+| path-key | 3.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | sindresorhus/path-key |
+| path-to-regexp | 8.4.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/pillarjs/path-to-regexp.git |
+| pdfjs-dist | 4.10.38 | Apache-2.0 | @coreloom/engine, @coreloom/webview-ui | https://github.com/mozilla/pdf.js.git |
+| pkce-challenge | 5.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/crouchcd/pkce-challenge.git |
+| platform | 1.3.6 | MIT | @coreloom/engine | bestiejs/platform.js |
+| playwright-core | 1.63.0 | Apache-2.0 | @coreloom/engine | https://github.com/microsoft/playwright.git |
+| possible-typed-array-names | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/possible-typed-array-names.git |
+| preact | 10.29.8 | MIT | @coreloom/webview-ui | preactjs/preact |
+| process-nextick-args | 2.0.1 | MIT | @coreloom/engine | https://github.com/calvinmetcalf/process-nextick-args.git |
+| protobufjs | 7.6.6 | BSD-3-Clause | @coreloom/engine | protobufjs/protobuf.js |
+| proxy-addr | 2.0.8 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/proxy-addr |
+| proxy-from-env | 2.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/Rob--W/proxy-from-env.git |
+| qs | 6.17.0 | BSD-3-Clause | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/qs.git |
+| quickjs-emscripten-core | 0.32.0 | MIT | @coreloom/engine | https://github.com/justjake/quickjs-emscripten |
+| range-parser | 1.3.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/range-parser |
+| raw-body | 3.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | stream-utils/raw-body |
+| readable-stream | 2.3.8 | MIT | @coreloom/engine | git://github.com/nodejs/readable-stream |
+| readable-stream | 3.6.2 | MIT | @coreloom/engine | git://github.com/nodejs/readable-stream |
+| readdir-glob | 1.1.3 | Apache-2.0 | @coreloom/engine | git://github.com/Yqnn/node-readdir-glob.git |
+| reflect.getprototypeof | 1.0.10 | MIT | @coreloom/engine | https://github.com/es-shims/Reflect.getPrototypeOf.git |
+| regexp.prototype.flags | 1.5.4 | MIT | @coreloom/engine | git://github.com/es-shims/RegExp.prototype.flags.git |
+| require-from-string | 2.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | floatdrop/require-from-string |
+| rimraf | 2.7.1 | ISC | @coreloom/engine | git://github.com/isaacs/rimraf.git |
+| router | 2.2.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | pillarjs/router |
+| safe-array-concat | 1.1.4 | MIT | @coreloom/engine | https://github.com/ljharb/safe-array-concat.git |
+| safe-buffer | 5.1.2 | MIT | @coreloom/engine | git://github.com/feross/safe-buffer.git |
+| safe-buffer | 5.2.1 | MIT | @coreloom/engine | git://github.com/feross/safe-buffer.git |
+| safe-push-apply | 1.0.0 | MIT | @coreloom/engine | https://github.com/ljharb/safe-push-apply.git |
+| safe-regex-test | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/safe-regex-test.git |
+| safer-buffer | 2.1.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ChALkeR/safer-buffer.git |
+| saxes | 5.0.1 | ISC | @coreloom/engine | https://github.com/lddubeau/saxes.git |
+| semver | 7.8.5 | ISC | @coreloom/engine | https://github.com/npm/node-semver.git |
+| send | 1.2.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | pillarjs/send |
+| serialize-error | 8.1.0 | MIT | @coreloom/engine | sindresorhus/serialize-error |
+| serve-static | 2.2.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | expressjs/serve-static |
+| set-function-length | 1.2.2 | MIT | @coreloom/engine | https://github.com/ljharb/set-function-length.git |
+| set-function-name | 2.0.2 | MIT | @coreloom/engine | https://github.com/ljharb/set-function-name.git |
+| set-proto | 1.0.0 | MIT | @coreloom/engine | https://github.com/ljharb/set-proto.git |
+| setimmediate | 1.0.5 | MIT | @coreloom/engine | YuzuJS/setImmediate |
+| setprototypeof | 1.2.0 | ISC | @coreloom/cockpit-core, @coreloom/engine | https://github.com/wesleytodd/setprototypeof.git |
+| sharp | 0.35.5 | Apache-2.0 | @coreloom/engine | https://github.com/lovell/sharp.git |
+| shebang-command | 2.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | kevva/shebang-command |
+| shebang-regex | 3.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | sindresorhus/shebang-regex |
+| side-channel | 1.1.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/side-channel.git |
+| side-channel-list | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/side-channel-list.git |
+| side-channel-map | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/side-channel-map.git |
+| side-channel-weakmap | 1.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | https://github.com/ljharb/side-channel-weakmap.git |
+| sql.js | 1.13.0 | MIT | @coreloom/engine | http://github.com/sql-js/sql.js.git |
+| statuses | 2.0.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/statuses |
+| stop-iteration-iterator | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/stop-iteration-iterator.git |
+| string_decoder | 1.1.1 | MIT | @coreloom/engine | git://github.com/nodejs/string_decoder.git |
+| string_decoder | 1.3.0 | MIT | @coreloom/engine | git://github.com/nodejs/string_decoder.git |
+| string.prototype.trim | 1.2.11 | MIT | @coreloom/engine | git://github.com/es-shims/String.prototype.trim.git |
+| string.prototype.trimend | 1.0.10 | MIT | @coreloom/engine | git://github.com/es-shims/String.prototype.trimEnd.git |
+| string.prototype.trimstart | 1.0.8 | MIT | @coreloom/engine | git://github.com/es-shims/String.prototype.trimStart.git |
+| strnum | 2.5.1 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/strnum |
+| tar-stream | 2.2.0 | MIT | @coreloom/engine | https://github.com/mafintosh/tar-stream.git |
+| tesseract.js-core | 7.0.0 | Apache-2.0 | @coreloom/engine | https://github.com/naptha/tesseract.js-core.git |
+| tmp | 0.2.7 | MIT | @coreloom/engine | https://github.com/raszi/node-tmp.git |
+| toidentifier | 1.0.1 | MIT | @coreloom/cockpit-core, @coreloom/engine | component/toidentifier |
+| traverse | 0.3.10 | MIT | @coreloom/engine | git://github.com/ljharb/js-traverse.git |
+| type-fest | 0.20.2 | (MIT OR CC0-1.0) | @coreloom/engine | sindresorhus/type-fest |
+| type-is | 2.1.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/type-is |
+| typed-array-buffer | 1.0.3 | MIT | @coreloom/engine | https://github.com/inspect-js/typed-array-buffer.git |
+| typed-array-byte-length | 1.0.3 | MIT | @coreloom/engine | https://github.com/inspect-js/typed-array-byte-length.git |
+| typed-array-byte-offset | 1.0.5 | MIT | @coreloom/engine | https://github.com/inspect-js/typed-array-byte-offset.git |
+| typed-array-length | 1.0.8 | MIT | @coreloom/engine | https://github.com/inspect-js/typed-array-length.git |
+| typedarray.prototype.slice | 1.0.6 | MIT | @coreloom/engine | https://github.com/es-shims/TypedArray.prototype.slice.git |
+| unbox-primitive | 1.1.0 | MIT | @coreloom/engine | https://github.com/ljharb/unbox-primitive.git |
+| undici-types | 6.21.0 | MIT | @coreloom/engine | https://github.com/nodejs/undici.git |
+| unpipe | 1.0.0 | MIT | @coreloom/cockpit-core, @coreloom/engine | stream-utils/unpipe |
+| unzipper | 0.10.14 | MIT | @coreloom/engine | https://github.com/ZJONSSON/node-unzipper.git |
+| util-deprecate | 1.0.2 | MIT | @coreloom/engine | git://github.com/TooTallNate/util-deprecate.git |
+| uuid | 8.3.2 | MIT | @coreloom/engine | https://github.com/uuidjs/uuid.git |
+| vary | 1.1.2 | MIT | @coreloom/cockpit-core, @coreloom/engine | jshttp/vary |
+| vscode-languageserver-types | 3.18.5 | MIT | @coreloom/engine, @coreloom/extension | https://github.com/Microsoft/vscode-languageserver-node.git |
+| which | 2.0.2 | ISC | @coreloom/cockpit-core, @coreloom/engine | git://github.com/isaacs/node-which.git |
+| which-boxed-primitive | 1.1.1 | MIT | @coreloom/engine | https://github.com/inspect-js/which-boxed-primitive.git |
+| which-builtin-type | 1.2.1 | MIT | @coreloom/engine | https://github.com/inspect-js/which-builtin-type.git |
+| which-collection | 1.0.2 | MIT | @coreloom/engine | https://github.com/inspect-js/which-collection.git |
+| which-typed-array | 1.1.24 | MIT | @coreloom/engine | git://github.com/inspect-js/which-typed-array.git |
+| wrappy | 1.0.2 | ISC | @coreloom/cockpit-core, @coreloom/engine | https://github.com/npm/wrappy |
+| ws | 8.22.0 | MIT | @coreloom/engine, @coreloom/extension | https://github.com/websockets/ws.git |
+| xml-naming | 0.3.0 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension | https://github.com/NaturalIntelligence/xml-naming |
+| xmlchars | 2.2.0 | MIT | @coreloom/engine | https://github.com/lddubeau/xmlchars.git |
+| zip-stream | 4.1.1 | MIT | @coreloom/engine | https://github.com/archiverjs/node-zip-stream.git |
+| zod | 4.6.7 | MIT | @coreloom/cockpit-core, @coreloom/engine, @coreloom/extension, @coreloom/protocol | https://github.com/colinhacks/zod.git |
+| zod-to-json-schema | 3.25.2 | ISC | @coreloom/cockpit-core, @coreloom/engine | https://github.com/StefanTerdell/zod-to-json-schema |
+
+## Licence guard
+
+The build fails when a production dependency is GPL, AGPL, SSPL or BUSL (tools/lib/licence-guard.mjs; a dual licence passes on its permissive side). These ship with a notice:
+
+- @img/sharp-libvips-linux-x64@1.3.4: LGPL-3.0-or-later - weak copyleft, shipped unmodified: notice and source link
+- @img/sharp-libvips-linuxmusl-x64@1.3.4: LGPL-3.0-or-later - weak copyleft, shipped unmodified: notice and source link
+- elkjs@0.9.3: EPL-2.0 - weak copyleft, shipped unmodified: notice and source link
+- jszip@3.10.2: (MIT OR GPL-3.0-or-later) - dual licence: the permissive option is used
+
+## License overrides
+
+Packages whose published package.json has no license field; the license was taken from:
+
+- buffers@0.1.1: MIT - upstream package.json gained license MIT in substack/node-buffers commit 1b745ee (after 0.1.1); Debian node-buffers copyright file: License Expat
